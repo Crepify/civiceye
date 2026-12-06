@@ -1,0 +1,99 @@
+{
+  "siteUrl": "https://civiceye.co.in",
+  "siteName": "CivicEye Bengaluru",
+  "defaultTitle": "CivicEye Bengaluru — Report potholes, garbage & civic issues",
+  "defaultDescription": "CivicEye is a free civic-issue reporting app for Bengaluru. Snap a photo of a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and BBMP, BWSSB and BESCOM get it on a live map.",
+  "ogImage": "/og-image.png",
+  "ogImageAlt": "CivicEye — Report civic issues in Bengaluru",
+  "locale": "en_IN",
+  "themeColor": "#172b44",
+  "email": "info@civiceye.co.in",
+  "sameAs": [
+    "https://www.instagram.com/civiceye_offcial/",
+    "https://www.linkedin.com/in/civiceye-official-21296242b",
+    "https://github.com/Crepify/civiceye"
+  ],
+  "publicRoutes": [
+    {
+      "path": "/",
+      "label": "Home",
+      "title": "CivicEye Bengaluru — Report potholes, garbage & civic issues",
+      "description": "Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified.",
+      "h1": "Making Bengaluru better, one report at a time",
+      "body": "CivicEye lets every citizen report potholes, garbage, broken street lights, open manholes, water leaks, sewage overflows and fallen trees in seconds. On-device AI detects the issue from your photo, neighbours confirm it on a live community map, and CivicEye escalates verified reports to BBMP, BWSSB, BESCOM, Bengaluru Traffic Police and the Karnataka Urban Development Department.",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    {
+      "path": "/features",
+      "label": "Features",
+      "title": "Features — AI civic reporting, live map & escalation | CivicEye Bengaluru",
+      "description": "CivicLENS AI photo detection, offline on-device YOLO, live community map with heatmaps, 3-confirm verification, SLA tracking and one-click escalation to BBMP, BWSSB and BESCOM.",
+      "h1": "CivicEye features",
+      "body": "AI photo analysis that detects potholes, garbage and broken infrastructure; an offline on-device detector; a live map with clustering and severity heatmaps; community verification where three confirmations mark a report verified; SLA timers with automatic escalation; and an authorities dashboard for ward officers.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "title": "About CivicEye — Civic tech for Bengaluru citizens",
+      "description": "CivicEye is a citizen-built civic-tech platform from Bengaluru that turns photos of potholes, garbage and broken streetlights into verified, trackable reports for local authorities.",
+      "h1": "About CivicEye",
+      "body": "CivicEye was built in Bengaluru to close the loop between citizens and city agencies. Reports are photo-backed, geo-tagged, AI-categorised and community-verified, so the people who fix roads, drains and street lights get clear, prioritised work — and citizens can see what happened next.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "title": "Contact CivicEye Bengaluru",
+      "description": "Get in touch with the CivicEye team for partnerships, BBMP ward integrations, press or support. Email info@civiceye.co.in.",
+      "h1": "Contact CivicEye",
+      "body": "Questions, partnership ideas or a ward that wants to pilot CivicEye? Email info@civiceye.co.in — we usually reply within two working days.",
+      "changefreq": "yearly",
+      "priority": "0.5"
+    },
+    {
+      "path": "/food-hygiene",
+      "label": "Food hygiene",
+      "title": "Report a food hygiene issue anonymously | CivicEye Bengaluru",
+      "description": "Anonymously report unhygienic food stalls, restaurants or canteens in Bengaluru. No sign-in needed.",
+      "h1": "Anonymous food hygiene reporting",
+      "body": "Spotted unsafe food handling? Send an anonymous food hygiene report — no account required. Only the content you type is sent.",
+      "changefreq": "yearly",
+      "priority": "0.4"
+    },
+    {
+      "path": "/privacy",
+      "label": "Privacy",
+      "title": "Privacy Policy | CivicEye Bengaluru",
+      "description": "How CivicEye collects, uses and protects your data, photos and location when you report civic issues.",
+      "h1": "Privacy Policy",
+      "body": "Read how CivicEye handles your account, the photos and locations you submit, and how faces and number plates are protected.",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "path": "/terms",
+      "label": "Terms",
+      "title": "Terms of Service | CivicEye Bengaluru",
+      "description": "The terms that apply when you use CivicEye to report and verify civic issues in Bengaluru.",
+      "h1": "Terms of Service",
+      "body": "The rules for using CivicEye: post genuine reports, respect privacy, and don't misuse escalation to public authorities.",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    }
+  ],
+  "privateTitles": {
+    "/map": "Live civic issues map",
+    "/live": "Live AI detection",
+    "/report": "Report an issue",
+    "/community": "Community feed",
+    "/dashboard": "Authorities dashboard",
+    "/login": "Sign in",
+    "/admin": "Admin",
+    "/debug": "Debug",
+    "/amrita": "Amrita Eye"
+  }
+}

@@ -1,23 +1,111 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-IN" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/civiceye-icon.svg" />
-    <link rel="apple-touch-icon" href="/civiceye-logo.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CivicEye Bengaluru — Report potholes, garbage & civic issues</title>
+    <meta
+      name="description"
+      content="Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://civiceye.co.in/" />
+    <meta name="application-name" content="CivicEye" />
+    <meta name="author" content="CivicEye" />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Bengaluru" />
+
+    <!-- Icons / PWA -->
+    <link rel="icon" type="image/svg+xml" href="/civiceye-icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#172b44" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="CivicEye" />
     <meta name="mobile-web-app-capable" content="yes" />
+
     <!-- Google Search Console domain ownership verification. Safe to keep permanently. -->
     <meta name="google-site-verification" content="o3RftdxrPrh-mUPdczebvvmIIFuu-yphC7JvpBNBgZU" />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Slack link previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CivicEye Bengaluru" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://civiceye.co.in/" />
+    <meta property="og:title" content="CivicEye Bengaluru — Report potholes, garbage & civic issues" />
     <meta
-      name="description"
-      content="CivicEye — Making cities better, one report at a time. Report potholes, broken street lights, garbage dumps and more, then track them on a live community map."
+      property="og:description"
+      content="Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified."
     />
-    <title>CivicEye — Making cities better, one report at a time</title>
+    <meta property="og:image" content="https://civiceye.co.in/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CivicEye — Report civic issues in Bengaluru" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CivicEye Bengaluru — Report potholes, garbage & civic issues" />
+    <meta
+      name="twitter:description"
+      content="Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified."
+    />
+    <meta name="twitter:image" content="https://civiceye.co.in/og-image.png" />
+    <meta name="twitter:image:alt" content="CivicEye — Report civic issues in Bengaluru" />
+
+    <!-- Structured data: tells Google exactly who/what CivicEye is (helps
+         separate us from other "CivicEye" brands in search). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://civiceye.co.in/#organization",
+            "name": "CivicEye Bengaluru",
+            "alternateName": ["CivicEye", "CivicEye India", "civiceye.co.in"],
+            "url": "https://civiceye.co.in/",
+            "logo": "https://civiceye.co.in/icon-512.png",
+            "email": "info@civiceye.co.in",
+            "areaServed": { "@type": "City", "name": "Bengaluru" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
+            "sameAs": [
+              "https://www.instagram.com/civiceye_offcial/",
+              "https://www.linkedin.com/in/civiceye-official-21296242b",
+              "https://github.com/Crepify/civiceye"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://civiceye.co.in/#website",
+            "url": "https://civiceye.co.in/",
+            "name": "CivicEye Bengaluru",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://civiceye.co.in/#organization" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://civiceye.co.in/#app",
+            "name": "CivicEye — Report Bengaluru",
+            "url": "https://civiceye.co.in/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any (installable PWA)",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "en-IN",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+            "featureList": [
+              "AI photo detection of potholes, garbage, broken street lights and sewage leaks",
+              "Live community map with severity heatmap",
+              "Community verification (3 confirmations)",
+              "One-click escalation to BBMP, BWSSB, BESCOM and Traffic Police"
+            ],
+            "publisher": { "@id": "https://civiceye.co.in/#organization" }
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,7 +114,14 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--seo-fallback--></div>
+    <noscript>
+      <p style="padding:16px;font-family:system-ui,sans-serif">
+        CivicEye needs JavaScript to report and map issues. Learn more on our
+        <a href="/about">About</a> and <a href="/features">Features</a> pages, or email
+        <a href="mailto:info@civiceye.co.in">info@civiceye.co.in</a>.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

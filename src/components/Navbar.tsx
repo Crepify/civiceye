@@ -7,8 +7,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { Drawer } from './Drawer';
 import { NotificationBell } from './NotificationBell';
 import { useAuth } from '@/hooks/useAuth';
-import { useBrand } from '@/hooks/useBrand';
-import { isAdminEmail } from '@/data/admins';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { cn } from '@/utils/cn';
 
 const NAV_LINKS = [
@@ -29,9 +28,8 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, signOut } = useAuth();
-  const { brand } = useBrand();
   const profileRef = useRef<HTMLDivElement>(null);
-  const isAdmin = isAdminEmail(user?.email, brand);
+  const { isAdmin } = useIsAdmin();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);

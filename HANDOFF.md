@@ -55,7 +55,7 @@ VITE_GEMINI_API_KEY=          # optional — see §7 (currently quota-blocked ke
 VITE_GEMINI_MODEL=gemini-2.0-flash
 VITE_GROQ_API_KEY=            # PRIMARY real AI engine — set & working
 VITE_GROQ_MODEL=qwen/qwen3.6-27b
-VITE_ADMIN_EMAILS=            # optional comma-separated extra admins
+# Admins: insert into public.admin_users (no admin emails in the bundle)
 VITE_APP_URL=                 # origin for QR/magic links
 VITE_AUTHORITIES=             # dashboard assign list
 ```
@@ -138,7 +138,7 @@ the ALTER/DO blocks at the top add them safely. Re-running the whole file is saf
 - `bl.ai.u4aid26006@bl.students.amrita.edu` → Amrita admin
 - `architrenjeev@gmail.com` → CivicEye admin
 - Teacher rule: any `@amrita.edu` email NOT `*.students.*` = Amrita admin
-- Add admins: edit `src/data/admins.ts`, or `VITE_ADMIN_EMAILS` env, or insert into
+- Add admins: insert into
   `admin_users` table.
 
 ---

@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const KEY = process.env.RF_KEY ?? process.env.VITE_ROBOFLOW_API_KEY ?? '';
+const KEY = process.env.RF_KEY ?? process.env.ROBOFLOW_API_KEY ?? '';
 const WORKSPACE = process.env.RF_WORKSPACE ?? 'aswathram-kumar';
 const WORKFLOW_ID = process.env.RF_WORKFLOW_ID ?? 'civiceye-pothole-reporting-starter-1786336062967';
 const SAMPLE = resolve('public/reports/pothole.jpg');

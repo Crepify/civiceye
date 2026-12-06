@@ -1,5 +1,5 @@
 import type { Profile, Report, ReportStatus, VoteType } from '@/types';
-import { supabase } from '@/lib/supabase';
+import { authHeaders, supabase } from '@/lib/supabase';
 import type { BrandId } from '@/types';
 
 /**
@@ -184,13 +184,12 @@ export const reportService = {
       }
     }
     if (reporterEmail) {
-      const webhookSecret = (import.meta as any)?.env?.VITE_EMAIL_WEBHOOK_SECRET || '';
+      // Authenticated with the admin's Supabase session — the server re-reads
+      // the report + reporter email from the DB. No shared secret in the bundle.
+      const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
       fetch('/api/report-resolved', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(webhookSecret ? { 'x-webhook-secret': webhookSecret } : {}),
-        },
+        headers,
         body: JSON.stringify({
           report: {
             id: data.id,
@@ -281,13 +280,12 @@ export const reportService = {
       }
     }
     if (reporterEmail) {
-      const webhookSecret = (import.meta as any)?.env?.VITE_EMAIL_WEBHOOK_SECRET || '';
+      // Authenticated with the admin's Supabase session — the server re-reads
+      // the report + reporter email from the DB. No shared secret in the bundle.
+      const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
       fetch('/api/report-resolved', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(webhookSecret ? { 'x-webhook-secret': webhookSecret } : {}),
-        },
+        headers,
         body: JSON.stringify({
           report: {
             id: data.id,

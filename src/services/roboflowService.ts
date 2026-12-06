@@ -1,5 +1,6 @@
 import type { AnalysisResult, CategoryId, Coordinates, Severity } from '@/types';
 import { detectBlur } from '@/utils/image';
+import { authHeaders } from '@/lib/supabase';
 
 /**
  * Roboflow inference client (free tier, no card).
@@ -12,9 +13,15 @@ import { detectBlur } from '@/utils/image';
  * The proxy forwards to Roboflow server-side (no CORS there) and returns the
  * response unchanged.
  *
- * Body: { image: "<base64>", api_key?: "<key>", model?: "<model/version>" }
- *   - no `model`  → runs the WORKFLOW (workspace + workflow_id from env)
+ * Body: { image: "<base64>", model?: "<model/version>" }
+ *   - no `model`  → runs the WORKFLOW (workspace + workflow_id set on the proxy)
  *   - with `model` → runs a standard detect.roboflow.com model
+ *
+ * SECURITY: the Roboflow API key lives ONLY on the proxy (Worker secret /
+ * Vercel env `ROBOFLOW_API_KEY`). The browser never sees it and never sends
+ * it — it authenticates with the user's Supabase session instead. Anything
+ * prefixed `VITE_` is baked into the public JS bundle, so there is
+ * deliberately no `VITE_ROBOFLOW_API_KEY` any more.
  *
  * REAL RESPONSE (grounded): the "CivicEye Pothole Reporting Starter" workflow
  * returns
@@ -23,14 +30,27 @@ import { detectBlur } from '@/utils/image';
  * Parser keys off real output names and never hard-codes them.
  */
 
-const API_KEY = import.meta.env.VITE_ROBOFLOW_API_KEY?.trim() ?? '';
+// Public, non-secret switches only.
+const ENABLED_FLAG = import.meta.env.VITE_ROBOFLOW_ENABLED?.trim().toLowerCase() ?? '';
 const WORKSPACE = import.meta.env.VITE_ROBOFLOW_WORKSPACE?.trim() ?? '';
 const WORKFLOW_ID = import.meta.env.VITE_ROBOFLOW_WORKFLOW_ID?.trim() ?? '';
 const MODEL = import.meta.env.VITE_ROBOFLOW_MODEL?.trim() ?? '';
 const PROXY_URL = import.meta.env.VITE_ROBOFLOW_PROXY_URL?.trim() ?? '';
 
-/** True when a full Roboflow target (workflow or model) is configured. */
-export const hasRoboflowKey = Boolean(API_KEY && (WORKSPACE && WORKFLOW_ID ? true : MODEL));
+/** Workflow mode unless only a standalone detect model is configured. */
+const USE_MODEL = Boolean(MODEL) && !(WORKSPACE && WORKFLOW_ID);
+
+/**
+ * True when cloud Roboflow should be attempted. The key itself is checked
+ * server-side; if it is missing there the proxy errors and the app falls
+ * back to on-device AI.
+ *   VITE_ROBOFLOW_ENABLED=false → force off
+ *   VITE_ROBOFLOW_ENABLED=true  → force on (proxy uses its own defaults)
+ *   otherwise on when a proxy URL / workflow / model is configured.
+ */
+export const hasRoboflowKey =
+  ENABLED_FLAG !== 'false' &&
+  (ENABLED_FLAG === 'true' || Boolean(PROXY_URL) || Boolean(WORKSPACE && WORKFLOW_ID) || Boolean(MODEL));
 
 /** Validate a proxy URL — reject placeholders like "<you>". */
 function isValidProxyUrl(url: string): boolean {
@@ -49,9 +69,9 @@ export const PROXY_TARGET = PROXY_URL
     : null
   : '/api/roboflow';
 
-/** Diagnostics for the UI/console. */
+/** Diagnostics for the UI/console (booleans only — no secrets). */
 export const roboflowConfig = {
-  apiKey: Boolean(API_KEY),
+  enabled: hasRoboflowKey,
   workspace: Boolean(WORKSPACE),
   workflowId: Boolean(WORKFLOW_ID),
   model: Boolean(MODEL),
@@ -60,14 +80,13 @@ export const roboflowConfig = {
 
 /** Human-readable reason Roboflow is skipped (or null when it will run). */
 export function roboflowStatus(): { ok: boolean; reason: string } {
-  if (!API_KEY) return { ok: false, reason: 'Missing VITE_ROBOFLOW_API_KEY.' };
-  if (WORKSPACE && WORKFLOW_ID) return { ok: true, reason: '' };
-  if (MODEL) return { ok: true, reason: '' };
+  if (hasRoboflowKey) return { ok: true, reason: '' };
+  if (ENABLED_FLAG === 'false') return { ok: false, reason: 'Disabled via VITE_ROBOFLOW_ENABLED=false.' };
   return {
     ok: false,
     reason:
-      'Incomplete Roboflow config: set VITE_ROBOFLOW_WORKSPACE and VITE_ROBOFLOW_WORKFLOW_ID ' +
-      '(or VITE_ROBOFLOW_MODEL) in addition to VITE_ROBOFLOW_API_KEY.',
+      'Cloud AI is not enabled: set VITE_ROBOFLOW_ENABLED=true (or VITE_ROBOFLOW_PROXY_URL) and put ' +
+      'ROBOFLOW_API_KEY on the server (Vercel env / Worker secret) — never in a VITE_ variable.',
   };
 }
 
@@ -99,6 +118,7 @@ async function postJsonWithRetry(
   url: string,
   body: string,
   timeoutMs: number,
+  extraHeaders: Record<string, string> = {},
   attempt = 0,
 ): Promise<Response> {
   // Each retry gets its OWN AbortController — otherwise firing the timeout
@@ -109,7 +129,7 @@ async function postJsonWithRetry(
   try {
     res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...extraHeaders },
       body,
       signal: controller.signal,
     });
@@ -118,7 +138,7 @@ async function postJsonWithRetry(
     const isAbort = err instanceof DOMException && err.name === 'AbortError';
     if (attempt + 1 < MAX_ATTEMPTS) {
       await sleep(BACKOFF_BASE_MS * 2 ** attempt);
-      return postJsonWithRetry(url, body, timeoutMs, attempt + 1);
+      return postJsonWithRetry(url, body, timeoutMs, extraHeaders, attempt + 1);
     }
     throw new RoboflowError(
       isAbort
@@ -135,7 +155,7 @@ async function postJsonWithRetry(
 
   if ((res.status === 429 || res.status >= 500) && attempt + 1 < MAX_ATTEMPTS) {
     await sleep(BACKOFF_BASE_MS * 2 ** attempt);
-    return postJsonWithRetry(url, body, timeoutMs, attempt + 1);
+    return postJsonWithRetry(url, body, timeoutMs, extraHeaders, attempt + 1);
   }
 
   return res;
@@ -372,7 +392,7 @@ export function extractAnnotatedImage(node: unknown): string | null {
 /* ------------------------------------------------------------------ */
 
 /** Call the Roboflow proxy (Worker or /api/roboflow). */
-async function callProxy(body: { image: string; api_key?: string; model?: string }): Promise<unknown> {
+async function callProxy(body: { image: string; model?: string }): Promise<unknown> {
   if (!PROXY_TARGET) {
     throw new RoboflowError(
       'VITE_ROBOFLOW_PROXY_URL is invalid (looks like a placeholder, e.g. <you>). ' +
@@ -388,6 +408,7 @@ async function callProxy(body: { image: string; api_key?: string; model?: string
     PROXY_TARGET,
     JSON.stringify(body),
     REQUEST_TIMEOUT_MS,
+    await authHeaders(),
   );
 
   if (!res.ok) {
@@ -420,20 +441,18 @@ async function runRoboflowInference(photo: string): Promise<RoboflowInference> {
   let predictions: RoboflowPrediction[] = [];
   let annotatedImage: string | null = null;
 
-  if (WORKSPACE && WORKFLOW_ID) {
-    data = await callProxy({ image: match[1], api_key: API_KEY });
+  if (!USE_MODEL) {
+    data = await callProxy({ image: match[1] });
     const outputs = (data as { outputs?: unknown[] })?.outputs ?? [];
     const roots = outputs.length > 0 ? outputs : [data];
     for (const entry of roots) {
       predictions = predictions.concat(extractPredictions(entry));
       annotatedImage = annotatedImage ?? extractAnnotatedImage(entry);
     }
-  } else if (MODEL) {
-    data = await callProxy({ image: match[1], api_key: API_KEY, model: MODEL });
+  } else {
+    data = await callProxy({ image: match[1], model: MODEL });
     predictions = extractPredictions(data);
     annotatedImage = extractAnnotatedImage(data);
-  } else {
-    throw new RoboflowError('No Roboflow target configured (workspace+workflow or model).');
   }
 
   return { predictions, annotatedImage };
@@ -484,7 +503,7 @@ export async function analyzePhotoWithRoboflow(
   base.annotatedImage = annotatedImage;
   if (predictions.length === 0) {
     base.description =
-      WORKSPACE && WORKFLOW_ID
+      !USE_MODEL
         ? 'The workflow ran, but it returned no detection data. Expose the predictions as a workflow output, or use a detect.roboflow.com model URL.'
         : 'The model did not detect any known civic issue in this photo.';
     return base;

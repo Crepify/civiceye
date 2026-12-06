@@ -19,10 +19,10 @@ tries engines in order and uses the **first one that succeeds**:
       │  only accepted if it maps to a real civic category with ≥ 0.35 confidence
       ▼
  ② ROBOFLOW   (CivicLENS — real object detection, trained on civic issues)
-      │  only if VITE_ROBOFLOW_API_KEY (+ workspace/workflow or model) set
+      │  only if enabled (VITE_ROBOFLOW_ENABLED / proxy URL); key = server-only ROBOFLOW_API_KEY
       ▼
  ③ HUGGING FACE (DETR object detector — cloud backup)
-      │  only if VITE_HF_API_TOKEN set
+      │  only if VITE_HF_ENABLED=true; token = server-only HF_API_TOKEN via /api/huggingface
       ▼
  ④ BUILT-IN MOCK (always works, deterministic per photo)
 ```
@@ -259,6 +259,11 @@ export async function analyzeOnDevice(photo: string, coordinates: Coordinates | 
 
 ### File 3b — `src/services/huggingfaceService.ts` (new)
 
+> ⚠️ **Superseded (Dec 2026 security fix):** the listing below is the original
+> version that read `VITE_HF_API_TOKEN` in the browser — that leaks the token
+> in the public bundle. The current file calls `/api/huggingface`, which adds
+> the server-only `HF_API_TOKEN`. See `SECURITY.md`.
+
 ```ts
 import type { AnalysisResult, CategoryId, Coordinates, Severity } from '@/types';
 import { detectBlur } from '@/utils/image';
@@ -475,7 +480,9 @@ VITE_AI_ONDEVICE=true
 VITE_ONDEVICE_MODEL=Xenova/yolos-tiny
 
 # ② ROBOFLOW (primary cloud engine)
-VITE_ROBOFLOW_API_KEY=REPLACE_WITH_YOUR_KEY
+# Key is SERVER-ONLY (Vercel env + Worker secret) — never VITE_:
+ROBOFLOW_API_KEY=REPLACE_WITH_YOUR_KEY
+VITE_ROBOFLOW_ENABLED=true
 VITE_ROBOFLOW_WORKSPACE=REPLACE_WITH_YOUR_WORKSPACE      # e.g. aswathram-kumar
 VITE_ROBOFLOW_WORKFLOW_ID=REPLACE_WITH_YOUR_WORKFLOW_ID  # e.g. civiceye-pothole-reporting-starter-1786336062967
 # Alternative to workflow: a simple detect model (model/version)
@@ -485,7 +492,8 @@ VITE_ROBOFLOW_MODEL=
 VITE_ROBOFLOW_PROXY_URL=
 
 # ③ HUGGING FACE (cloud backup)
-VITE_HF_API_TOKEN=REPLACE_WITH_YOUR_TOKEN
+HF_API_TOKEN=REPLACE_WITH_YOUR_TOKEN   # server-only
+VITE_HF_ENABLED=true
 VITE_HF_MODEL=facebook/detr-resnet-50
 
 # --- Everything else (already configured) ----------------------------
@@ -563,10 +571,10 @@ trained on potholes → you should see the CivicLENS badge and a high confidence
    ```
    VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_GOOGLE_MAPS_API_KEY,
    VITE_AI_ONDEVICE, VITE_ONDEVICE_MODEL,
-   VITE_ROBOFLOW_API_KEY, VITE_ROBOFLOW_WORKSPACE, VITE_ROBOFLOW_WORKFLOW_ID,
+   VITE_ROBOFLOW_ENABLED, VITE_ROBOFLOW_WORKSPACE, VITE_ROBOFLOW_WORKFLOW_ID,
    VITE_ROBOFLOW_MODEL, VITE_ROBOFLOW_PROXY_URL,
-   VITE_HF_API_TOKEN, VITE_HF_MODEL,
-   VITE_APP_URL, ROBOFLOW_API_KEY
+   VITE_HF_ENABLED, VITE_HF_MODEL,
+   VITE_APP_URL, ROBOFLOW_API_KEY, HF_API_TOKEN   (last two: server-only, no VITE_)
    ```
 3. **Redeploy** (Deployments → latest → ⋯ → Redeploy). Vite bakes VITE_* values into
    the bundle at build time, so env changes need a rebuild.

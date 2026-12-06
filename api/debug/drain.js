@@ -1,3 +1,5 @@
+import { safeEqual } from '../_auth.js';
+
 /**
  * POST /api/debug/drain — Vercel Log Drain receiver
  * Point Vercel Log Drain at https://your-app/api/debug/drain
@@ -44,13 +46,17 @@ export default async function handler(req, res) {
     return;
   }
 
-  const SECRET = process.env.VERCEL_DRAIN_SECRET || '';
-  if (SECRET) {
-    const auth = req.headers.authorization || '';
-    if (!auth.includes(SECRET)) {
-      res.status(401).send('Unauthorized');
-      return;
-    }
+  // FAIL CLOSED: no secret configured → endpoint disabled.
+  const SECRET = (process.env.VERCEL_DRAIN_SECRET || '').trim();
+  if (!SECRET) {
+    res.status(503).json({ error: 'Log drain disabled. Set VERCEL_DRAIN_SECRET.' });
+    return;
+  }
+  const auth = String(req.headers.authorization || '');
+  const provided = auth.replace(/^Bearer\s+/i, '');
+  if (!safeEqual(provided, SECRET)) {
+    res.status(401).send('Unauthorized');
+    return;
   }
 
   const contentType = req.headers['content-type'] || '';
@@ -67,7 +73,13 @@ export default async function handler(req, res) {
       })
       .filter(Boolean);
   } else {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    let body;
+    try {
+      body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
+    } catch {
+      res.status(400).json({ error: 'Invalid JSON.' });
+      return;
+    }
     entries = Array.isArray(body) ? body : [body];
   }
 

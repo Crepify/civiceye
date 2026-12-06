@@ -1,6 +1,6 @@
 /* CivicEye service worker — simple cache-first for static assets,
  * network-first for HTML/navigation. No libraries. */
-const CACHE = 'civiceye-v1';
+const CACHE = 'civiceye-v2';
 const STATIC_ASSETS = [
   '/',
   '/manifest.webmanifest',
@@ -26,6 +26,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Never cache API responses (they can contain private data / logs).
+  if (url.pathname.startsWith('/api/')) return;
 
   // HTML / navigations: network first, fall back to cache.
   if (req.mode === 'navigate') {

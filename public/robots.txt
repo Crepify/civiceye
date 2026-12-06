@@ -1,0 +1,15 @@
+# CivicEye Bengaluru — https://civiceye.co.in
+User-agent: *
+Allow: /
+# Signed-in / personal areas and internal tooling — nothing useful to index.
+Disallow: /api/
+Disallow: /admin
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+
+Sitemap: https://civiceye.co.in/sitemap.xml

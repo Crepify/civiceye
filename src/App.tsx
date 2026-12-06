@@ -40,6 +40,7 @@ import { AmritaAbout } from '@/pages/AmritaAbout';
 import { AmritaFeatures } from '@/pages/AmritaFeatures';
 import { AmritaContact } from '@/pages/AmritaContact';
 import { AmritaLegalPage } from '@/pages/AmritaLegalPage';
+import { usePageSeo } from '@/seo/usePageSeo';
 
 /**
  * CivicEye / Amrita Eye application shell.
@@ -53,6 +54,9 @@ export default function App() {
   // Show the Amrita Eye chrome on the /amrita route too, not just for
   // @amrita.edu logins — matches the koushikkkkkkkkkk.github.io preview.
   const amritaChrome = isAmrita || location.pathname.startsWith('/amrita');
+
+  // Per-route title / description / canonical / robots (see src/seo/).
+  usePageSeo(location.pathname);
 
   // Browsers gate audio behind a user gesture; arm it once per visit.
   useEffect(() => {
@@ -79,8 +83,12 @@ export default function App() {
     location.pathname.startsWith('/reset');
   const isLegalPage =
     location.pathname === '/privacy' || location.pathname === '/terms';
-  // Public (no-login) pages: legal pages + anonymous food-hygiene form.
-  const isPublicPage = isLegalPage || location.pathname === '/food-hygiene';
+  // Public (no-login) pages: the marketing pages (so visitors, press and
+  // search engines can see what CivicEye is), legal pages and the anonymous
+  // food-hygiene form. Reporting, the map, community and dashboards still
+  // require sign-in.
+  const isMarketingPage = ['/', '/about', '/features', '/contact'].includes(location.pathname);
+  const isPublicPage = isLegalPage || isMarketingPage || location.pathname === '/food-hygiene';
 
   // DEMO MODE (VITE_DEMO_MODE=true): bypass the login gate so pages render
   // without a Supabase session — used for screenshots & live demos.
@@ -160,7 +168,7 @@ export default function App() {
           always keep chrome so users can navigate away. */}
       {!isAuthPage ? (amritaChrome ? <NavbarAmrita /> : <Navbar />) : null}
       {/* Global one-tap SOS (only shows for signed-in users; not on anonymous public forms). */}
-      {!isAuthPage && !isPublicPage ? <SOSButton /> : null}
+      {!isAuthPage && !isLegalPage && location.pathname !== '/food-hygiene' ? <SOSButton /> : null}
       <AnimatePresence mode="wait">
         <motion.main
           key={location.pathname}

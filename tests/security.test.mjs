@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { publicOrigin, safeEqual } from '../api/_auth.js';
+import roboflow from '../api/roboflow.js';
+import huggingface from '../api/huggingface.js';
+import reportResolved from '../api/report-resolved.js';
+import reportAuthority from '../api/report-authority.js';
+import debugLogs from '../api/debug/logs.js';
+import debugChat from '../api/debug/chat.js';
+import drain from '../api/debug/drain.js';
+
+function mockRes() {
+  return {
+    headers: {},
+    setHeader(k, v) { this.headers[k] = v; return this; },
+    writeHead(code) { this.statusCode = code; return this; },
+    write() { return true; },
+    status(c) { this.statusCode = c; return this; },
+    json(b) { this.body = b; return this; },
+    send(b) { this.body = b; return this; },
+    end() { return this; },
+  };
+}
+
+async function call(handler, req) {
+  const res = mockRes();
+  await handler({ method: 'POST', headers: {}, query: {}, body: {}, ...req }, res);
+  return res;
+}
+
+function withEnv(vars, fn) {
+  return async () => {
+    const prev = { ...process.env };
+    Object.assign(process.env, vars);
+    for (const [k, v] of Object.entries(vars)) if (v === undefined) delete process.env[k];
+    try {
+      await fn();
+    } finally {
+      process.env = prev;
+    }
+  };
+}
+
+test('safeEqual is exact and rejects empty values', () => {
+  assert.equal(safeEqual('abc', 'abc'), true);
+  assert.equal(safeEqual('abc', 'abd'), false);
+  assert.equal(safeEqual('', ''), false);
+  assert.equal(safeEqual(undefined, 'x'), false);
+});
+
+test('publicOrigin ignores spoofed Host headers', withEnv({ APP_URL: undefined }, () => {
+  assert.equal(publicOrigin({ headers: { host: 'evil.example' } }), 'https://civiceye.co.in');
+  assert.equal(publicOrigin({ headers: { host: 'www.civiceye.co.in' } }), 'https://www.civiceye.co.in');
+}));
+
+test('roboflow proxy requires a signed-in user and never trusts a client api_key', async () => {
+  const res = await call(roboflow, { body: { image: 'AAAA', api_key: 'attacker-key' } });
+  assert.equal(res.statusCode, 401);
+});
+
+test('huggingface proxy requires a signed-in user', async () => {
+  const res = await call(huggingface, { body: { image: 'AAAA' } });
+  assert.equal(res.statusCode, 401);
+});
+
+test('report-authority requires a signed-in user', async () => {
+  const res = await call(reportAuthority, {
+    body: { authorityId: 'bbmp-42', report: { title: 't', category: 'pothole' } },
+  });
+  assert.equal(res.statusCode, 401);
+});
+
+test('report-resolved rejects anonymous calls and wrong webhook secrets', withEnv({ EMAIL_WEBHOOK_SECRET: 'real-secret' }, async () => {
+  const anon = await call(reportResolved, { body: { report: { id: 'x', reporterEmail: 'a@b.co', title: 't' } } });
+  assert.equal(anon.statusCode, 401);
+  const wrong = await call(reportResolved, {
+    headers: { 'x-webhook-secret': 'guess' },
+    body: { report: { reporterEmail: 'a@b.co', title: 't' } },
+  });
+  assert.equal(wrong.statusCode, 401);
+}));
+
+test('debug endpoints fail closed when DEBUG_ACCESS_KEY is unset', withEnv({ DEBUG_ACCESS_KEY: undefined }, async () => {
+  const logs = await call(debugLogs, { method: 'GET', query: { source: 'supabase' } });
+  assert.equal(logs.statusCode, 503);
+  const info = await call(debugLogs, { method: 'GET', query: { source: 'info' } });
+  assert.equal(info.body.authorized, false);
+  assert.equal(info.body.provider, undefined, 'info must not reveal providers to anonymous callers');
+  const chat = await call(debugChat, { body: { messages: [{ role: 'user', content: 'hi' }] } });
+  assert.equal(chat.statusCode, 503);
+}));
+
+test('debug endpoints reject a wrong key', withEnv({ DEBUG_ACCESS_KEY: 'k3y' }, async () => {
+  const logs = await call(debugLogs, { method: 'GET', headers: { 'x-debug-key': 'nope' }, query: { source: 'supabase' } });
+  assert.equal(logs.statusCode, 401);
+}));
+
+test('log drain fails closed without VERCEL_DRAIN_SECRET', withEnv({ VERCEL_DRAIN_SECRET: undefined }, async () => {
+  const res = await call(drain, { body: [] });
+  assert.equal(res.statusCode, 503);
+}));

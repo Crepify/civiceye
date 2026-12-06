@@ -65,27 +65,29 @@ npm run typecheck    # typescript only
 ## 🔐 Authentication
 
 - Supabase Auth: email + password, magic link, password reset.
-- Login-first — every page redirects to `/login` when signed out.
-- **Admin rule:** emails in `src/data/admins.ts` (or `VITE_ADMIN_EMAILS`) are admins. Every `@amrita.edu` email that is **not** a `*.students.*` address is an Amrita Eye admin.
+- Public pages: `/`, `/about`, `/features`, `/contact`, `/privacy`, `/terms`, `/food-hygiene` (indexable, prerendered for SEO). Reporting, map, community and dashboards require sign-in.
+- **Admin rule:** decided by the database function `public.is_admin()` — rows in the `admin_users` table, plus every `@amrita.edu` email that is **not** a `*.students.*` address. Admin emails are no longer shipped in the JS bundle.
 
 ---
 
 ## 🌍 Environment variables
 
-All keys are stored on **Vercel** (or `.env` locally). Every `VITE_` var is read at build time — set them, then **Redeploy**.
+All keys are stored on **Vercel** (or `.env` locally). Every `VITE_` var is **baked into the public JS bundle** at build time — so only public values may use that prefix. Private keys have **no** `VITE_` prefix and are only read by `/api/*` or the Cloudflare Worker. See [SECURITY.md](SECURITY.md).
 
 | Variable | Purpose |
 | --- | --- |
 | `VITE_SUPABASE_URL` · `VITE_SUPABASE_ANON_KEY` | Supabase project (auth + data + storage) |
 | `VITE_GOOGLE_MAPS_API_KEY` | Real Google Maps (optional; fallback map otherwise) |
-| `VITE_ROBOFLOW_API_KEY` | CivicLENS AI — real object detection (primary engine) |
+| `ROBOFLOW_API_KEY` *(server-only)* | CivicLENS AI key — Vercel env + Worker secret. **Never** `VITE_` |
+| `VITE_ROBOFLOW_ENABLED` | `true` to use CivicLENS cloud AI (auto-on when a proxy/workflow is set) |
 | `VITE_ROBOFLOW_WORKSPACE` | Roboflow workspace slug |
 | `VITE_ROBOFLOW_WORKFLOW_ID` | Roboflow workflow slug (your pothole workflow) |
 | `VITE_ROBOFLOW_PROXY_URL` | Cloudflare Worker URL for Roboflow (30s timeout; else Vercel `/api/roboflow`) |
 | `VITE_AI_ONDEVICE` · `VITE_ONDEVICE_MODEL` | On-device AI (default `true`, model `Xenova/yolos-tiny`) |
 | `VITE_ONDEVICE_YOLO_URL` · `VITE_ONDEVICE_YOLO_LABELS` | Custom civic YOLO ONNX model (optional — detect potholes etc. on-device) |
-| `VITE_HF_API_TOKEN` · `VITE_HF_MODEL` | Hugging Face backup (default `facebook/detr-resnet-50`) |
-| `VITE_ADMIN_EMAILS` | Extra comma-separated admin emails |
+| `HF_API_TOKEN` *(server-only)* · `VITE_HF_ENABLED` · `VITE_HF_MODEL` | Hugging Face backup via `/api/huggingface` (default `facebook/detr-resnet-50`) |
+| `EMAIL_WEBHOOK_SECRET` *(server-only)* | Optional server-to-server secret for `/api/report-resolved` |
+| `DEBUG_ACCESS_KEY` *(server-only)* | Enables `/debug` tools (disabled when unset) |
 | `VITE_APP_URL` | Public origin (QR + magic links) |
 
 **SMTP / EmailJS (optional):** `SMTP_HOST/PORT/USER/PASS/FROM` or `VITE_EMAILJS_SERVICE_ID/TEMPLATE_ID/PUBLIC_KEY` enable real authority escalation emails. Without them, the app falls back to `mailto:`.
@@ -97,7 +99,7 @@ All keys are stored on **Vercel** (or `.env` locally). Every `VITE_` var is read
 1. **CivicLENS AI (Roboflow)** — **PRIMARY** cloud engine, trained on civic issues. Runs via a proxy (Cloudflare Worker preferred, or `/api/roboflow`).
 2. **Custom on-device YOLO** *(fallback)* — if `VITE_ONDEVICE_YOLO_URL` is set, runs your YOLO ONNX model in the browser (Crepify/CivicEyeModel). Used when Roboflow is unavailable/unconfigured — free, private, offline.
 3. **On-device (Transformers.js)** — general COCO model, only trusted when it confidently maps to a civic category.
-4. **Hugging Face Inference API** — cloud backup (needs `VITE_HF_API_TOKEN`).
+4. **Hugging Face Inference API** — cloud backup via `/api/huggingface` (server env `HF_API_TOKEN` + `VITE_HF_ENABLED=true`).
 5. **Built-in estimate** — last resort, clearly labeled.
 
 Photos are compressed before sending (768px, JPEG ~72) to stay within free-tier quotas.

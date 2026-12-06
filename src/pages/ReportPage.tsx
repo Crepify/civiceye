@@ -844,7 +844,7 @@ function AnalysisResultCard({
           ) : (
             <>
               <Info className="h-3.5 w-3.5" />
-              Built-in estimate — add VITE_AI_ONDEVICE or VITE_ROBOFLOW_API_KEY for real vision
+              Built-in estimate — enable on-device AI or CivicLENS cloud AI for real vision
             </>
           )}
         </p>

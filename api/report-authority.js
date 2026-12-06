@@ -29,22 +29,8 @@
  */
 
 import nodemailer from 'nodemailer';
+import { clientIp, getSessionUser, publicOrigin, rateLimit } from './_auth.js';
 
-const rateMap = new Map();
-function rateLimit(ip, max, windowMs) {
-  const now = Date.now();
-  const entry = rateMap.get(ip);
-  if (!entry || now - entry.start > windowMs) {
-    rateMap.set(ip, { count: 1, start: now });
-    return true;
-  }
-  if (entry.count >= max) return false;
-  entry.count++;
-  return true;
-}
-function getClientIp(req) {
-  return (req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.headers['x-real-ip'] || 'unknown');
-}
 function sanitizeString(input, maxLen = 5000) {
   if (typeof input !== 'string') return '';
   let cleaned = input.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '').replace(/javascript\s*:/gi, '').slice(0, maxLen);
@@ -124,12 +110,12 @@ function emailFor(authorityId) {
 }
 
 function originFromReq(req) {
-  const host = (process.env.APP_URL || '').replace(/https?:\/\//, '')
-    || req.headers['x-forwarded-host']
-    || req.headers.host
-    || 'civiceye.co.in';
-  const proto = req.headers['x-forwarded-proto'] || 'https';
-  return `${proto}://${host}`;
+  return publicOrigin(req);
+}
+
+/** Only link photos hosted in our Supabase Storage — never arbitrary URLs. */
+function storageLink(u) {
+  return typeof u === 'string' && /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/report-photos\/[^\s"'<>]+$/i.test(u) ? u : null;
 }
 
 function buildEmail({ authority, report, message, ref, origin }) {
@@ -139,7 +125,9 @@ function buildEmail({ authority, report, message, ref, origin }) {
   const mapsUrl = hasCoords ? `https://www.google.com/maps?q=${lat},${lng}` : null;
   const mapsDirUrl = hasCoords ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : null;
   origin = origin || 'https://civiceye.co.in';
-  const reportUrl = report.url || (report.id ? `${origin}/${report.scope === 'campus' ? 'amrita/' : ''}report/${report.id}` : null);
+  const safeId = /^[A-Za-z0-9-]{1,64}$/.test(String(report.id || '')) ? report.id : null;
+  // Only ever link to our own site — never a client-supplied URL.
+  const reportUrl = (safeId ? `${origin}/${report.scope === 'campus' ? 'amrita/' : ''}report/${safeId}` : null);
   const appName = report.scope === 'campus' ? 'Amrita Eye' : 'CivicEye';
   const isCampus = report.scope === 'campus';
   const severityUpper = String(report.severity || '').toUpperCase();
@@ -217,8 +205,8 @@ function buildEmail({ authority, report, message, ref, origin }) {
     `Location: ${report.locationName} (${lat}, ${lng})`,
     `Maps: ${mapsUrl}`,
     `Report: ${reportUrl}`,
-    `Original: ${report.image}`,
-    hasAnnotated ? `Annotated: ${ai.annotatedImage}` : '',
+    storageLink(report.image) ? `Original: ${storageLink(report.image)}` : '',
+    storageLink(ai.annotatedImage) ? `Annotated: ${storageLink(ai.annotatedImage)}` : '',
     `Description: ${report.description}`,
     message ? `Note: ${message}` : '',
     ai.summary ? `AI: ${ai.summary} ${ai.confidence ? Math.round(ai.confidence*100)+'%' : ''}` : '',
@@ -245,6 +233,24 @@ export default async function handler(req, res) {
     return;
   }
 
+  const ip = clientIp(req);
+  if (!rateLimit(`authority-ip:${ip}`, 10, 60_000)) {
+    res.status(429).json({ error: 'Too many requests. Please wait a minute.' });
+    return;
+  }
+
+  // Only signed-in users can send official emails through our SMTP account.
+  // Without this anyone with curl could spam government inboxes in our name.
+  const session = await getSessionUser(req);
+  if (!session.user) {
+    res.status(session.status).json({ error: session.error });
+    return;
+  }
+  if (!rateLimit(`authority-user:${session.user.id}`, 10, 10 * 60_000)) {
+    res.status(429).json({ error: 'Too many escalations from this account. Try again later.' });
+    return;
+  }
+
   const raw = req.body;
   if (!raw || JSON.stringify(raw).length > MAX_BODY_CHARS) {
     res.status(413).json({ error: 'Payload too large.' });
@@ -259,6 +265,8 @@ export default async function handler(req, res) {
   }
 
   const report = raw.report || {};
+  // The reply-to address is the VERIFIED account email, never a client value.
+  report.reporterEmail = session.user.email || undefined;
   if (!report.title || !report.category) {
     res.status(400).json({ error: '`report.title` and `report.category` are required.' });
     return;

@@ -1,5 +1,8 @@
+import { requireDebugAccess } from '../_auth.js';
+
 /**
- * GET /api/debug/logs?source=supabase|vercel
+ * GET /api/debug/logs?source=supabase|vercel|info
+ * (`info` replaces the old /api/debug/info route — one fewer function.)
  */
 
 let drainedLogs = [];
@@ -90,16 +93,39 @@ export default async function handler(req, res) {
     return;
   }
 
-  const ACCESS_KEY = process.env.DEBUG_ACCESS_KEY || '';
-  if (ACCESS_KEY) {
-    const provided = req.headers['x-debug-key'] || '';
-    if (provided !== ACCESS_KEY) {
-      res.status(401).json({ error: 'Unauthorized — wrong or missing debug access key.' });
+  const source = String(req.query.source || 'supabase');
+
+  // Unauthenticated callers only learn that a key is required — nothing about
+  // which providers / keys are configured.
+  const denied = await requireDebugAccess(req);
+  if (denied) {
+    if (source === 'info') {
+      res.status(200).json({ requiresKey: true, authorized: false, reason: denied.error });
       return;
     }
+    res.status(denied.status).json({ error: denied.error });
+    return;
   }
 
-  const source = req.query.source || 'supabase';
+  if (source === 'info') {
+    const hasApiKey = Boolean(
+      process.env.OPENCODE_API_KEY ||
+        process.env.OPENROUTER_API_KEY ||
+        process.env.DEEPSEEK_API_KEY ||
+        process.env.LLM_API_KEY,
+    );
+    res.status(200).json({
+      requiresKey: true,
+      authorized: true,
+      supabaseConfigured: Boolean(process.env.SUPABASE_ACCESS_TOKEN && process.env.SUPABASE_PROJECT_REF),
+      hasApiKey,
+      provider: process.env.OPENCODE_API_KEY ? 'opencode' : process.env.OPENROUTER_API_KEY ? 'openrouter' : process.env.DEEPSEEK_API_KEY ? 'deepseek' : 'none',
+      mockMode: process.env.MOCK_LLM === '1',
+      model: process.env.LLM_DEBUG_MODEL || process.env.LLM_MODEL || 'deepseek/deepseek-chat:free',
+    });
+    return;
+  }
+
 
   try {
     if (source === 'supabase') {
@@ -135,6 +161,7 @@ export default async function handler(req, res) {
 
     res.status(400).json({ error: `Unknown source "${source}". Use supabase or vercel.` });
   } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to fetch logs.' });
+    console.error('[debug/logs]', err);
+    res.status(500).json({ error: 'Failed to fetch logs.' });
   }
 }

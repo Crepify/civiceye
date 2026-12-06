@@ -2,8 +2,7 @@ import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ScanLine, Upload, CheckCircle2, AlertTriangle, RefreshCcw, ShieldCheck } from 'lucide-react';
-import { useBrand } from '@/hooks/useBrand';
-import { isAdminEmail } from '@/data/admins';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { useReports } from '@/hooks/useReports';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/lib/supabase';
@@ -30,8 +29,7 @@ async function imageUrlToDataUrl(url: string): Promise<string> {
 export function AdminBackfill() {
   const { reports, refresh } = useReports();
   const { user } = useAuth();
-  const { brand } = useBrand();
-  const isAdmin = isAdminEmail(user?.email, brand);
+  const { isAdmin } = useIsAdmin();
   const [processing, setProcessing] = useState<string | null>(null);
   const [results, setResults] = useState<Record<string, string>>({});
   const [bulkRunning, setBulkRunning] = useState(false);
@@ -103,7 +101,7 @@ export function AdminBackfill() {
         }
       } else {
         engineNote =
-          'Roboflow not configured (VITE_ROBOFLOW_API_KEY missing on the server that built this bundle); used local boxes. ' +
+          'Roboflow not enabled in this build (set VITE_ROBOFLOW_ENABLED=true; key stays server-side as ROBOFLOW_API_KEY); used local boxes. ' +
           `proxy=${roboflowConfig.proxyUrl || '/api/roboflow'}`;
       }
 
