@@ -15,6 +15,8 @@ const NAV_LINKS = [
   { to: '/map', label: 'Map' },
   { to: '/live', label: 'Live AI' },
   { to: '/community', label: 'Community' },
+  { to: '/stats', label: 'Stats' },
+  { to: '/helplines', label: 'Helplines' },
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact' },
@@ -181,6 +183,24 @@ export function Navbar() {
                         CivicEye member
                       </span>
                     </div>
+                    <Link
+                      to="/account"
+                      onClick={() => setProfileOpen(false)}
+                      className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5"
+                    >
+                      <User className="h-4 w-4" />
+                      My reports & settings
+                    </Link>
+                    {isAdmin ? (
+                      <Link
+                        to="/admin/console"
+                        onClick={() => setProfileOpen(false)}
+                        className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5"
+                      >
+                        <ShieldCheck className="h-4 w-4" />
+                        Admin console
+                      </Link>
+                    ) : null}
                     <button
                       onClick={() => void handleSignOut()}
                       className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-white/5"
@@ -249,10 +269,16 @@ export function Navbar() {
                 Sign in
               </Link>
             ) : (
+              <>
+              <Link to="/account" className="btn-secondary w-full">
+                <User className="h-4 w-4" />
+                My reports & settings
+              </Link>
               <button onClick={() => void handleSignOut()} className="btn-secondary w-full">
                 <LogOut className="h-4 w-4" />
                 Sign out ({user.email?.split('@')[0]})
               </button>
+              </>
             )}
             <Link to="/report" className="btn-primary w-full">
               <Plus className="h-4 w-4" />

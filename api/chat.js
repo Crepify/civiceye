@@ -9,6 +9,7 @@
  */
 
 import { requireAmritaSession } from './_amrita-auth.js';
+import { isAllowedOrigin, bumpAiUsage } from './_auth.js';
 
 const MAX_HISTORY = 12;
 
@@ -153,28 +154,10 @@ function amritaEyeFrontendPrompt(extraContext) {
 const CAMPUS_ADDRESS_PLACEHOLDER = 'info@blr.amrita.edu · 080 - 25183700 · Kasavanahalli, Bengaluru';
 
 function allowedOrigin(origin) {
-  // Allow origins from explicit env CIVICEYE_ORIGIN (comma-separated). If
-  // unset, accept the production domain, all Vercel preview deployments
-  // (for PR/staging previews), and common local-dev hosts. CORS is not a
-  // security boundary for this endpoint (it's a public-facing LLM helper
-  // with no auth) — we just don't want to be an open relay for arbitrary
-  // third-party sites.
-  const cfg = (process.env.CIVICEYE_ORIGIN || '').trim();
-  const extra = cfg ? cfg.split(',').map((s) => s.trim()).filter(Boolean) : [];
-  const allowed = [
-    'https://civiceye.co.in',
-    'https://www.civiceye.co.in',
-    'https://civiceye-pied.vercel.app',
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    ...extra,
-  ];
-  if (!origin) return '*';
-  // Allow any vercel.app preview deployment (civiceye-*.vercel.app) so PR
-  // previews work without adding each subdomain individually.
-  if (/\.vercel\.app$/.test(new URL(origin).hostname)) return origin;
-  if (allowed.includes(origin)) return origin;
-  return null;
+  // Same allowlist as every other /api route (see _auth.js). Requests with
+  // no Origin header (same-origin GET/curl) get no CORS header at all.
+  if (!origin) return null;
+  return isAllowedOrigin(origin) ? origin : null;
 }
 
 function corsHeaders(origin) {
@@ -308,6 +291,7 @@ export default async function handler(req, res) {
     return;
   }
 
+  void bumpAiUsage('chat');
   const last = messages[messages.length - 1].content;
   const brand = body?.brand === 'amrita' ? 'amrita' : 'civiceye';
   if (brand === 'amrita') {

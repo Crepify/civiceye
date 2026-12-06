@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom';
 import { primeComicAudio } from '@/utils/comicSound';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -8,6 +8,8 @@ import { NavbarAmrita } from '@/components/NavbarAmrita';
 import { FooterAmrita } from '@/components/FooterAmrita';
 import { SOSButton } from '@/components/SOSButton';
 import { RequireAuth } from '@/components/RequireAuth';
+import { Loader } from '@/components/Loader';
+import { AccessibilityMenu } from '@/components/civic/AccessibilityMenu';
 import { Landing } from '@/pages/Landing';
 import { AmritaEye } from '@/pages/AmritaEye';
 import { useBrand } from '@/hooks/useBrand';
@@ -42,6 +44,18 @@ import { AmritaContact } from '@/pages/AmritaContact';
 import { AmritaLegalPage } from '@/pages/AmritaLegalPage';
 import { usePageSeo } from '@/seo/usePageSeo';
 
+// New Phase-2 pages are code-split so the landing bundle stays small.
+const HelplinesPage = lazy(() => import('@/pages/HelplinesPage'));
+const StatsPage = lazy(() => import('@/pages/StatsPage'));
+const HeroesPage = lazy(() => import('@/pages/HeroesPage'));
+const HeroProfilePage = lazy(() => import('@/pages/HeroProfilePage'));
+const AccountPage = lazy(() => import('@/pages/AccountPage'));
+const DataRightsPage = lazy(() => import('@/pages/DataRightsPage'));
+const HowToReportPage = lazy(() => import('@/pages/HowToReportPage'));
+const AdminConsole = lazy(() => import('@/pages/AdminConsole'));
+const FieldView = lazy(() => import('@/pages/FieldView'));
+const WardReportPage = lazy(() => import('@/pages/WardReportPage'));
+
 /**
  * CivicEye / Amrita Eye application shell.
  * Routes are wrapped in a scroll-restoring, animated layout; the map
@@ -74,21 +88,17 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [location.pathname, location.hash]);
 
-  // Auth + legal pages render without site chrome; legal pages are NOT
-  // gated behind sign-in (Google's OAuth consent screen crawls them, and
-  // users need to be able to read them before creating an account).
+  // Auth pages render without site chrome.
   const isAuthPage =
     location.pathname.startsWith('/login') ||
     location.pathname.startsWith('/auth/callback') ||
     location.pathname.startsWith('/reset');
   const isLegalPage =
     location.pathname === '/privacy' || location.pathname === '/terms';
-  // Public (no-login) pages: the marketing pages (so visitors, press and
-  // search engines can see what CivicEye is), legal pages and the anonymous
-  // food-hygiene form. Reporting, the map, community and dashboards still
-  // require sign-in.
-  const isMarketingPage = ['/', '/about', '/features', '/contact'].includes(location.pathname);
-  const isPublicPage = isLegalPage || isMarketingPage || location.pathname === '/food-hygiene';
+  // Browse-first: every page is public. Sign-in is requested only at the
+  // moment a user submits a report (or votes / comments / flags), and on
+  // the personal /account page. Admin + Amrita routes keep their own guards.
+  const needsAccount = location.pathname === '/account';
 
   // DEMO MODE (VITE_DEMO_MODE=true): bypass the login gate so pages render
   // without a Supabase session — used for screenshots & live demos.
@@ -143,7 +153,18 @@ export default function App() {
       <Route path="/privacy" element={isAmrita ? <AmritaLegalPage kind="privacy" /> : <PrivacyPolicy />} />
       <Route path="/terms" element={isAmrita ? <AmritaLegalPage kind="terms" /> : <TermsOfService />} />
       <Route path="/food-hygiene" element={isAmrita ? <Navigate to="/amrita/food-hygiene" replace /> : <FoodHygienePage />} />
+      <Route path="/helplines" element={<HelplinesPage />} />
+      <Route path="/stats" element={<StatsPage />} />
+      <Route path="/open-data" element={<Navigate to="/stats#open-data" replace />} />
+      <Route path="/heroes" element={<HeroesPage />} />
+      <Route path="/heroes/:slug" element={<HeroProfilePage />} />
+      <Route path="/account" element={<AccountPage />} />
+      <Route path="/data-rights" element={<DataRightsPage />} />
+      <Route path="/how-to-report-pothole-bengaluru" element={<HowToReportPage />} />
       <Route path="/admin" element={<RequireAdmin><AdminPanel /></RequireAdmin>} />
+      <Route path="/admin/console" element={<RequireAdmin><AdminConsole /></RequireAdmin>} />
+      <Route path="/admin/field" element={<RequireAdmin><FieldView /></RequireAdmin>} />
+      <Route path="/admin/ward-report" element={<RequireAdmin><WardReportPage /></RequireAdmin>} />
       <Route path="/admin/backfill" element={<RequireAdmin><AdminBackfill /></RequireAdmin>} />
       <Route path="/debug" element={<RequireAdmin><Debug /></RequireAdmin>} />
       <Route path="*" element={<NotFound />} />
@@ -166,6 +187,7 @@ export default function App() {
       {/* Brand-aware chrome: Amrita Eye users get the Amrita Eye top bar +
           footer (the koushikkkkkkkkkk.github.io/civiceye design). Legal pages
           always keep chrome so users can navigate away. */}
+      <a href="#main" className="skip-link">Skip to content</a>
       {!isAuthPage ? (amritaChrome ? <NavbarAmrita /> : <Navbar />) : null}
       {/* Global one-tap SOS (only shows for signed-in users; not on anonymous public forms). */}
       {!isAuthPage && !isLegalPage && location.pathname !== '/food-hygiene' ? <SOSButton /> : null}
@@ -176,18 +198,21 @@ export default function App() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className={cn('flex flex-1 flex-col', needsNavPad && 'has-top-nav')}
+          id="main"
+          tabIndex={-1}
+          className={cn('flex flex-1 flex-col outline-none', needsNavPad && 'has-top-nav')}
         >
-          {isAuthPage
-            ? authRoutes
-            : isPublicPage
-              ? gatedRoutes
-              : demoMode
-                ? gatedRoutes
-                : <RequireAuth>{gatedRoutes}</RequireAuth>}
+          <Suspense fallback={<div className="flex flex-1 items-center justify-center py-24"><Loader /></div>}>
+            {isAuthPage
+              ? authRoutes
+              : needsAccount && !demoMode
+                ? <RequireAuth>{gatedRoutes}</RequireAuth>
+                : gatedRoutes}
+          </Suspense>
         </motion.main>
       </AnimatePresence>
       {!isAuthPage ? (amritaChrome ? <FooterAmrita /> : <Footer />) : null}
+      {!isAuthPage ? <AccessibilityMenu /> : null}
     </div>
   );
 }

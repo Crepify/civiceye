@@ -331,7 +331,7 @@ export function AIChatbot() {
         whileTap={{ scale: 0.92 }}
         whileHover={{ scale: 1.06 }}
         className={cn(
-          'fixed bottom-24 left-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full text-white sm:bottom-8 sm:left-auto sm:right-7',
+          'fixed bottom-24 left-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full text-white sm:bottom-24 sm:left-auto sm:right-7',
           config.accent,
           config.accentHover,
           isAmrita ? 'shadow-[0_8px_24px_rgba(165,22,54,0.4)]' : 'shadow-[4px_4px_0_#172b44]',

@@ -163,3 +163,109 @@ export async function requireDebugAccess(req) {
   if (!(await isAdminSession(session.token))) return { status: 403, error: 'Admins only.' };
   return null;
 }
+
+/* ------------------------------------------------------------------ */
+/* CORS / origin allowlist (audit: /api returned Access-Control-Allow- */
+/* Origin: *). Only the production site, this project's Vercel preview */
+/* deployments and local dev may call the API from a browser.          */
+/* ------------------------------------------------------------------ */
+const ORIGIN_RE = [
+  /^https:\/\/(?:www\.)?civiceye\.co\.in$/i,
+  /^https:\/\/civiceye(?:-[a-z0-9-]+)?-404-error-found\.vercel\.app$/i,
+  /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i,
+];
+export function isAllowedOrigin(origin) {
+  if (!origin || typeof origin !== 'string') return false;
+  const extra = (process.env.CIVICEYE_ORIGIN || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s && s !== '*');
+  return extra.includes(origin) || ORIGIN_RE.some((re) => re.test(origin));
+}
+
+/** CORS headers for an allowed origin; nothing for others (browser blocks). */
+export function corsHeaders(origin) {
+  const h = {
+    Vary: 'Origin',
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, x-debug-key',
+    'Access-Control-Max-Age': '86400',
+  };
+  if (isAllowedOrigin(origin)) h['Access-Control-Allow-Origin'] = origin;
+  return h;
+}
+
+/**
+ * Browser requests must come from our own site. Requests without an Origin
+ * header (same-origin GET, server-to-server, curl) fall back to Referer;
+ * if neither is present we allow it (rate limits still apply) because
+ * same-origin navigations/fetches in some browsers omit Origin.
+ */
+export function isTrustedRequestOrigin(req) {
+  const origin = req.headers?.origin;
+  if (origin) return isAllowedOrigin(origin);
+  const ref = req.headers?.referer || req.headers?.referrer;
+  if (ref) {
+    try {
+      return isAllowedOrigin(new URL(ref).origin);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** Like getSessionUser, but anonymous callers are fine: returns { user: null }. */
+export async function optionalSessionUser(req) {
+  if (!bearerToken(req)) return { user: null, token: null };
+  const s = await getSessionUser(req);
+  return s.user ? s : { user: null, token: null, invalid: true };
+}
+
+/** Service-role REST call (server only). Returns Response or null if not configured. */
+export async function serviceRest(pathAndQuery, init = {}) {
+  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  if (!url || !key) return null;
+  return fetch(`${url}/rest/v1/${pathAndQuery}`, {
+    ...init,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      'Content-Type': 'application/json',
+      ...(init.headers || {}),
+    },
+    signal: init.signal || AbortSignal.timeout(10_000),
+  });
+}
+
+/** D3: count AI calls per provider/day for the Roboflow quota alert. Best effort. */
+export async function bumpAiUsage(provider) {
+  try {
+    await serviceRest('rpc/bump_ai_usage', { method: 'POST', body: JSON.stringify({ p_provider: provider }) });
+  } catch {
+    /* metrics must never break the request */
+  }
+}
+
+/**
+ * Rate-limit policy for public AI endpoints: anonymous visitors get a
+ * smaller per-IP budget, signed-in users a larger per-user budget.
+ * Returns { ok, user } or { ok:false, status, error }.
+ */
+export async function aiAccess(req, prefix) {
+  if (!isTrustedRequestOrigin(req)) return { ok: false, status: 403, error: 'Origin not allowed.' };
+  const ip = clientIp(req);
+  if (!rateLimit(`${prefix}-ip:${ip}`, 60, 60_000)) return { ok: false, status: 429, error: 'Too many requests.' };
+  const session = await optionalSessionUser(req);
+  if (session.user) {
+    if (!rateLimit(`${prefix}-user:${session.user.id}`, 40, 60_000)) {
+      return { ok: false, status: 429, error: 'Too many requests.' };
+    }
+    return { ok: true, user: session.user };
+  }
+  if (!rateLimit(`${prefix}-anon:${ip}`, 12, 60_000) || !rateLimit(`${prefix}-anon-day:${ip}`, 150, 86_400_000)) {
+    return { ok: false, status: 429, error: 'Free AI limit reached for now — sign in for a higher limit, or try again later.' };
+  }
+  return { ok: true, user: null };
+}

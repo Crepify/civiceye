@@ -33,9 +33,14 @@ interface ReportsContextValue {
   voteDown: (id: string) => Promise<void>;
   confirmReport: (id: string) => Promise<Report | undefined>;
   rejectReport: (id: string) => Promise<void>;
-  markResolved: (id: string) => Promise<void>;
+  /** O3: after-photo URL is required by the database. */
+  markResolved: (id: string, afterPhotoUrl?: string) => Promise<void>;
   assignToAuthority: (id: string, authorityId: string) => Promise<void>;
-  rejectAsAuthority: (id: string) => Promise<void>;
+  /** T4: reason is shown on the public report page. */
+  rejectAsAuthority: (id: string, reason?: string) => Promise<void>;
+  /** C9 */
+  reopenReport: (id: string, reason: string) => Promise<void>;
+  updateOwnReport: (id: string, patch: Parameters<typeof reportService.updateOwn>[1]) => Promise<void>;
   addProof: (id: string, proof: { beforeImage: string; afterImage: string; fixedDate: string; verifiedByAI?: boolean; aiConfidence?: number; description?: string }) => Promise<void>;
   escalateReport: (id: string, reason: string) => Promise<void>;
 }
@@ -131,6 +136,29 @@ export function ReportsProvider({ children }: { children: ReactNode }) {
     };
   }, [refreshQuiet]);
 
+  // Anonymous visitors read the sanitised `public_reports` view, which does
+  // not emit Realtime events, so poll quietly while the tab is visible.
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible' && navigator.onLine) void refreshQuiet();
+    }, 60_000);
+    const onFocus = () => void refreshQuiet();
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [refreshQuiet]);
+
+  // Re-read when the session changes so `is_mine` reflects the viewer.
+  useEffect(() => {
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') void refreshQuiet();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [refreshQuiet]);
+
   /** Run a mutation, then refresh. */
   const run = useCallback(
     async (action: () => Promise<unknown>): Promise<void> => {
@@ -177,10 +205,12 @@ export function ReportsProvider({ children }: { children: ReactNode }) {
           return updated;
         }),
       rejectReport: (id) => run(() => reportService.vote(id, 'reject')),
-      markResolved: (id) => run(() => reportService.markResolved(id)),
+      markResolved: (id, afterPhotoUrl) => run(() => reportService.markResolved(id, afterPhotoUrl)),
+      reopenReport: (id, reason) => run(() => reportService.reopen(id, reason)),
+      updateOwnReport: (id, patch) => run(() => reportService.updateOwn(id, patch)),
       assignToAuthority: (id, authorityId) =>
         run(() => reportService.markInProgress(id, authorityId)),
-      rejectAsAuthority: (id) => run(() => reportService.rejectReport(id)),
+      rejectAsAuthority: (id, reason) => run(() => reportService.rejectReport(id, reason)),
       addProof: (id, proof) => run(() => reportService.addProof(id, proof)),
       escalateReport: (id, reason) => run(() => {
         const existing = reports.find((r) => r.id === id);

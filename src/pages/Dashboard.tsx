@@ -34,6 +34,14 @@ import { authoritiesForScope, authorityById } from '@/data/authorities';
 import { formatDate, timeAgo } from '@/utils/format';
 import { downloadTextFile } from '@/utils/download';
 import { cn } from '@/utils/cn';
+import { Link } from 'react-router-dom';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { reportService } from '@/services/reportService';
+import { adminReportsCsv, openDataCsv } from '@/services/civicService';
+import { RejectDialog, ResolveDialog } from '@/components/civic/OfficerDialogs';
+import { SlaBadge } from '@/components/civic/SlaBadge';
+import { hotspots } from '@/utils/civicAnalytics';
+import { downloadBlob } from '@/utils/download';
 
 const SEVERITY_HEX: Record<Severity, string> = {
   low: '#10b981',
@@ -50,6 +58,19 @@ export function Dashboard() {
   const toast = useToast();
   const notifications = useNotifications();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { isAdmin } = useIsAdmin();
+  // O1 bulk selection + O3/T4 dialogs
+  const [picked, setPicked] = useState<Set<string>>(new Set());
+  const [resolveTarget, setResolveTarget] = useState<Report[] | null>(null);
+  const [rejectTarget, setRejectTarget] = useState<Report[] | null>(null);
+  const [bulkAgency, setBulkAgency] = useState('');
+  const togglePick = (id: string) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   // Only show reports for the active brand (city vs campus).
   const scopedReports = useMemo(
@@ -169,16 +190,47 @@ export function Dashboard() {
     toast.success('Report generated', 'Ward report downloaded as a text file.');
   };
 
-  const handleResolve = (r: Report) => {
-    void markResolved(r.id).then(() => {
-      toast.success('Marked as resolved', `${r.id} is now Resolved.`);
-      notifications.add({
-        type: 'resolve',
-        title: 'Issue resolved',
-        message: `“${r.title}” was marked resolved.`,
-      });
-    });
+  // O3: resolving opens the after-photo dialog (the database refuses a
+  // resolve without one).
+  const handleResolve = (r: Report) => setResolveTarget([r]);
+
+  const doResolve = async (targets: Report[], afterPhotoUrl: string) => {
+    if (targets.length === 1) {
+      await markResolved(targets[0].id, afterPhotoUrl);
+    } else {
+      const { failed } = await reportService.bulkUpdate(
+        targets.map((t) => t.id),
+        { status: 'resolved', after_photo_url: afterPhotoUrl },
+      );
+      if (failed.length) toast.error(`${failed.length} could not be resolved`, failed[0].error);
+    }
+    toast.success(targets.length > 1 ? `${targets.length} reports resolved` : 'Marked as resolved', 'After-photo attached.');
+    notifications.add({ type: 'resolve', title: 'Issue resolved', message: targets.map((t) => t.code || t.id).join(', ') });
+    setResolveTarget(null);
+    setPicked(new Set());
+    await refresh();
   };
+
+  const bulk = async (patch: Parameters<typeof reportService.bulkUpdate>[1], label: string) => {
+    const ids = [...picked];
+    if (!ids.length) return;
+    const { ok, failed } = await reportService.bulkUpdate(ids, patch);
+    if (ok.length) toast.success(label, `${ok.length} report(s) updated.`);
+    if (failed.length) toast.error(`${failed.length} failed`, failed[0].error);
+    setPicked(new Set());
+    await refresh();
+  };
+
+  const exportCsv = async () => {
+    try {
+      const csv = isAdmin ? await adminReportsCsv() : await openDataCsv(isAmrita ? 'campus' : 'city');
+      downloadBlob(`civiceye-reports-${new Date().toISOString().slice(0, 10)}.csv`, csv, 'text/csv;charset=utf-8');
+    } catch (e) {
+      toast.error('Export failed', e instanceof Error ? e.message : '');
+    }
+  };
+
+  const hot = useMemo(() => hotspots(scopedReports).slice(0, 6), [scopedReports]);
 
   const handleAssign = (r: Report, authorityId: string) => {
     void assignToAuthority(r.id, authorityId).then(() => {
@@ -224,6 +276,17 @@ export function Dashboard() {
               <FileDown className="h-4 w-4" />
               Generate report
             </button>
+            <button onClick={() => void exportCsv()} className="btn-secondary">
+              <FileDown className="h-4 w-4" />
+              CSV
+            </button>
+            {isAdmin ? (
+              <>
+                <Link to="/admin/ward-report" className="btn-secondary">Ward PDF</Link>
+                <Link to="/admin/field" className="btn-secondary">Field view</Link>
+                <Link to="/admin/console" className="btn-ghost">Console</Link>
+              </>
+            ) : null}
             <button
               onClick={() =>
                 void refresh().then(() => toast.info('Refreshed', 'Loaded the latest reports.'))
@@ -521,23 +584,65 @@ export function Dashboard() {
       {/* Recent reports table */}
       <div className="section-pad mt-5">
         <ChartCard title="Recent reports" subtitle={isAmrita ? 'Latest campus submissions awaiting action' : 'Latest citizen submissions awaiting action'}>
+          {!isAdmin ? (
+            <p className="mb-3 rounded-xl bg-slate-50 p-3 text-xs text-slate-500 dark:bg-white/5">
+              Public read-only view. Officers sign in with an authorised account to assign, resolve or reject reports.
+            </p>
+          ) : null}
+          {isAdmin && picked.size > 0 ? (
+            <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-primary-200 bg-primary-50 p-3 text-xs font-bold dark:border-primary-500/20 dark:bg-primary-500/10">
+              <span>{picked.size} selected</span>
+              <select className="input-base !w-auto !py-1.5 text-xs" value={bulkAgency} onChange={(e) => setBulkAgency(e.target.value)} aria-label="Bulk assign agency">
+                <option value="">Assign to…</option>
+                {authoritiesForScope(isAmrita ? 'campus' : 'city').map((a) => (
+                  <option key={a.id} value={a.id}>{a.name}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="btn-secondary !py-1.5 text-xs"
+                disabled={!bulkAgency}
+                onClick={() => void bulk({ assigned_to: bulkAgency, status: 'in-progress' }, 'Assigned')}
+              >
+                Assign & start
+              </button>
+              <button type="button" className="btn-secondary !py-1.5 text-xs" onClick={() => setResolveTarget(scopedReports.filter((r) => picked.has(r.id)))}>
+                Resolve…
+              </button>
+              <button type="button" className="btn-secondary !py-1.5 text-xs text-rose-600" onClick={() => setRejectTarget(scopedReports.filter((r) => picked.has(r.id)))}>
+                Reject…
+              </button>
+              <button type="button" className="btn-ghost !py-1.5 text-xs" onClick={() => setPicked(new Set())}>Clear</button>
+            </div>
+          ) : null}
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200/70 text-[11px] uppercase tracking-widest text-slate-400 dark:border-white/10">
+                  {isAdmin ? (
+                    <th className="pb-3 pr-2">
+                      <input
+                        type="checkbox"
+                        aria-label="Select all"
+                        className="h-4 w-4 accent-primary-600"
+                        checked={recent.length > 0 && recent.every((r) => picked.has(r.id))}
+                        onChange={(e) => setPicked(e.target.checked ? new Set(recent.map((r) => r.id)) : new Set())}
+                      />
+                    </th>
+                  ) : null}
                   <th className="pb-3 pr-4 font-bold">Report</th>
                   <th className="pb-3 pr-4 font-bold">Category</th>
                   <th className="pb-3 pr-4 font-bold">Severity</th>
                   <th className="pb-3 pr-4 font-bold">Status</th>
                   <th className="pb-3 pr-4 font-bold">Reported</th>
-                  <th className="pb-3 font-bold">Actions</th>
+                  <th className="pb-3 font-bold">{isAdmin ? 'Actions' : 'Deadline'}</th>
                 </tr>
               </thead>
               <tbody>
                 {loading
                   ? Array.from({ length: 4 }, (_, i) => (
                       <tr key={i}>
-                        <td colSpan={6} className="py-3.5">
+                        <td colSpan={isAdmin ? 7 : 6} className="py-3.5">
                           <div className="skeleton h-10 w-full" />
                         </td>
                       </tr>
@@ -552,6 +657,17 @@ export function Dashboard() {
                       key={r.id}
                       className="border-b border-slate-100 transition-colors hover:bg-slate-50/70 dark:border-white/5 dark:hover:bg-white/[0.03]"
                     >
+                      {isAdmin ? (
+                        <td className="py-3.5 pr-2">
+                          <input
+                            type="checkbox"
+                            aria-label={`Select ${r.code || r.id}`}
+                            className="h-4 w-4 accent-primary-600"
+                            checked={picked.has(r.id)}
+                            onChange={() => togglePick(r.id)}
+                          />
+                        </td>
+                      ) : null}
                       <td className="py-3.5 pr-4">
                         <div className="flex items-center gap-3">
                           <img
@@ -597,7 +713,11 @@ export function Dashboard() {
                         {formatDate(r.date)}
                       </td>
                       <td className="py-3.5">
+                        {!isAdmin ? (
+                          <SlaBadge report={r} />
+                        ) : (
                         <div className="flex items-center gap-2">
+                          <SlaBadge report={r} />
                           <button
                             onClick={() => handleResolve(r)}
                             disabled={r.status === 'resolved'}
@@ -621,11 +741,7 @@ export function Dashboard() {
                             ))}
                           </select>
                           <button
-                            onClick={() => {
-                              void rejectAsAuthority(r.id).then(() =>
-                                toast.info('Report rejected', `${r.id} marked as rejected.`),
-                              );
-                            }}
+                            onClick={() => setRejectTarget([r])}
                             disabled={r.status === 'rejected' || r.status === 'resolved'}
                             className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-rose-500/10 hover:text-rose-500 disabled:opacity-40"
                             title="Reject report"
@@ -634,6 +750,7 @@ export function Dashboard() {
                             <XCircle className="h-4 w-4" />
                           </button>
                         </div>
+                        )}
                       </td>
                     </tr>
                   );
@@ -656,6 +773,62 @@ export function Dashboard() {
           </div>
         </ChartCard>
       </div>
+
+      {/* O4 hotspots */}
+      {hot.length ? (
+        <div className="section-pad mt-5">
+          <ChartCard title="Hotspots" subtitle="≈500 m areas with repeated reports — prioritise these for planned repairs">
+            <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {hot.map((h) => (
+                <li key={h.key} className="rounded-xl border border-slate-200 p-3 text-xs dark:border-white/10">
+                  <p className="font-bold text-slate-800 dark:text-slate-100">{h.area}</p>
+                  <p className="mt-1 text-slate-500">
+                    {h.count} reports · {h.open} open · {h.critical} high/critical ·{' '}
+                    <span className={h.overdue ? 'font-bold text-rose-600' : ''}>{h.overdue} overdue</span>
+                  </p>
+                  <a
+                    className="mt-1 inline-block font-bold text-primary-600 hover:underline"
+                    href={`https://www.google.com/maps/search/?api=1&query=${h.center.lat},${h.center.lng}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open in Maps →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </ChartCard>
+        </div>
+      ) : null}
+
+      {resolveTarget ? (
+        <ResolveDialog
+          count={resolveTarget.length}
+          beforeImage={resolveTarget.length === 1 ? resolveTarget[0].image : undefined}
+          onClose={() => setResolveTarget(null)}
+          onResolve={(url) => doResolve(resolveTarget, url)}
+        />
+      ) : null}
+      {rejectTarget ? (
+        <RejectDialog
+          count={rejectTarget.length}
+          onClose={() => setRejectTarget(null)}
+          onReject={async (reason) => {
+            if (rejectTarget.length === 1) {
+              await rejectAsAuthority(rejectTarget[0].id, reason);
+            } else {
+              await reportService.bulkUpdate(
+                rejectTarget.map((r) => r.id),
+                { status: 'rejected', rejection_reason: reason },
+              );
+              await refresh();
+            }
+            toast.info('Rejected', `${rejectTarget.length} report(s) rejected: ${reason}`);
+            setRejectTarget(null);
+            setPicked(new Set());
+          }}
+        />
+      ) : null}
 
     </div>
   );

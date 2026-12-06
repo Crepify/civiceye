@@ -9,7 +9,7 @@
  * could copy it from DevTools. Never prefix secrets with VITE_.
  */
 
-import { clientIp, getSessionUser, rateLimit } from './_auth.js';
+import { aiAccess, bumpAiUsage } from './_auth.js';
 
 const DEFAULT_MODEL = 'facebook/detr-resnet-50';
 const DEFAULT_ALLOWED = [
@@ -31,20 +31,13 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!rateLimit(`hf-ip:${clientIp(req)}`, 30, 60_000)) {
-    res.status(429).json({ error: 'Too many requests.' });
+  // AI tools work signed out (smaller anonymous budget); see aiAccess().
+  const access = await aiAccess(req, 'hf');
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error });
     return;
   }
-
-  const session = await getSessionUser(req);
-  if (!session.user) {
-    res.status(session.status).json({ error: session.error });
-    return;
-  }
-  if (!rateLimit(`hf-user:${session.user.id}`, 30, 60_000)) {
-    res.status(429).json({ error: 'Too many requests.' });
-    return;
-  }
+  void bumpAiUsage('huggingface');
 
   const token = (process.env.HF_API_TOKEN || '').trim();
   if (!token) {

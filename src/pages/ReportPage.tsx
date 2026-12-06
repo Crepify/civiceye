@@ -42,9 +42,16 @@ import { roboflowStatus } from '@/services/roboflowService';
 import { requestLocation } from '@/services/geoService';
 import { mockReverseGeocode } from '@/services/geocodeService';
 import { publishPhoto } from '@/services/syncService';
-import { uploadReportPhoto, uploadAnnotatedPhoto } from '@/lib/storage';
 import { sanitizeInput, validateImageDataUrl, checkRateLimit, containsSuspiciousContent, logAudit } from '@/lib/security';
 import { displayName } from '@/services/reportService';
+import { nearbyReports } from '@/services/civicService';
+import { queueReport, submitReportDraft } from '@/services/submitReport';
+import { idbDel, idbGet, idbSet } from '@/lib/idb';
+import { usePreferences } from '@/context/PreferencesContext';
+import { useFeatureFlags } from '@/hooks/useFeatureFlags';
+import { VoiceInput } from '@/components/civic/VoiceInput';
+import { ShareButtons } from '@/components/civic/ShareButtons';
+import { Helplines } from '@/components/civic/Helplines';
 import { CAMPUS_CONFIG, isInsideCampus } from '@/data/campus';
 import { formatCoords } from '@/utils/format';
 import { cn } from '@/utils/cn';
@@ -91,7 +98,8 @@ export function ReportPage() {
 /* ------------------------------------------------------------------ */
 
 function ReportWizard() {
-  const { addReport, getById } = useReports();
+  const { getById, refresh } = useReports();
+  const [createdReport, setCreatedReport] = useState<Report | null>(null);
   const toast = useToast();
   const navigate = useNavigate();
   const { user, profile } = useAuth();
@@ -107,6 +115,48 @@ function ReportWizard() {
   const [chosenScope, setChosenScope] = useState<'city' | 'campus' | null>(null);
   const [retrying, setRetrying] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const prefs = usePreferences();
+  const { t, lowData } = prefs;
+  const flags = useFeatureFlags();
+  const [duplicates, setDuplicates] = useState<Report[] | null>(null);
+  const [repeatDefects, setRepeatDefects] = useState<Report[]>([]);
+  const [checkingDupes, setCheckingDupes] = useState(false);
+  const [queued, setQueued] = useState(false);
+  const draftLoaded = useRef(false);
+  const DRAFT_KEY = `report-draft:${isAmrita ? 'campus' : 'city'}`;
+
+  /* ----- C3: restore + autosave the draft on this device ----- */
+  useEffect(() => {
+    if (!flags.isOn('offline_drafts')) {
+      draftLoaded.current = true;
+      return;
+    }
+    void idbGet<{ draft: ReportDraft; step: number; savedAt: string; scope: 'city' | 'campus' | null }>('drafts', DRAFT_KEY).then((saved) => {
+      draftLoaded.current = true;
+      if (!saved?.draft) return;
+      // Drafts older than 7 days are dropped.
+      if (Date.now() - new Date(saved.savedAt).getTime() > 7 * 86400000) {
+        void idbDel('drafts', DRAFT_KEY);
+        return;
+      }
+      const hasContent = saved.draft.photo || saved.draft.title || saved.draft.coordinates || saved.draft.skippedPhoto;
+      if (!hasContent) return;
+      setDraft({ ...emptyDraft(), ...saved.draft });
+      setStep(Math.min(Math.max(0, saved.step || 0), STEPS.length - 1));
+      if (saved.scope) setChosenScope(saved.scope);
+      toast.info(t('report.draftRestored'), saved.draft.title || 'Continue where you left off.');
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [DRAFT_KEY]);
+
+  useEffect(() => {
+    if (!draftLoaded.current || submitted || !flags.isOn('offline_drafts')) return;
+    const id = window.setTimeout(() => {
+      void idbSet('drafts', DRAFT_KEY, { draft, step, savedAt: new Date().toISOString(), scope: chosenScope });
+    }, 400);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft, step, chosenScope, submitted, DRAFT_KEY]);
 
   // Auto-detect scope. Amrita Eye: coordinates inside the campus → campus
   // report (user can override). CivicEye is city-only — never campus.
@@ -121,7 +171,7 @@ function ReportWizard() {
 
   /* ----- Auto-run AI analysis when a photo arrives ----- */
   useEffect(() => {
-    if (!draft.photo || draft.analysis) return;
+    if (!draft.photo || draft.analysis || draft.skippedPhoto) return;
 
     const total = analysisTotalMs();
     const startedAt = Date.now();
@@ -185,7 +235,7 @@ function ReportWizard() {
 
   /* ----- Photo from QR / uploader ----- */
   const handlePhoto = useCallback((photo: string) => {
-    update({ photo, analysis: null });
+    update({ photo, analysis: null, skippedPhoto: false });
     setStep(2);
     setAnalysisProgress(0);
   }, [update]);
@@ -201,24 +251,65 @@ function ReportWizard() {
       case 0:
         return true;
       case 1:
-        return Boolean(draft.photo);
+        return Boolean(draft.photo || draft.skippedPhoto);
       case 2:
-        return isRelevantAnalysis(draft.analysis);
+        return draft.skippedPhoto ? Boolean(draft.manualSeverity) : isRelevantAnalysis(draft.analysis);
       case 3:
-        return Boolean(draft.coordinates);
+        return Boolean(draft.coordinates) && !checkingDupes;
       case 4:
         return draft.title.trim().length >= 8 && draft.description.trim().length >= 20;
       case 5:
-        return Boolean(draft.photo && draft.analysis && draft.coordinates);
+        return Boolean(draft.coordinates && (draft.skippedPhoto || (draft.photo && draft.analysis)));
       default:
         return false;
     }
   })();
 
+  /* ----- C6 duplicate warning + O7 repeat-defect check (leaving step 4) ----- */
+  const goNext = async () => {
+    if (step === 3 && draft.coordinates && navigator.onLine) {
+      setCheckingDupes(true);
+      try {
+        const [open, fixed] = await Promise.all([
+          flags.isOn('duplicate_warning')
+            ? nearbyReports({
+                lat: draft.coordinates.lat,
+                lng: draft.coordinates.lng,
+                radiusM: 200,
+                days: 30,
+                statuses: ['pending', 'verified', 'in-progress'],
+                category: draft.category,
+              })
+            : Promise.resolve([] as Report[]),
+          nearbyReports({
+            lat: draft.coordinates.lat,
+            lng: draft.coordinates.lng,
+            radiusM: 50,
+            days: 183,
+            statuses: ['resolved'],
+            category: draft.category,
+          }),
+        ]);
+        setRepeatDefects(fixed);
+        if (open.length) {
+          setDuplicates(open);
+          return;
+        }
+      } finally {
+        setCheckingDupes(false);
+      }
+    }
+    setStep((s) => s + 1);
+  };
+
   const submit = async () => {
-    if (!draft.photo || !draft.analysis || !draft.coordinates) return;
+    const hasEvidence = draft.skippedPhoto || (draft.photo && draft.analysis);
+    if (!hasEvidence || !draft.coordinates) return;
     if (!user) {
-      toast.error('Please sign in first', 'You need an account to submit a report.');
+      // Login is only required at this point. The draft is already saved on
+      // this device and is restored after sign-in.
+      await idbSet('drafts', DRAFT_KEY, { draft, step, savedAt: new Date().toISOString(), scope: chosenScope });
+      toast.info(t('cta.signInToSubmit'), 'Your draft is saved — you will come straight back here.');
       navigate('/login?next=/report');
       return;
     }
@@ -228,7 +319,7 @@ function ReportWizard() {
       return;
     }
     // Security: validate image
-    if (draft.photo) {
+    if (draft.photo && !draft.skippedPhoto) {
       const imgCheck = validateImageDataUrl(draft.photo);
       if (!imgCheck.valid) {
         toast.error('Invalid image', imgCheck.error || 'Please upload a valid JPEG/PNG/WebP image under 10MB.');
@@ -251,58 +342,52 @@ function ReportWizard() {
       toast.error('Description too short', 'Please provide more details (min 10 chars).');
       return;
     }
+    const input = {
+      draft: { ...draft, isAnonymous: flags.isOn('anonymous_reports') ? draft.isAnonymous : false },
+      title: sanitizedTitle,
+      description: sanitizedDesc,
+      userId: user.id,
+      author: displayName(profile),
+      scope: finalScope,
+      lowData,
+      repeatDefectOf: repeatDefects.map((r) => r.code || r.id),
+    };
+    // C3: offline → queue and send automatically when back online.
+    if (!navigator.onLine) {
+      await queueReport(input);
+      await idbDel('drafts', DRAFT_KEY);
+      setQueued(true);
+      setCreatedId(null);
+      setSubmitted(true);
+      toast.info('Saved offline', t('report.offlineQueued'));
+      return;
+    }
     setUploading(true);
     try {
-      // Upload both original and AI annotated photos to Supabase Storage (two instances per your request)
-      const photoUrl = await uploadReportPhoto(draft.photo, user.id);
-      let annotatedUrl: string | null = null;
-      if (draft.analysis?.annotatedImage) {
-        try {
-          annotatedUrl = await uploadAnnotatedPhoto(draft.analysis.annotatedImage, user.id);
-        } catch {
-          annotatedUrl = draft.analysis.annotatedImage;
-        }
-      }
-      const report = await addReport({
-        title: sanitizedTitle,
-        description: sanitizedDesc,
-        coordinates: draft.coordinates,
-        locationName: draft.locationName || mockReverseGeocode(draft.coordinates),
-        category: draft.category,
-        severity: draft.analysis.severity,
-        photoUrl,
-        author: displayName(profile),
-        userId: user.id,
-        scope: finalScope,
-        ai: {
-          confidence: draft.analysis.confidence,
-          objects: draft.analysis.objects,
-          summary: draft.analysis.description,
-          model:
-            draft.analysis.engine === 'roboflow'
-              ? 'roboflow-detector'
-              : draft.analysis.engine === 'ondevice'
-                ? 'transformers.js-ondevice'
-                : draft.analysis.engine === 'huggingface'
-                  ? 'huggingface-inference'
-                  : 'mock-vision-v2.4',
-          imageQuality: draft.analysis.imageQuality ?? null,
-          disclaimer:
-            'AI confidence is an estimate and may be inaccurate. Verify the issue before acting.',
-          annotatedImage: annotatedUrl || draft.analysis.annotatedImage || null,
-          originalImage: photoUrl,
-        },
-      });
+      const report = await submitReportDraft(input);
       logAudit('report_created', { userId: user.id, reportId: report.id, details: `${sanitizedTitle} - ${report.category}` });
+      await idbDel('drafts', DRAFT_KEY);
+      setQueued(false);
       setCreatedId(report.id);
+      setCreatedReport(report);
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       toast.success('Report submitted! 🎉', 'Thank you for helping your community.');
+      void refresh();
     } catch (err) {
-      toast.error(
-        'Could not submit the report',
-        err instanceof Error ? err.message : 'Please try again in a moment.',
-      );
+      const offline = !navigator.onLine || (err instanceof TypeError && /fetch/i.test(err.message));
+      if (offline) {
+        await queueReport(input);
+        await idbDel('drafts', DRAFT_KEY);
+        setQueued(true);
+        setSubmitted(true);
+        toast.info('Saved offline', t('report.offlineQueued'));
+      } else {
+        toast.error(
+          'Could not submit the report',
+          err instanceof Error ? err.message : 'Please try again in a moment.',
+        );
+      }
     } finally {
       setUploading(false);
     }
@@ -342,6 +427,13 @@ function ReportWizard() {
           </p>
         </div>
 
+        {!user && !submitted ? (
+          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-sky-200/80 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200">
+            <Info className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>{t('report.signInNote')}</p>
+          </div>
+        ) : null}
+
         <div className="mb-8 overflow-x-auto rounded-2xl border border-slate-200/70 bg-white/60 p-4 backdrop-blur dark:border-white/5 dark:bg-white/[0.02]">
           <Stepper steps={STEPS} current={step} onStepClick={(i) => i < step && setStep(i)} />
         </div>
@@ -349,11 +441,15 @@ function ReportWizard() {
         {submitted ? (
           <SuccessScreen
             reportId={createdId}
-            report={createdId ? getById(createdId) : undefined}
+            report={createdId ? getById(createdId) ?? createdReport ?? undefined : undefined}
+            queued={queued}
             onNew={() => {
               setDraft(emptyDraft());
               setStep(0);
               setSubmitted(false);
+              setQueued(false);
+              setRepeatDefects([]);
+              setCreatedReport(null);
             }}
             onMap={() => navigate('/map')}
              onReport={() => createdId && navigate(isAmrita ? `/amrita/report/${createdId}` : `/report/${createdId}`)}
@@ -443,11 +539,35 @@ function ReportWizard() {
                       <QrCode className="h-5 w-5" />
                       Scan from my phone (desktop flow)
                     </button>
+                    {lowData || !navigator.onLine ? (
+                      <button
+                        onClick={() => {
+                          update({ photo: null, analysis: null, skippedPhoto: true, manualSeverity: draft.manualSeverity ?? 'medium' });
+                          setStep(2);
+                        }}
+                        className="btn-ghost w-full !py-3"
+                      >
+                        {t('report.skipPhoto')}
+                      </button>
+                    ) : (
+                      <p className="text-center text-xs text-slate-400">
+                        On a slow connection? Turn on <strong>Low-data mode</strong> in the display menu to submit without a photo.
+                      </p>
+                    )}
                   </div>
                 ) : null}
 
-                {/* STEP 3 — AI Analysis */}
-                {step === 2 && analysis ? (
+                {/* STEP 3 — AI Analysis (or manual severity in low-data mode) */}
+                {step === 2 && draft.skippedPhoto ? (
+                  <ManualSeverity
+                    value={draft.manualSeverity ?? 'medium'}
+                    category={draft.category}
+                    categories={availableCategories.map((c) => ({ id: c.id, label: c.label }))}
+                    onCategory={(category) => update({ category })}
+                    onChange={(manualSeverity) => update({ manualSeverity })}
+                    label={t('report.severity')}
+                  />
+                ) : step === 2 && analysis ? (
                   <AnalysisResultCard
                     analysis={analysis}
                     photo={draft.photo as string}
@@ -520,10 +640,12 @@ function ReportWizard() {
                 ) : null}
 
                 {/* STEP 5 — Details */}
-                {step === 4 ? <DetailsStep draft={draft} onChange={update} /> : null}
+                {step === 4 ? (
+                  <DetailsStep draft={draft} onChange={update} allowAnonymous={flags.isOn('anonymous_reports')} allowVoice={flags.isOn('voice_report')} />
+                ) : null}
 
                 {/* STEP 6 — Review */}
-                {step === 5 ? <ReviewStep draft={draft} finalScope={finalScope} /> : null}
+                {step === 5 ? <ReviewStep draft={draft} finalScope={finalScope} repeatDefects={repeatDefects} /> : null}
 
                 {/* Nav buttons */}
                 <div className="mt-8 flex items-center justify-between">
@@ -537,10 +659,11 @@ function ReportWizard() {
                   </button>
                   {step < STEPS.length - 1 ? (
                     <button
-                      onClick={() => setStep((s) => s + 1)}
+                      onClick={() => void goNext()}
                       disabled={!canContinue}
                       className="btn-primary"
                     >
+                      {checkingDupes ? <Loader size="sm" /> : null}
                       Continue
                       <ArrowRight className="h-4 w-4" />
                     </button>
@@ -553,7 +676,7 @@ function ReportWizard() {
                       className="btn-primary"
                     >
                       {uploading ? <Loader size="sm" /> : <Send className="h-4 w-4" />}
-                      {uploading ? 'Uploading photo…' : 'Submit report'}
+                      {uploading ? 'Uploading…' : user ? 'Submit report' : t('cta.signInToSubmit')}
                     </button>
                   )}
                 </div>
@@ -564,6 +687,132 @@ function ReportWizard() {
       </div>
 
       <QRPopup open={qrOpen} onClose={() => setQrOpen(false)} onPhoto={handlePhoto} />
+
+      {duplicates && duplicates.length ? (
+        <DuplicateDialog
+          reports={duplicates}
+          title={t('report.duplicateTitle')}
+          body={t('report.duplicateBody')}
+          continueLabel={t('report.duplicateContinue')}
+          onOpen={(r) => navigate(isAmrita ? `/amrita/report/${r.id}` : `/report/${r.id}`)}
+          onContinue={() => {
+            setDuplicates(null);
+            setStep((s) => s + 1);
+          }}
+          onClose={() => setDuplicates(null)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* C10 manual severity (photo skipped) + C6 duplicate dialog           */
+/* ------------------------------------------------------------------ */
+
+function ManualSeverity({
+  value,
+  onChange,
+  category,
+  categories,
+  onCategory,
+  label,
+}: {
+  value: Severity;
+  onChange: (s: Severity) => void;
+  category: CategoryId;
+  categories: Array<{ id: CategoryId; label: string }>;
+  onCategory: (c: CategoryId) => void;
+  label: string;
+}) {
+  return (
+    <div className="card space-y-5 p-6">
+      <div>
+        <label htmlFor="manual-category" className="label-base">Category</label>
+        <select id="manual-category" className="input-base" value={category} onChange={(e) => onCategory(e.target.value as CategoryId)}>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>{c.label}</option>
+          ))}
+        </select>
+      </div>
+      <fieldset>
+        <legend className="label-base">{label}</legend>
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {(Object.keys(SEVERITY_META) as Severity[]).map((s) => (
+            <button
+              key={s}
+              type="button"
+              aria-pressed={value === s}
+              onClick={() => onChange(s)}
+              className={cn(
+                'rounded-xl border px-3 py-3 text-sm font-bold transition-colors',
+                value === s ? 'border-primary-500 bg-primary-500/10 text-primary-700 dark:text-primary-300' : 'border-slate-200 dark:border-white/10',
+              )}
+            >
+              {SEVERITY_META[s].label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <p className="text-xs text-slate-500 dark:text-slate-400">
+        No photo is uploaded in low-data mode, so the AI check is skipped. Staff may ask a neighbour to confirm the issue.
+      </p>
+    </div>
+  );
+}
+
+function DuplicateDialog({
+  reports,
+  title,
+  body,
+  continueLabel,
+  onOpen,
+  onContinue,
+  onClose,
+}: {
+  reports: Report[];
+  title: string;
+  body: string;
+  continueLabel: string;
+  onOpen: (r: Report) => void;
+  onContinue: () => void;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-slate-950/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="dup-title">
+      <div className="card max-h-[85vh] w-full max-w-lg overflow-y-auto p-6">
+        <h2 id="dup-title" className="text-lg font-extrabold text-slate-900 dark:text-white">{title}</h2>
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{body}</p>
+        <ul className="mt-4 space-y-2">
+          {reports.slice(0, 5).map((r) => (
+            <li key={r.id}>
+              <button
+                type="button"
+                onClick={() => onOpen(r)}
+                className="flex w-full items-center gap-3 rounded-xl border border-slate-200 p-3 text-left hover:border-primary-300 dark:border-white/10"
+              >
+                <img src={r.image} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" loading="lazy" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-bold text-slate-800 dark:text-slate-100">{r.title}</span>
+                  <span className="block truncate text-xs text-slate-500">
+                    {r.locationName} · {r.upvotes} upvotes · {r.status}
+                  </span>
+                </span>
+                <ExternalLink className="h-4 w-4 text-slate-400" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
+          <button type="button" className="btn-ghost" onClick={onClose}>Back</button>
+          <button type="button" className="btn-primary" onClick={onContinue}>{continueLabel}</button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1104,11 +1353,16 @@ function LocationStep({
 function DetailsStep({
   draft,
   onChange,
+  allowAnonymous,
+  allowVoice,
 }: {
   draft: ReportDraft;
   onChange: (patch: Partial<ReportDraft>) => void;
+  allowAnonymous: boolean;
+  allowVoice: boolean;
 }) {
-  const { profile } = useAuth();
+  const { profile, user } = useAuth();
+  const { t } = usePreferences();
   const aiTitle = draft.analysis
     ? `${categoryById(draft.analysis.category).short} reported near ${draft.locationName || 'the marked spot'}`
     : '';
@@ -1138,9 +1392,17 @@ function DetailsStep({
         ) : null}
       </div>
       <div>
-        <label htmlFor="description" className="label-base">
-          Description <span className="text-rose-500">*</span>
-        </label>
+        <div className="flex items-end justify-between gap-2">
+          <label htmlFor="description" className="label-base">
+            Description <span className="text-rose-500">*</span>
+          </label>
+          {allowVoice ? (
+            <VoiceInput
+              className="mb-1.5"
+              onText={(text) => onChange({ description: (draft.description ? draft.description.trimEnd() + ' ' : '') + text })}
+            />
+          ) : null}
+        </div>
         <textarea
           id="description"
           rows={4}
@@ -1160,16 +1422,35 @@ function DetailsStep({
         ) : null}
       </div>
 
+      {allowAnonymous ? (
+        <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 dark:border-white/10">
+          <input
+            type="checkbox"
+            className="mt-1 h-4 w-4 accent-primary-600"
+            checked={Boolean(draft.isAnonymous)}
+            onChange={(e) => onChange({ isAnonymous: e.target.checked })}
+          />
+          <span>
+            <span className="block text-sm font-bold text-slate-800 dark:text-slate-200">{t('report.anonymous')}</span>
+            <span className="mt-0.5 block text-xs text-slate-500 dark:text-slate-400">{t('report.anonymousHint')}</span>
+          </span>
+        </label>
+      ) : null}
+
       <div className="flex items-center gap-3 rounded-2xl border border-primary-200/70 bg-primary-500/5 p-4 dark:border-primary-400/20">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-500/10 text-primary-600 dark:text-primary-400">
           <BadgeCheck className="h-4 w-4" />
         </span>
         <div className="min-w-0">
           <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
-            Reporting as {displayName(profile)}
+            {user ? `Reporting as ${draft.isAnonymous ? 'Anonymous' : displayName(profile)}` : 'You will sign in when you submit'}
           </p>
           <p className="truncate text-xs text-slate-400">
-            {profile?.email ?? ''} · your name is shared so staff can follow up with you.
+            {user
+              ? draft.isAnonymous
+                ? 'Your name is hidden publicly. Staff can still send you status updates.'
+                : `${profile?.email ?? ''} · your name is shown so staff can follow up with you.`
+              : 'Sign-in keeps spam out and lets us send you status updates. Your draft is kept on this device.'}
           </p>
         </div>
       </div>
@@ -1181,9 +1462,10 @@ function DetailsStep({
 /* Review                                                              */
 /* ------------------------------------------------------------------ */
 
-function ReviewStep({ draft, finalScope }: { draft: ReportDraft; finalScope: 'city' | 'campus' }) {
+function ReviewStep({ draft, finalScope, repeatDefects }: { draft: ReportDraft; finalScope: 'city' | 'campus'; repeatDefects: Report[] }) {
   const category = categoryById(draft.category);
-  const severity = draft.analysis?.severity ?? 'medium';
+  const severity = draft.skippedPhoto ? draft.manualSeverity ?? 'medium' : draft.analysis?.severity ?? 'medium';
+  const { t } = usePreferences();
   const sevMeta = SEVERITY_META[severity];
   return (
     <div className="card overflow-hidden">
@@ -1227,17 +1509,29 @@ function ReviewStep({ draft, finalScope }: { draft: ReportDraft; finalScope: 'ci
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <BadgeCheck className="h-4 w-4 text-primary-500" />
-            AI confidence {draft.analysis ? Math.round(draft.analysis.confidence * 100) : 0}%
+            {draft.skippedPhoto ? `${sevMeta.label} severity (chosen by you)` : `AI confidence ${draft.analysis ? Math.round(draft.analysis.confidence * 100) : 0}%`}
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <Camera className="h-4 w-4 text-primary-500" />
-            Photo attached
+            {draft.skippedPhoto ? 'No photo (low-data mode)' : 'Photo attached · location metadata removed'}
           </div>
+          {draft.isAnonymous ? (
+            <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
+              <BadgeCheck className="h-4 w-4 text-primary-500" />
+              Posting anonymously
+            </div>
+          ) : null}
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <MapPin className="h-4 w-4 text-primary-500" />
             {finalScope === 'campus' ? 'Campus report' : 'City report'}
           </div>
         </div>
+        {repeatDefects.length ? (
+          <p className="rounded-xl border border-amber-300/70 bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
+            {t('report.repeatDefect')} ({repeatDefects.map((r) => r.code || r.id).slice(0, 3).join(', ')}) — this will be flagged to the
+            authority as a possible contractor defect-liability case.
+          </p>
+        ) : null}
         <p className="flex items-center gap-2 text-xs text-slate-400">
           <ChevronDown className="h-3.5 w-3.5 rotate-180" />
           Submitting will publish this as a{' '}
@@ -1256,12 +1550,14 @@ function ReviewStep({ draft, finalScope }: { draft: ReportDraft; finalScope: 'ci
 function SuccessScreen({
   reportId,
   report,
+  queued = false,
   onNew,
   onMap,
   onReport,
 }: {
   reportId: string | null;
   report?: Report;
+  queued?: boolean;
   onNew: () => void;
   onMap: () => void;
   onReport: () => void;
@@ -1269,9 +1565,13 @@ function SuccessScreen({
   // The responsible department for this report (e.g. BBMP for a pothole) —
   // used to offer a redirect to their official complaint portal.
   const authority = report ? authorityForCategory(report.category, report.scope) : undefined;
-  const portalUrl = authority?.portalUrl;
+  const portalUrl = queued ? undefined : authority?.portalUrl;
+  const { t } = usePreferences();
+  const shareUrl = report
+    ? `${window.location.origin}${report.scope === 'campus' ? '/amrita' : ''}/report/${report.id}`
+    : null;
 
-  const [portalSecs, setPortalSecs] = useState(6);
+  const [portalSecs, setPortalSecs] = useState(10);
   const [portalCancelled, setPortalCancelled] = useState(false);
   const portalTimer = useRef<number | null>(null);
 
@@ -1327,14 +1627,25 @@ function SuccessScreen({
         </motion.div>
       </div>
       <p className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-        Submitted
+        {queued ? 'Saved offline' : 'Submitted'}
       </p>
-      <h2 className="heading-lg mt-2">Thank you! Your report is live. 🎉</h2>
+      <h2 className="heading-lg mt-2">{queued ? 'Saved — it will send automatically.' : 'Thank you! Your report is live. 🎉'}</h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-        Report <strong className="text-slate-700 dark:text-slate-200">{reportId}</strong> is now
-        pending community verification. Share it with neighbours so it can be confirmed and pushed
-        to the ward dashboard.
+        {queued ? (
+          t('report.offlineQueued')
+        ) : (
+          <>
+            Report <strong className="text-slate-700 dark:text-slate-200">{report?.code || reportId}</strong> is now
+            pending community verification. Share it with neighbours so it can be confirmed and pushed
+            to the ward dashboard. A service deadline (SLA) starts now — if it is missed, anyone can escalate it.
+          </>
+        )}
       </p>
+      {shareUrl && report ? (
+        <div className="mt-6 flex justify-center">
+          <ShareButtons url={shareUrl} title={report.title} />
+        </div>
+      ) : null}
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button onClick={onMap} className="btn-primary">
           <MapPin className="h-4 w-4" />
@@ -1382,6 +1693,9 @@ function SuccessScreen({
           </div>
         </div>
       ) : null}
+      <div className="mx-auto mt-6 max-w-md text-left">
+        <Helplines compact />
+      </div>
       <button
         onClick={onNew}
         className="mt-6 text-sm font-semibold text-primary-600 hover:underline dark:text-primary-400"

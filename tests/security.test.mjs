@@ -53,15 +53,28 @@ test('publicOrigin ignores spoofed Host headers', withEnv({ APP_URL: undefined }
   assert.equal(publicOrigin({ headers: { host: 'www.civiceye.co.in' } }), 'https://www.civiceye.co.in');
 }));
 
-test('roboflow proxy requires a signed-in user and never trusts a client api_key', async () => {
-  const res = await call(roboflow, { body: { image: 'AAAA', api_key: 'attacker-key' } });
-  assert.equal(res.statusCode, 401);
+test('roboflow proxy never trusts a client api_key (uses only the server key)', withEnv({ ROBOFLOW_API_KEY: undefined }, async () => {
+  const res = await call(roboflow, { headers: { 'x-forwarded-for': '203.0.113.7' }, body: { image: 'AAAA', api_key: 'attacker-key' } });
+  // No server key configured → refuses instead of using the attacker-supplied key.
+  assert.equal(res.statusCode, 503);
+}));
+
+test('AI proxies reject cross-site origins', async () => {
+  for (const h of [roboflow, huggingface]) {
+    const res = await call(h, { headers: { origin: 'https://evil.example', 'x-forwarded-for': '203.0.113.8' }, body: { image: 'AAAA' } });
+    assert.equal(res.statusCode, 403);
+  }
 });
 
-test('huggingface proxy requires a signed-in user', async () => {
-  const res = await call(huggingface, { body: { image: 'AAAA' } });
-  assert.equal(res.statusCode, 401);
-});
+test('signed-out AI use is rate limited per IP', withEnv({ HF_API_TOKEN: undefined }, async () => {
+  const codes = [];
+  for (let i = 0; i < 14; i++) {
+    const res = await call(huggingface, { headers: { 'x-forwarded-for': '198.51.100.99' }, body: { image: 'AAAA' } });
+    codes.push(res.statusCode);
+  }
+  assert.ok(codes.slice(0, 12).every((c) => c !== 429), `first 12 allowed: ${codes}`);
+  assert.equal(codes.at(-1), 429);
+}));
 
 test('report-authority requires a signed-in user', async () => {
   const res = await call(reportAuthority, {
@@ -99,3 +112,16 @@ test('log drain fails closed without VERCEL_DRAIN_SECRET', withEnv({ VERCEL_DRAI
   const res = await call(drain, { body: [] });
   assert.equal(res.statusCode, 503);
 }));
+
+test('notify-dispatch rejects callers without admin session or cron secret', withEnv({ CRON_SECRET: 'cron-secret-value' }, async () => {
+  const { default: dispatch } = await import('../api/notify-dispatch.js');
+  assert.equal((await call(dispatch, {})).statusCode, 401);
+  assert.equal((await call(dispatch, { headers: { authorization: 'Bearer wrong' } })).statusCode, 401);
+}));
+
+test('food-hygiene refuses cross-site browser origins', async () => {
+  const { default: food } = await import('../api/food-hygiene.js');
+  const res = await call(food, { headers: { origin: 'https://evil.example' }, body: {} });
+  assert.equal(res.statusCode, 403);
+  assert.equal(res.headers['Access-Control-Allow-Origin'], undefined);
+});

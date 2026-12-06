@@ -107,12 +107,16 @@
       "destination": "/index.html"
     },
     {
-      "source": "/about",
-      "destination": "/about/index.html"
+      "source": "/how-to-report-pothole-bengaluru",
+      "destination": "/how-to-report-pothole-bengaluru/index.html"
     },
     {
       "source": "/features",
       "destination": "/features/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
     },
     {
       "source": "/contact",
@@ -131,8 +135,42 @@
       "destination": "/terms/index.html"
     },
     {
-      "source": "/((?!api/|floor-plans/).*)",
+      "source": "/report",
+      "destination": "/report/index.html"
+    },
+    {
+      "source": "/map",
+      "destination": "/map/index.html"
+    },
+    {
+      "source": "/community",
+      "destination": "/community/index.html"
+    },
+    {
+      "source": "/stats",
+      "destination": "/stats/index.html"
+    },
+    {
+      "source": "/helplines",
+      "destination": "/helplines/index.html"
+    },
+    {
+      "source": "/heroes",
+      "destination": "/heroes/index.html"
+    },
+    {
+      "source": "/data-rights",
+      "destination": "/data-rights/index.html"
+    },
+    {
+      "source": "/((?!api/|floor-plans/|llms.txt|llms-full.txt).*)",
       "destination": "/200.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/notify-dispatch",
+      "schedule": "30 2 * * *"
     }
   ]
 }

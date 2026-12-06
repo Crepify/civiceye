@@ -33,7 +33,7 @@ import { getCampusRouteNetwork, saveCampusRouteNetwork } from '@/data/amritaCamp
 import { getOfficialFloorPlan } from '@/data/amritaCampus/officialFloorPlans';
 import { supabase } from '@/lib/supabase';
 import { OFFICIAL_FLOOR_PLANS } from '@/data/amritaCampus/officialFloorPlans';
-import { ALL_FACULTY } from '@/data/amritaCampus/allFaculty';
+import { useAllFaculty } from '@/hooks/useAllFaculty';
 import { generateProperFloorPlan, ProperFloorPlanSVG } from '@/tools/amritaFloorPlanTool';
 import { cn } from '@/utils/cn';
 import { useToast } from '@/hooks/useToast';
@@ -250,6 +250,7 @@ export function AmritaCampusMap({
  const [showBlocks, setShowBlocks] = useState(true);
  const [showReports, setShowReports] = useState(true);
  const [search, setSearch] = useState('');
+ const ALL_FACULTY = useAllFaculty() as any[];
  const [sidebarOpen, setSidebarOpen] = useState(false);
  const [activeTab, setActiveTab] = useState<'explore' | 'issues' | 'faculty' | 'directions'>('explore');
  const [info, setInfo] = useState<any>(null);
@@ -439,7 +440,7 @@ export function AmritaCampusMap({
  });
  });
  return items;
- }, [reports]);
+ }, [reports, ALL_FACULTY]);
 
  const filteredSearch = useMemo(() => {
  const q = search.trim().toLowerCase();
@@ -1416,7 +1417,7 @@ export function AmritaCampusMap({
  <div className="p-2">
  <div className="mb-2 flex items-center justify-between px-2">
  <span className="text-xs font-bold uppercase tracking-widest text-slate-500">{ALL_FACULTY.length} faculty · public</span>
- <span className="rounded-full bg-[#A51636]/10 px-2 py-0.5 text-[10px] font-bold text-[#A51636]">155 total</span>
+ <span className="rounded-full bg-[#A51636]/10 px-2 py-0.5 text-[10px] font-bold text-[#A51636]">{ALL_FACULTY.length ? `${ALL_FACULTY.length} total` : 'Loading…'}</span>
  </div>
  {ALL_FACULTY.slice(0, 100).map((f: any) => (
  <button

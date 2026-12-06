@@ -9,13 +9,17 @@ const QUICK_LINKS = [
   { to: '/report', label: 'Report an Issue' },
   { to: '/community', label: 'Community Reports' },
   { to: '/dashboard', label: 'Authorities Dashboard' },
-  { to: '/features', label: 'Features' },
+  { to: '/stats', label: 'Live stats & open data' },
+  { to: '/heroes', label: 'City heroes' },
+  { to: '/helplines', label: 'Bengaluru civic helplines' },
 ];
 
 const COMPANY_LINKS = [
   { to: '/about', label: 'About us' },
   { to: '/contact', label: 'Contact' },
   { to: '/features', label: 'How it works' },
+  { to: '/how-to-report-pothole-bengaluru', label: 'How to report a pothole' },
+  { to: '/data-rights', label: 'Your data rights' },
 ];
 
 const SOCIALS = [

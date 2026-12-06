@@ -26,6 +26,7 @@
  * anonymous — pre-fills only the content, no From/identity).
  */
 
+import { corsHeaders, isTrustedRequestOrigin } from './_auth.js';
 import nodemailer from 'nodemailer';
 
 // In-memory rate limit per IP to stop spam — note we ONLY use the IP
@@ -252,11 +253,9 @@ export default async function handler(req, res) {
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  // Strict CORS: only our own frontend.
-  const allowedOrigin = process.env.APP_URL || 'https://civiceye.co.in';
-  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  // Strict CORS: only our own frontends (apex, www, previews in CIVICEYE_ORIGIN).
+  for (const [k, v] of Object.entries(corsHeaders(req.headers?.origin))) res.setHeader(k, v);
+  if (req.headers?.origin && !isTrustedRequestOrigin(req)) { res.status(403).json({ error: 'Origin not allowed.' }); return; }
 
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }

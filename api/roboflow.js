@@ -16,7 +16,7 @@
  * Has an 8s upstream timeout to stay under the Vercel Hobby 10s limit.
  */
 
-import { clientIp, getSessionUser, rateLimit } from './_auth.js';
+import { aiAccess, bumpAiUsage } from './_auth.js';
 
 const WORKFLOW_BASE = 'https://serverless.roboflow.com';
 const DETECT_BASE = 'https://detect.roboflow.com';
@@ -43,23 +43,14 @@ export default async function handler(req, res) {
     return;
   }
 
-  if (!rateLimit(`rf-ip:${clientIp(req)}`, 40, 60_000)) {
-    res.status(429).json({ error: 'Too many requests.' });
+  // AI tools work signed out (smaller anonymous budget); see aiAccess().
+  const access = await aiAccess(req, 'rf');
+  if (!access.ok) {
+    res.status(access.status).json({ error: access.error, fallback: true });
     return;
   }
+  void bumpAiUsage('roboflow');
 
-  const session = await getSessionUser(req);
-  if (!session.user) {
-    res.status(session.status).json({ error: session.error, fallback: true });
-    return;
-  }
-  if (!rateLimit(`rf-user:${session.user.id}`, 40, 60_000)) {
-    res.status(429).json({ error: 'Too many requests.', fallback: true });
-    return;
-  }
-
-  // Server-only key. (VITE_ROBOFLOW_API_KEY is read only as a temporary
-  // migration fallback — rename it to ROBOFLOW_API_KEY in Vercel.)
   const apiKey = (process.env.ROBOFLOW_API_KEY || process.env.VITE_ROBOFLOW_API_KEY || '').trim();
   if (!apiKey) {
     res.status(503).json({ error: 'Roboflow is not configured on the server (ROBOFLOW_API_KEY).', fallback: true });
