@@ -137,7 +137,10 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
   };
 
   return (
-    <div className={cn('relative h-full w-full overflow-hidden rounded-2xl', className)}>
+    // h-full is only the DEFAULT: cn() is a plain join, and Tailwind emits
+    // .h-full AFTER .h-[340px], so passing both collapsed the report-page
+    // map to 0px (no map at all on the "Where is it?" step).
+    <div className={cn('relative w-full overflow-hidden rounded-2xl', /(^|\s)(h-|min-h-)/.test(className ?? '') ? null : 'h-full', className)}>
       {status === 'loading' ? (
         <div className="absolute inset-0 z-10 flex items-center justify-center bg-slate-100 dark:bg-slate-900">
           <Loader label="Loading maps…" />

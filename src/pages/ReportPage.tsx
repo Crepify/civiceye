@@ -40,7 +40,9 @@ import { useAuth } from '@/hooks/useAuth';
 import { ANALYSIS_STAGES, analysisTotalMs, runImageAnalysis } from '@/services/aiAnalysisService';
 import { roboflowStatus } from '@/services/roboflowService';
 import { requestLocation } from '@/services/geoService';
-import { mockReverseGeocode } from '@/services/geocodeService';
+import { mockReverseGeocode, reverseGeocode } from '@/services/geocodeService';
+import { LocationPickerModal } from '@/components/location/LocationPickerModal';
+import { PlaceSearch } from '@/components/location/PlaceSearch';
 import { publishPhoto } from '@/services/syncService';
 import { sanitizeInput, validateImageDataUrl, checkRateLimit, containsSuspiciousContent, logAudit } from '@/lib/security';
 import { displayName } from '@/services/reportService';
@@ -400,7 +402,7 @@ function ReportWizard() {
       title: 'AI is analysing your photo',
       sub: 'Our vision model estimates the issue automatically (verify it yourself too).',
     },
-    { title: 'Where is it?', sub: 'We can grab your location, or you can drop a pin.' },
+    { title: 'Where is it?', sub: 'Search a landmark, pick the spot on the map, or use your GPS.' },
     { title: 'A few more details', sub: 'Tell the ward team exactly what is happening.' },
     { title: 'Review & submit', sub: 'One last look before your report goes live.' },
   ];
@@ -632,8 +634,15 @@ function ReportWizard() {
                     finalScope={finalScope}
                     chosenScope={chosenScope}
                     onScopeChange={setChosenScope}
-                    onCoordinates={async (coords) => {
-                      update({ coordinates: coords, locationName: mockReverseGeocode(coords) });
+                    onCoordinates={(coords, label) => {
+                      update({ coordinates: coords, locationName: label || mockReverseGeocode(coords) });
+                      if (!label) {
+                        // Upgrade the instant neighbourhood guess to a real street
+                        // address when the Maps key is available.
+                        void reverseGeocode(coords).then((name) => {
+                          setDraft((d) => (d.coordinates === coords ? { ...d, locationName: name } : d));
+                        });
+                      }
                     }}
                     onLocationName={(name) => update({ locationName: name })}
                   />
@@ -1153,12 +1162,19 @@ function LocationStep({
   finalScope: 'city' | 'campus';
   chosenScope: 'city' | 'campus' | null;
   onScopeChange: (s: 'city' | 'campus' | null) => void;
-  onCoordinates: (coords: Coordinates) => void;
+  onCoordinates: (coords: Coordinates, label?: string | null) => void;
   onLocationName: (name: string) => void;
 }) {
   const toast = useToast();
   const [locating, setLocating] = useState(false);
-  const [mapCenter] = useState<Coordinates>({ lat: 12.9716, lng: 77.5946 });
+  const [view, setView] = useState<{ center: Coordinates; zoom: number }>({ center: coordinates ?? { lat: 12.9716, lng: 77.5946 }, zoom: coordinates ? 16 : 13 });
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerReason, setPickerReason] = useState<string | null>(null);
+
+  const setFromSearchOrPicker = (coords: Coordinates, label: string | null) => {
+    onCoordinates(coords, label);
+    setView({ center: coords, zoom: 17 });
+  };
 
   const detect = async () => {
     setLocating(true);
@@ -1166,30 +1182,61 @@ function LocationStep({
     setLocating(false);
     if (result.status === 'success' && result.coords) {
       onCoordinates(result.coords);
+      setView({ center: result.coords, zoom: 17 });
       toast.success('Location captured', 'GPS coordinates were read from your browser.');
     } else {
-      toast.warning('Could not get GPS', 'Drop a pin on the map instead — it works the same way.');
+      // No GPS (blocked, timed out, or a browser with no location provider
+      // such as Helium) → go straight to the map pin picker.
+      setPickerReason(result.error);
+      setPickerOpen(true);
     }
   };
 
   return (
     <div className="space-y-4">
       <div className="card overflow-hidden p-6">
-        <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <div className="mb-4 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+          <p className="min-w-0 text-sm font-semibold text-slate-600 dark:text-slate-300">
             {coordinates
               ? 'Location set — you can still fine-tune the pin.'
-              : 'Tap the map to drop a pin, or use your GPS.'}
+              : 'Search a landmark, tap the map, or use your GPS.'}
           </p>
-          <button
-            onClick={() => void detect()}
-            disabled={locating}
-            className="btn-secondary !py-2 text-xs"
-          >
-            {locating ? <Loader size="sm" /> : <LocateFixed className="h-4 w-4" />}
-            {locating ? 'Locating…' : 'Use my location'}
-          </button>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPickerReason(null);
+                setPickerOpen(true);
+              }}
+              className="btn-secondary !py-2 text-xs"
+            >
+              <MapPin className="h-4 w-4" /> Pick on map
+            </button>
+            <button
+              type="button"
+              onClick={() => void detect()}
+              disabled={locating}
+              className="btn-secondary !py-2 text-xs"
+            >
+              {locating ? <Loader size="sm" /> : <LocateFixed className="h-4 w-4" />}
+              {locating ? 'Locating…' : 'Use my location'}
+            </button>
+          </div>
         </div>
+
+        {!isAmrita ? <PlaceSearch className="mb-4" onPick={setFromSearchOrPicker} /> : null}
+
+        <LocationPickerModal
+          open={pickerOpen}
+          onClose={() => setPickerOpen(false)}
+          initial={coordinates}
+          reason={pickerReason}
+          onConfirm={(coords, label) => {
+            setPickerOpen(false);
+            setFromSearchOrPicker(coords, label);
+            toast.success('Location set', label ?? 'Pin placed on the map.');
+          }}
+        />
 
         {isAmrita ? (
           <div className="space-y-3">
@@ -1215,11 +1262,12 @@ function LocationStep({
             reports={[]}
             selectedId={null}
             onSelect={() => undefined}
-            center={mapCenter}
-            zoom={13}
+            center={view.center}
+            zoom={view.zoom}
+            onViewChange={(center, zoom) => setView({ center, zoom })}
             heatmap={false}
             pinDropping
-            onPinDrop={onCoordinates}
+            onPinDrop={(c) => onCoordinates(c)}
             droppedPin={coordinates}
             className="h-[340px]"
           />

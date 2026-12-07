@@ -1044,3 +1044,7 @@ html:not(.amrita).dark header nav.glass-strong {
   backdrop-filter: none !important;
 }
 html:not(.amrita).dark header nav.glass-strong { background: #0d2030 !important; }
+
+/* Night audit 14 — a disabled yellow CTA renders as a dashed outline on the
+   dark panel; rule 977's navy-on-yellow ink must not apply to it. */
+html:not(.amrita).dark button.bg-\[\#ffd630\]:disabled { background:#102b3d!important; color:#d6e8e1!important; border-color:#91dcc4!important; }
