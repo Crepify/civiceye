@@ -1,3 +1,18 @@
+# Proposed replacement for .github/workflows/ci.yml
+#
+# How to apply (GitHub UI — the Arena GitHub app can't edit workflow files):
+#   1. Open https://github.com/Crepify/civiceye/edit/main/.github/workflows/ci.yml
+#   2. Select everything, delete, and paste this whole file (these comment lines are fine to keep).
+#   3. "Commit changes" directly to main.
+#   4. Then delete the repo secret VITE_ROBOFLOW_API_KEY
+#      (Settings → Secrets and variables → Actions) — CI no longer uses it.
+#
+# Changes vs. the current workflow:
+#   - Runs the API/security/SEO test suite (`npm test`).
+#   - No VITE_ROBOFLOW_API_KEY: the Roboflow key is server-only (ROBOFLOW_API_KEY
+#     on Vercel), so CI must never inject it into a browser build.
+#   - Least-privilege token (contents: read), cancels superseded runs, 15 min cap.
+
 name: CI
 
 on:
@@ -6,9 +21,17 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -28,13 +51,17 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
+      - name: API, security and SEO tests
+        run: npm test
+
+      # `npm run build` also prerenders the SEO pages and fails if a private
+      # key leaks into dist/ (scripts/check-bundle-secrets.mjs).
       - name: Build (demo mode)
         run: VITE_DEMO_MODE=true npm run build
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
-          VITE_ROBOFLOW_API_KEY: ${{ secrets.VITE_ROBOFLOW_API_KEY }}
           VITE_ROBOFLOW_WORKSPACE: ${{ secrets.VITE_ROBOFLOW_WORKSPACE }}
           VITE_ROBOFLOW_WORKFLOW_ID: ${{ secrets.VITE_ROBOFLOW_WORKFLOW_ID }}
           VITE_ROBOFLOW_MODEL: ${{ secrets.VITE_ROBOFLOW_MODEL }}
