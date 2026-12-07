@@ -90,10 +90,12 @@ const FALLBACK: PreferencesValue = {
   speechLang: 'en-IN',
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function usePreferences(): PreferencesValue {
   return useContext(Ctx) ?? FALLBACK;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useT() {
   return usePreferences().t;
 }

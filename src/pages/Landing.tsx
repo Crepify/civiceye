@@ -73,7 +73,7 @@ export function Landing() {
     const totalCount = userReports.length;
     // Mission: 3 verified reports or 3 total reports with at least 1 verified
     return Math.min(3, Math.max(verifiedCount, Math.min(totalCount, 2) + (verifiedCount > 0 ? 1 : 0)));
-  }, [reports, user, isAmrita]);
+  }, [reports, user]);
   const missionComplete = missionProgress >= 3;
 
 

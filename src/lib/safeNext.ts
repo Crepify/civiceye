@@ -8,6 +8,15 @@
  */
 const BLOCKED = ['/login', '/auth/callback', '/auth', '/reset'];
 
+/** True when the string contains ASCII control characters (U+0000–U+001F, U+007F). */
+function hasControlChars(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const c = value.charCodeAt(i);
+    if (c <= 0x1f || c === 0x7f) return true;
+  }
+  return false;
+}
+
 export function safeNext(raw: string | null | undefined, fallback = '/'): string {
   if (!raw || typeof raw !== 'string') return fallback;
   let value = raw.trim();
@@ -15,12 +24,12 @@ export function safeNext(raw: string | null | undefined, fallback = '/'): string
   // Decode once so encoded tricks (%2F%2F, %5C) are caught too.
   try {
     const decoded = decodeURIComponent(value);
-    if (/^[/\\]{2}|\\/.test(decoded) || /[\u0000-\u001f\u007f]/.test(decoded)) return fallback;
+    if (/^[/\\]{2}|\\/.test(decoded) || hasControlChars(decoded)) return fallback;
   } catch {
     return fallback;
   }
   if (!value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return fallback;
-  if (/[\u0000-\u001f\u007f]/.test(value)) return fallback;
+  if (hasControlChars(value)) return fallback;
   // Resolve against a dummy origin and make sure it stays there.
   try {
     const u = new URL(value, 'https://civiceye.invalid');
