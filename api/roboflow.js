@@ -16,13 +16,86 @@
  * Has an 8s upstream timeout to stay under the Vercel Hobby 10s limit.
  */
 
-import { aiAccess, bumpAiUsage } from './_auth.js';
+import { aiAccess, bumpAiUsage, clientIp, rateLimit } from './_auth.js';
 
 const WORKFLOW_BASE = 'https://serverless.roboflow.com';
 const DETECT_BASE = 'https://detect.roboflow.com';
 const MAX_BASE64_CHARS = 12 * 1024 * 1024;
 
 export const config = { api: { bodyParser: { sizeLimit: '12mb' } } };
+
+// 64×64 grey JPEG used only by the health check below.
+const HEALTH_IMAGE = '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/wAALCABAAEABAREA/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAA/AKgAAAAAAAAAAAAAAAAAAAAD/9k=';
+
+function serverKey() {
+  const primary = (process.env.ROBOFLOW_API_KEY || '').trim();
+  if (primary) return { key: primary, source: 'ROBOFLOW_API_KEY' };
+  const legacy = (process.env.VITE_ROBOFLOW_API_KEY || '').trim();
+  if (legacy) return { key: legacy, source: 'VITE_ROBOFLOW_API_KEY (legacy fallback)' };
+  return { key: '', source: null };
+}
+
+function workflowTarget() {
+  const workspace =
+    process.env.ROBOFLOW_WORKSPACE || process.env.VITE_ROBOFLOW_WORKSPACE || 'aswathram-kumar';
+  const workflowId =
+    process.env.ROBOFLOW_WORKFLOW_ID ||
+    process.env.VITE_ROBOFLOW_WORKFLOW_ID ||
+    'civiceye-pothole-reporting-starter-1786336062967';
+  return { workspace, workflowId };
+}
+
+/**
+ * GET /api/roboflow?health=1 — configuration self-test. Runs the configured
+ * workflow once on a tiny blank image and reports only HTTP statuses and the
+ * key *type* (never the key). Publishable keys (`rf_<workspaceId>`) are meant
+ * for browser SDKs; the hosted workflow API needs the Private API key.
+ */
+async function healthCheck(req, res) {
+  if (!rateLimit(`rf-health:${clientIp(req)}`, 5, 60_000)) {
+    res.status(429).json({ error: 'Too many requests.' });
+    return;
+  }
+  const { key, source } = serverKey();
+  const { workspace, workflowId } = workflowTarget();
+  const out = {
+    configured: Boolean(key),
+    keySource: source,
+    keyType: !key ? null : key.startsWith('rf_') ? 'publishable (rf_…)' : 'private',
+    workspace,
+    workflowId,
+    workflow: null,
+  };
+  if (key) {
+    try {
+      const rf = await fetch(
+        `${WORKFLOW_BASE}/${encodeURIComponent(workspace)}/workflows/${encodeURIComponent(workflowId)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ api_key: key, inputs: { image: { type: 'base64', value: HEALTH_IMAGE } } }),
+          signal: AbortSignal.timeout(8000),
+        },
+      );
+      let message = '';
+      if (!rf.ok) {
+        const body = await rf.text();
+        try {
+          const j = JSON.parse(body);
+          message = String(j.message || j.error || '').slice(0, 200);
+        } catch {
+          message = body.slice(0, 200);
+        }
+        if (key && message.includes(key)) message = message.split(key).join('[key]');
+      }
+      out.workflow = { status: rf.status, ok: rf.ok, message };
+    } catch (err) {
+      out.workflow = { status: 0, ok: false, message: String(err?.name || 'error') };
+    }
+  }
+  out.ok = Boolean(out.workflow?.ok);
+  res.status(200).json(out);
+}
 
 function normaliseModel(raw) {
   const m = String(raw || '')
@@ -38,6 +111,11 @@ export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('X-Content-Type-Options', 'nosniff');
 
+  if (req.method === 'GET' && String(req.query?.health || '') === '1') {
+    await healthCheck(req, res);
+    return;
+  }
+
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed. Use POST.' });
     return;
@@ -51,18 +129,13 @@ export default async function handler(req, res) {
   }
   void bumpAiUsage('roboflow');
 
-  const apiKey = (process.env.ROBOFLOW_API_KEY || process.env.VITE_ROBOFLOW_API_KEY || '').trim();
+  const apiKey = serverKey().key;
   if (!apiKey) {
     res.status(503).json({ error: 'Roboflow is not configured on the server (ROBOFLOW_API_KEY).', fallback: true });
     return;
   }
 
-  const workspace =
-    process.env.ROBOFLOW_WORKSPACE || process.env.VITE_ROBOFLOW_WORKSPACE || 'aswathram-kumar';
-  const workflowId =
-    process.env.ROBOFLOW_WORKFLOW_ID ||
-    process.env.VITE_ROBOFLOW_WORKFLOW_ID ||
-    'civiceye-pothole-reporting-starter-1786336062967';
+  const { workspace, workflowId } = workflowTarget();
 
   const model = normaliseModel(req.body?.model);
   if (model === null) {
