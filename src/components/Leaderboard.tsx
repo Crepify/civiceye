@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { Trophy, Medal, Award, Crown } from 'lucide-react';
 import { useReports } from '@/hooks/useReports';
 import { useBrand } from '@/hooks/useBrand';
-import { cn } from '@/utils/cn';
 
 interface LeaderboardProps {
   compact?: boolean;
@@ -22,14 +21,15 @@ export function Leaderboard({ compact = false }: LeaderboardProps) {
       entry.votes += r.votes;
       map.set(r.author, entry);
     }
-    return [...map.values()].sort((a, b) => b.verified - a.verified || b.votes - a.votes).slice(compact ? 5 : 5);
-  }, [reports, isAmrita, compact]);
-
-  if (!leaders.length) return null;
+    return [...map.values()].sort((a, b) => b.verified - a.verified || b.votes - a.votes).slice(0, 5);
+  }, [reports, isAmrita]);
 
   if (compact) {
+    // Community strip: render nothing (not even its frame) until someone has
+    // reported — an empty gradient bar looked like a broken loader.
+    if (!leaders.length) return null;
     return (
-      <div>
+      <div className="mb-6 rounded-2xl border border-slate-200/70 bg-gradient-to-r from-amber-50 via-white to-emerald-50 p-4 backdrop-blur dark:border-white/10 dark:from-amber-500/10 dark:via-white/[0.02] dark:to-emerald-500/10">
         <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
           <Trophy className="h-4 w-4 text-amber-500" /> Top reporters this week
         </h3>
@@ -51,11 +51,16 @@ export function Leaderboard({ compact = false }: LeaderboardProps) {
   }
 
   return (
-    <div className="card p-5">
+    <div className="card h-full p-5">
       <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
         <Trophy className="h-4 w-4 text-amber-500" /> Top Reporters — Leaderboard
       </h3>
-      <div className={cn('mt-4', compact ? 'grid gap-2 sm:grid-cols-2 lg:grid-cols-3' : 'space-y-3')}>
+      {!leaders.length ? (
+        <p className="mt-4 rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-white/20 dark:text-slate-400">
+          No reporters yet. File the first report to top the board.
+        </p>
+      ) : null}
+      <div className="mt-4 space-y-3">
         {leaders.map((leader, i) => (
           <div key={leader.author} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-white/5">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">

@@ -26,7 +26,7 @@ const creators = [
   ['AR', 'Archit Renjeev', 'Founder · Backend', '#ffd630'],
   ['AS', 'Aswathram', 'Founder · AI & Backend', '#91dcc4'],
   ['KI', 'Koushik', 'Founder · UI Designer', '#ef6b59'],
-  ['SH', 'S. Himeshkara', 'Founder · UI Designer', '#28627a'],
+  ['SH', 'S. Himeshkara', 'Founder · UI Designer', '#9fd3f0'],
 ];
 
 /** Why the team built CivicEye — written by the founders. */
@@ -159,7 +159,7 @@ export function Landing() {
       <section id="about-us" aria-labelledby="about-us-title" className="relative overflow-hidden border-y-[7px] border-[#172b44] bg-[#ef6b59] py-10 text-[#172b44] sm:py-14">
         <div className="pointer-events-none absolute inset-0 opacity-30 [background:repeating-linear-gradient(135deg,transparent_0_46px,rgba(23,43,68,.22)_47px_50px,transparent_51px_88px)]" />
         <div className="pointer-events-none absolute -left-10 top-1/2 hidden h-32 w-32 -translate-y-1/2 rotate-6 bg-[#91dcc4] [clip-path:polygon(50%_0%,60%_36%,100%_22%,68%_50%,100%_78%,60%_64%,50%_100%,40%_64%,0_78%,32%_50%,0_22%,40%_36%)] lg:block" />
-        <div className="pointer-events-none absolute -right-8 top-6 hidden rotate-12 border-[3px] border-[#172b44] bg-[#ffd630] px-3 py-2 font-serif text-lg font-black shadow-[3px_3px_0_#172b44] sm:block">FOUR FOUNDERS. ONE CITY.</div>
+        <div className="pointer-events-none absolute right-6 top-8 hidden rotate-6 border-[3px] border-[#172b44] bg-[#ffd630] px-3 py-2 font-serif text-lg font-black text-[#172b44] shadow-[3px_3px_0_#172b44] xl:block">FOUR FOUNDERS. ONE CITY.</div>
         <div className="section-pad relative z-10">
           <p className="inline-block border-2 border-[#172b44] bg-[#172b44] px-3 py-2 text-xs font-extrabold tracking-[.14em] text-[#ffd630] shadow-[4px_4px_0_#ffd630]">ISSUE #002 — THE FOUR FOUNDERS</p>
           <h2 id="about-us-title" className="mt-5 font-serif text-5xl font-black uppercase leading-[.82] tracking-[-.06em] [text-shadow:3px_3px_0_#ffd630] sm:text-7xl">About us.</h2>
@@ -334,12 +334,12 @@ export function Landing() {
 
       {/* AEO: visible answers that mirror the FAQPage JSON-LD for "/" */}
       <section aria-labelledby="home-faq" className="mx-auto max-w-5xl px-5 py-14">
-        <h2 id="home-faq" className="inline-block border-3 border-[#172b44] bg-[#ffd630] px-4 py-2 font-serif text-3xl font-black uppercase text-[#172b44] shadow-[5px_5px_0_#172b44]">
+        <h2 id="home-faq" className="inline-block border-[3px] border-[#172b44] bg-[#ffd630] px-4 py-2 font-serif text-3xl font-black uppercase text-[#172b44] shadow-[5px_5px_0_#172b44]">
           Questions, answered
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {(seoConfig.publicRoutes.find((r) => r.path === '/')?.faq ?? []).map((f) => (
-            <details key={f.q} className="group border-3 border-[#172b44] bg-[#fff8e7] p-4 shadow-[4px_4px_0_#172b44]">
+            <details key={f.q} className="group border-[3px] border-[#172b44] bg-[#fff8e7] p-4 shadow-[4px_4px_0_#172b44]">
               <summary className="cursor-pointer list-none font-black text-[#172b44]">{f.q}</summary>
               <p className="mt-2 text-sm font-semibold leading-relaxed text-[#172b44]/80">{f.a}</p>
             </details>
@@ -358,33 +358,33 @@ export function Landing() {
         </p>
       </section>
 
-      <button onClick={() => { const next = !soundOn; setSoundOn(next); setComicSoundOn(next); if (next) sound([523, 659, 784]); }} className={`fixed right-5 top-[calc(var(--nav-height)+1.6rem)] z-[60] border-3 border-[#172b44] px-3 py-2 text-xs font-black shadow-[4px_4px_0_#172b44] ${soundOn ? 'bg-[#91dcc4]' : 'bg-[#ffd630]'}`} aria-pressed={soundOn}>♬ SOUND: {soundOn ? 'ON' : 'OFF'}</button>
-      <button onClick={() => { setPromoOpen(true); sound([196, 392, 784]); }} className="fixed bottom-[10.5rem] left-4 z-40 border-[3px] border-[#172b44] bg-[#ef6b59] px-3 py-2 text-[11px] font-black shadow-[5px_5px_0_#172b44] sm:bottom-7 sm:left-24 sm:px-4 sm:py-3 sm:text-xs">▶ WATCH THE CIVICEYE STORY</button>
-      {certificateOpen ? <div role="dialog" aria-label="Civic Hero certificate" className="fixed inset-0 z-[70] grid place-items-center bg-[#172b44]/90 p-5" onClick={() => setCertificateOpen(false)}>
+      <button onClick={() => { const next = !soundOn; setSoundOn(next); setComicSoundOn(next); if (next) sound([523, 659, 784]); }} className={`fixed bottom-4 right-4 z-[60] border-[3px] border-[#172b44] px-3 py-2 text-xs font-black text-[#172b44] shadow-[4px_4px_0_#172b44] sm:bottom-auto sm:right-5 sm:top-[calc(var(--nav-height)+.75rem)] ${soundOn ? 'bg-[#91dcc4]' : 'bg-[#ffd630]'}`} aria-pressed={soundOn}>♬ SOUND: {soundOn ? 'ON' : 'OFF'}</button>
+      <button onClick={() => { setPromoOpen(true); sound([196, 392, 784]); }} aria-label="Watch the CivicEye story" title="Watch the CivicEye story" className={`fixed bottom-[4.25rem] right-4 z-40 border-[3px] border-[#172b44] bg-[#ef6b59] font-black text-[#172b44] shadow-[5px_5px_0_#172b44] transition-all sm:bottom-7 sm:left-24 sm:right-auto ${pastHero ? 'px-3 py-2 text-xs' : 'px-3 py-2 text-[11px] sm:px-4 sm:py-3 sm:text-xs'}`}>{pastHero ? '▶ STORY' : '▶ WATCH THE CIVICEYE STORY'}</button>
+      {certificateOpen ? <div role="dialog" aria-label="Civic Hero certificate" className="fixed inset-0 z-[95] grid place-items-center bg-[#172b44]/90 p-5" onClick={() => setCertificateOpen(false)}>
         <div className="w-full max-w-2xl border-[6px] border-[#172b44] bg-[#fff8e7] p-6 shadow-[10px_10px_0_#ffd630] sm:p-10" onClick={(e) => e.stopPropagation()}>
           {!certificateIssued ? <>
             <p className="inline-block bg-[#ef6b59] px-3 py-2 text-xs font-black tracking-[.14em]">CITY HERO CERTIFICATE</p>
             <h2 className="mt-4 font-serif text-4xl font-black uppercase leading-none text-[#172b44]">Tell us who<br />saved the block.</h2>
             <p className="mt-3 font-semibold text-[#172b44]">Enter your name and neighbourhood to create your personalised Street Guardian appreciation certificate.</p>
-            <label className="mt-6 block text-xs font-black tracking-[.14em]">YOUR NAME<input value={certificateName} onChange={(e) => setCertificateName(e.target.value)} className="mt-2 w-full border-3 border-[#172b44] bg-[#fffdf4] p-3 text-base font-bold" placeholder="Your name" /></label>
-            <label className="mt-4 block text-xs font-black tracking-[.14em]">YOUR PLACE / WARD<input value={certificatePlace} onChange={(e) => setCertificatePlace(e.target.value)} className="mt-2 w-full border-3 border-[#172b44] bg-[#fffdf4] p-3 text-base font-bold" placeholder="Example: Koramangala, Bengaluru" /></label>
-            <button disabled={!certificateName.trim() || !certificatePlace.trim()} onClick={() => { setCertificateIssued(true); downloadCertificate(); sound([523, 659, 784, 1046]); }} className="mt-6 border-3 border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44] disabled:opacity-40">GENERATE & DOWNLOAD JPG ✦</button>
+            <label className="mt-6 block text-xs font-black tracking-[.14em]">YOUR NAME<input value={certificateName} onChange={(e) => setCertificateName(e.target.value)} className="mt-2 w-full border-[3px] border-[#172b44] bg-[#fffdf4] p-3 text-base font-bold" placeholder="Your name" /></label>
+            <label className="mt-4 block text-xs font-black tracking-[.14em]">YOUR PLACE / WARD<input value={certificatePlace} onChange={(e) => setCertificatePlace(e.target.value)} className="mt-2 w-full border-[3px] border-[#172b44] bg-[#fffdf4] p-3 text-base font-bold" placeholder="Example: Koramangala, Bengaluru" /></label>
+            <button disabled={!certificateName.trim() || !certificatePlace.trim()} onClick={() => { setCertificateIssued(true); downloadCertificate(); sound([523, 659, 784, 1046]); }} className="mt-6 border-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44] disabled:opacity-40">GENERATE & DOWNLOAD JPG ✦</button>
           </> : <div className="relative overflow-hidden border-[5px] border-[#172b44] bg-[repeating-linear-gradient(135deg,#91dcc4_0_18px,#b9f0df_18px_36px)] p-7 text-center shadow-[8px_8px_0_#ef6b59] animate-[bounce_0.55s_ease-out]">
-            <span className="absolute left-5 top-5 rotate-[-12deg] border-3 border-[#172b44] bg-[#ffd630] px-2 py-1 text-xs font-black shadow-[2px_2px_0_#172b44]">UNLOCKED!</span>
+            <span className="absolute left-5 top-5 rotate-[-12deg] border-[3px] border-[#172b44] bg-[#ffd630] px-2 py-1 text-xs font-black shadow-[2px_2px_0_#172b44]">UNLOCKED!</span>
             <span className="absolute right-5 top-5 rotate-[12deg] text-3xl">✦</span>
             <p className="text-xs font-black tracking-[.18em]">CIVICEYE CITY HERO CERTIFICATE</p>
             <h2 className="mt-5 font-serif text-5xl font-black uppercase leading-none">Street Guardian</h2>
             <p className="mt-6 font-serif text-3xl font-black">{certificateName}</p>
             <p className="mt-4 font-semibold">is recognised for verified civic action in<br /><strong>{certificatePlace}</strong></p>
             <p className="mt-6 text-xs font-black tracking-[.14em]">ISSUE #004 · COMMUNITY POWER AWARDED</p>
-            {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 border-3 border-[#172b44] shadow-[4px_4px_0_#172b44]" /> : null}
-            <div className="mt-6 flex flex-wrap justify-center gap-3"><a href={certificateImage || '#'} download={`CivicEye-Street-Guardian-${certificateName || 'Certificate'}.jpg`} className="border-3 border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">DOWNLOAD JPG CERTIFICATE ✦</a><a href={certificateImage || '#'} target="_blank" rel="noopener" className="border-3 border-[#172b44] bg-[#fff8e7] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">OPEN JPG TO SAVE</a><button onClick={downloadCertificate} className="border-3 border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">REGENERATE JPG</button><button onClick={() => { setCertificateIssued(false); setCertificateName(''); setCertificatePlace(''); }} className="border-3 border-[#172b44] bg-[#fff8e7] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">CREATE ANOTHER</button></div>
+            {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 border-[3px] border-[#172b44] shadow-[4px_4px_0_#172b44]" /> : null}
+            <div className="mt-6 flex flex-wrap justify-center gap-3"><a href={certificateImage || '#'} download={`CivicEye-Street-Guardian-${certificateName || 'Certificate'}.jpg`} className="border-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">DOWNLOAD JPG CERTIFICATE ✦</a><a href={certificateImage || '#'} target="_blank" rel="noopener" className="border-[3px] border-[#172b44] bg-[#fff8e7] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">OPEN JPG TO SAVE</a><button onClick={downloadCertificate} className="border-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">REGENERATE JPG</button><button onClick={() => { setCertificateIssued(false); setCertificateName(''); setCertificatePlace(''); }} className="border-[3px] border-[#172b44] bg-[#fff8e7] px-5 py-3 font-black shadow-[4px_4px_0_#172b44]">CREATE ANOTHER</button></div>
           </div>}
         </div>
       </div> : null}
-      {promoOpen ? <div role="dialog" aria-label="CivicEye story" className="fixed inset-0 z-50 grid place-items-center bg-[#172b44]/90 p-5" onClick={() => setPromoOpen(false)}>
+      {promoOpen ? <div role="dialog" aria-label="CivicEye story" className="fixed inset-0 z-[95] grid place-items-center bg-[#172b44]/90 p-5" onClick={() => setPromoOpen(false)}>
         <div className="relative w-full max-w-5xl overflow-hidden border-[5px] border-[#172b44] bg-[#fff8e7] shadow-[10px_10px_0_#ffd630]" onClick={(e) => e.stopPropagation()}>
-          <button onClick={() => setPromoOpen(false)} className="absolute right-3 top-3 z-10 h-10 w-10 border-3 border-[#172b44] bg-[#ffd630] text-xl font-black">×</button>
+          <button onClick={() => setPromoOpen(false)} className="absolute right-3 top-3 z-10 h-10 w-10 border-[3px] border-[#172b44] bg-[#ffd630] text-xl font-black text-[#172b44]">×</button>
           <img src="/comic-assets/civiceye-talking-characters.gif" alt="Animated CivicEye awareness story" className="aspect-video w-full object-cover" />
           <div className="absolute bottom-8 left-[7%] border-4 border-[#172b44] bg-[#ffd630] px-5 py-4 font-serif text-3xl font-black uppercase leading-none shadow-[5px_5px_0_#172b44] sm:text-5xl">See it.<br />Speak up.</div>
         </div>

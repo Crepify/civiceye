@@ -16,6 +16,16 @@ interface ReportCardProps {
   index?: number;
 }
 
+/** Solid status fills for badges that sit ON the photo (the 10% tints used
+ *  elsewhere are unreadable over a busy road image). */
+const STATUS_SOLID: Record<string, string> = {
+  pending: 'bg-slate-700/95',
+  verified: 'bg-emerald-600/95',
+  'in-progress': 'bg-blue-600/95',
+  resolved: 'bg-teal-600/95',
+  rejected: 'bg-rose-600/95',
+};
+
 export function ReportCard({ report, index = 0 }: ReportCardProps) {
   const category = categoryById(report.category);
   const severity = SEVERITY_META[report.severity];
@@ -43,53 +53,56 @@ export function ReportCard({ report, index = 0 }: ReportCardProps) {
           <img src={displayImage} alt={report.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-          <Badge className={cn('bg-white/90 text-slate-700 backdrop-blur dark:bg-slate-900/80 dark:text-slate-200')}>{category.label}</Badge>
-          {report.ai?.confidence ? (
-            <Badge className="bg-emerald-500/90 text-white backdrop-blur">
-              <ScanLine className="h-3 w-3" /> AI {Math.round((report.ai.confidence || 0) * 100)}%
-            </Badge>
-          ) : null}
-          {hasProof ? (
-            <Badge className="bg-[#A51636]/90 text-white backdrop-blur">
-              <CheckCircle2 className="h-3 w-3" /> Fixed ✓
-            </Badge>
-          ) : null}
-          {isEscalated ? (
-            <Badge className="bg-amber-500/90 text-white backdrop-blur">
-              <AlertTriangle className="h-3 w-3" /> L{report.escalation?.level} Escalated
-            </Badge>
-          ) : null}
-        </div>
-        <div className="absolute right-3 top-3 flex flex-col gap-2">
-          <Badge className={cn('text-white backdrop-blur', status.bg)}>{status.label}</Badge>
-          {sla.status === 'breached' ? (
-            <Badge className="bg-rose-600/90 text-white backdrop-blur animate-pulse">SLA Breached</Badge>
-          ) : sla.status === 'at-risk' ? (
-            <Badge className="bg-amber-500/90 text-white backdrop-blur">SLA At Risk</Badge>
-          ) : null}
+        {/* One flex row: the left badge group wraps inside its own column and
+            the right column (status / SLA / AI View) never shrinks, so badges
+            can't stack on top of each other on narrow cards. */}
+        <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
+          <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
+            <Badge className={cn('bg-white/90 text-slate-700 backdrop-blur dark:bg-slate-900/85 dark:text-slate-200')}>{category.label}</Badge>
+            {report.ai?.confidence ? (
+              <Badge className="bg-emerald-600/90 text-white backdrop-blur">
+                <ScanLine className="h-3 w-3" /> AI {Math.round((report.ai.confidence || 0) * 100)}%
+              </Badge>
+            ) : null}
+            {hasProof ? (
+              <Badge className="bg-[#A51636]/90 text-white backdrop-blur">
+                <CheckCircle2 className="h-3 w-3" /> Fixed ✓
+              </Badge>
+            ) : null}
+            {isEscalated ? (
+              <Badge className="bg-amber-600/95 text-white backdrop-blur">
+                <AlertTriangle className="h-3 w-3" /> L{report.escalation?.level} Escalated
+              </Badge>
+            ) : null}
+          </div>
+          <div className="flex shrink-0 flex-col items-end gap-1.5">
+            <Badge className={cn('text-white backdrop-blur', STATUS_SOLID[report.status] ?? 'bg-slate-700/95')}>{status.label}</Badge>
+            {sla.status === 'breached' ? (
+              <Badge className="bg-rose-600/95 text-white backdrop-blur">SLA Breached</Badge>
+            ) : sla.status === 'at-risk' ? (
+              <Badge className="bg-amber-600/95 text-white backdrop-blur">SLA At Risk</Badge>
+            ) : null}
+            {hasAnnotated ? (
+              <button
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setShowAnnotated((v) => !v);
+                }}
+                className="flex items-center gap-1 rounded-full bg-slate-900/85 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur hover:bg-slate-900"
+              >
+                {showAnnotated ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />} {showAnnotated ? 'Original' : 'AI View'}
+              </button>
+            ) : null}
+          </div>
         </div>
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-          <span className={cn('flex items-center gap-1.5 rounded-full px-2.5 py-1 backdrop-blur', severity.bg, severity.color)}>
-            <span className={cn('h-1.5 w-1.5 rounded-full', severity.dot)} />
+          <span className="flex min-w-0 items-center gap-1.5 truncate rounded-full bg-slate-950/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur">
+            <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', severity.dot)} />
             {severity.label} severity
           </span>
-          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-600 backdrop-blur dark:bg-slate-900/80 dark:text-slate-300">{timeAgo(report.date)}</span>
+          <span className="shrink-0 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-600 backdrop-blur dark:bg-slate-900/85 dark:text-slate-300">{timeAgo(report.date)}</span>
         </div>
-        {hasAnnotated ? (
-          <div className="absolute bottom-3 right-3 flex gap-1 lg:bottom-auto lg:top-[52px] lg:right-3">
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                setShowAnnotated((v) => !v);
-              }}
-              className="flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur hover:bg-slate-900"
-            >
-              {showAnnotated ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />} {showAnnotated ? 'Original' : 'AI View'}
-            </button>
-          </div>
-        ) : null}
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
