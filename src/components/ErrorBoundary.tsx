@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { reportClientError } from '@/lib/errorReporter';
 import type { ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCcw } from 'lucide-react';
 
@@ -30,6 +31,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   componentDidCatch(error: Error, info: ErrorInfo): void {
     const msg = error.message || String(error);
+    reportClientError(msg, (error.stack || '') + (info?.componentStack || ''));
     if (
       msg.includes('WebSocket') ||
       msg.toLowerCase().includes('websocket not available')

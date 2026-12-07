@@ -1,3 +1,5 @@
+import { requireDebugAccess } from '../_auth.js';
+
 /**
  * POST /api/debug/chat — Backend debug assistant for developers
  * Uses civicEyeBackendPrompt, reasoning, 16 history, 40 logs context
@@ -177,13 +179,10 @@ export default async function handler(req, res) {
     return;
   }
 
-  const ACCESS_KEY = process.env.DEBUG_ACCESS_KEY || '';
-  if (ACCESS_KEY) {
-    const provided = req.headers['x-debug-key'] || '';
-    if (provided !== ACCESS_KEY) {
-      res.status(401).json({ error: 'Unauthorized — wrong or missing debug access key.' });
-      return;
-    }
+  const denied = await requireDebugAccess(req);
+  if (denied) {
+    res.status(denied.status).json({ error: denied.error });
+    return;
   }
 
   const ip = (req.headers['x-forwarded-for']?.split(',')[0]?.trim()) || 'unknown';

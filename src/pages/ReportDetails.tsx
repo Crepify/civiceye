@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -26,7 +27,15 @@ import { VoteButtons } from '@/components/VoteButtons';
 import { ReportCard } from '@/components/ReportCard';
 import { ReportToAuthority } from '@/components/ReportToAuthority';
 import { EscalateBreach } from '@/components/EscalateBreach';
-import { BeforeAfterSlider, ProofOfFixUploader } from '@/components/BeforeAfterSlider';
+import { BeforeAfterSlider } from '@/components/BeforeAfterSlider';
+import type { Report } from '@/types';
+import { reportService } from '@/services/reportService';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
+import { usePreferences } from '@/context/PreferencesContext';
+import { SlaBadge } from '@/components/civic/SlaBadge';
+import { ShareButtons } from '@/components/civic/ShareButtons';
+import { RatingWidget } from '@/components/civic/RatingWidget';
+import { ReopenDialog } from '@/components/civic/ReopenDialog';
 import { getSLAStatus, formatSLATime, getEscalationTarget } from '@/services/slaService';
 import { EmptyState } from '@/components/EmptyState';
 import { ReviewSection } from '@/components/ReviewSection';
@@ -37,10 +46,37 @@ import { cn } from '@/utils/cn';
 export function ReportDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { reports, getById } = useReports();
+  const { reports, getById, loading, reopenReport, refresh, updateOwnReport, removeReport } = useReports();
   const toast = useToast();
+  const { isAdmin } = useIsAdmin();
+  const { t } = usePreferences();
+  const [reopenOpen, setReopenOpen] = useState(false);
+  const [editing, setEditing] = useState<{ title: string; description: string } | null>(null);
+  const [savingEdit, setSavingEdit] = useState(false);
+  // Shared links can point at a report outside the currently loaded list
+  // (other scope, or the list hasn't loaded yet) — fetch it directly.
+  const [fetched, setFetched] = useState<Report | null | undefined>(undefined);
+  const listed = id ? getById(id) : undefined;
+  useEffect(() => {
+    if (!id || listed) return;
+    let alive = true;
+    reportService
+      .getById(id)
+      .then((r) => alive && setFetched(r ?? null))
+      .catch(() => alive && setFetched(null));
+    return () => {
+      alive = false;
+    };
+  }, [id, listed]);
+  const report = listed ?? fetched ?? undefined;
 
-  const report = id ? getById(id) : undefined;
+  if (!report && (loading || fetched === undefined)) {
+    return (
+      <div className="section-pad py-24">
+        <div className="skeleton h-64 w-full rounded-2xl" />
+      </div>
+    );
+  }
 
   if (!report) {
     return (
@@ -171,6 +207,102 @@ export function ReportDetails() {
                   {report.description}
                 </p>
 
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <SlaBadge report={report} />
+                  {report.isAnonymous ? <span className="chip text-[11px]">Posted anonymously</span> : null}
+                  {report.reopenedCount ? <span className="chip text-[11px]">Reopened ×{report.reopenedCount}</span> : null}
+                </div>
+
+                {report.status === 'rejected' ? (
+                  <div className="mt-5 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm dark:border-rose-500/20 dark:bg-rose-500/10">
+                    <p className="font-bold text-rose-800 dark:text-rose-200">Why this report was rejected</p>
+                    <p className="mt-1 text-rose-700 dark:text-rose-300">{report.rejectionReason || 'No reason recorded.'}</p>
+                  </div>
+                ) : null}
+                {report.reopenReason && report.status !== 'resolved' && report.status !== 'rejected' ? (
+                  <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm dark:border-amber-500/20 dark:bg-amber-500/10">
+                    <p className="font-bold text-amber-800 dark:text-amber-200">Reopened by the community</p>
+                    <p className="mt-1 text-amber-700 dark:text-amber-300">{report.reopenReason}</p>
+                  </div>
+                ) : null}
+                {(report.status === 'resolved' || report.status === 'rejected') && (report.isMine || isAdmin) ? (
+                  <button type="button" className="btn-secondary mt-4" onClick={() => setReopenOpen(true)}>
+                    {t('reopen.cta')}
+                  </button>
+                ) : null}
+
+                {/* C9: owners can edit or withdraw while still pending */}
+                {report.isMine && report.status === 'pending' ? (
+                  editing ? (
+                    <form
+                      className="mt-5 space-y-3 rounded-2xl border border-slate-200 p-4 dark:border-white/10"
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        setSavingEdit(true);
+                        try {
+                          await updateOwnReport(report.id, { title: editing.title.trim().slice(0, 120), description: editing.description.trim().slice(0, 2000) });
+                          await refresh();
+                          setEditing(null);
+                          toast.success('Report updated', '');
+                        } catch (err) {
+                          toast.error('Could not save', err instanceof Error ? err.message : '');
+                        } finally {
+                          setSavingEdit(false);
+                        }
+                      }}
+                    >
+                      <label className="block">
+                        <span className="label-base">Title</span>
+                        <input className="input-base" required minLength={4} maxLength={120} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} />
+                      </label>
+                      <label className="block">
+                        <span className="label-base">Description</span>
+                        <textarea className="input-base resize-none" rows={4} maxLength={2000} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} />
+                      </label>
+                      <div className="flex justify-end gap-2">
+                        <button type="button" className="btn-ghost" onClick={() => setEditing(null)}>{t('common.cancel')}</button>
+                        <button type="submit" className="btn-primary" disabled={savingEdit}>{t('common.save')}</button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <span>You can edit or withdraw this report until an officer picks it up.</span>
+                      <button type="button" className="btn-secondary !py-1.5 text-xs" onClick={() => setEditing({ title: report.title, description: report.description })}>
+                        {t('common.edit')}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-ghost !py-1.5 text-xs text-rose-600"
+                        onClick={async () => {
+                          if (!window.confirm('Withdraw and permanently delete this report?')) return;
+                          try {
+                            await removeReport(report.id);
+                            toast.info('Report withdrawn', '');
+                            navigate('/account');
+                          } catch (err) {
+                            toast.error('Could not delete', err instanceof Error ? err.message : '');
+                          }
+                        }}
+                      >
+                        {t('common.delete')}
+                      </button>
+                    </div>
+                  )
+                ) : null}
+
+                <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <Link
+                    to={`/account?watchLat=${report.coordinates.lat.toFixed(5)}&watchLng=${report.coordinates.lng.toFixed(5)}&watchLabel=${encodeURIComponent(report.locationName.slice(0, 60))}#alerts`}
+                    className="btn-secondary !py-1.5 text-xs"
+                  >
+                    {t('subscribe.cta')}
+                  </Link>
+                </div>
+
+                <div className="mt-5">
+                  <ShareButtons url={window.location.origin + (report.scope === 'campus' ? '/amrita' : '') + '/report/' + report.id} title={report.title} />
+                </div>
+
                 {/* Report meta */}
                 <div className="mt-7 grid gap-3 rounded-2xl bg-slate-50 p-5 text-sm sm:grid-cols-2 dark:bg-white/[0.04]">
                   <div className="flex items-center gap-2.5 text-slate-600 dark:text-slate-300">
@@ -215,15 +347,27 @@ export function ReportDetails() {
                       <p className="font-medium text-emerald-800 dark:text-emerald-200">Fixed on {new Date(report.proof.fixedDate).toLocaleDateString()} — {report.proof.description || 'Issue has been resolved and verified'}</p>
                     </div>
                   </div>
-                ) : report.status === 'resolved' ? (
+                ) : report.afterPhotoUrl ? (
                   <div className="mt-7">
-                    <h2 className="mb-3 text-base font-bold text-slate-900 dark:text-white">Proof of Fix</h2>
-                    <div className="rounded-2xl border border-slate-200 p-5 dark:border-white/10">
-                      <p className="text-sm text-slate-600 dark:text-slate-400">This issue is marked resolved but no after photo yet. Authorities can upload fix proof.</p>
-                      <div className="mt-4">
-                        <ProofOfFixUploader beforeImage={report.image} onUploadAfter={(url) => console.log('After uploaded', url)} onVerify={() => toast.success('AI verifying fix...')} />
-                      </div>
-                    </div>
+                    <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Proof of Fix — Before / After
+                    </h2>
+                    <BeforeAfterSlider beforeImage={report.image} afterImage={report.afterPhotoUrl} />
+                    {report.resolvedAt ? (
+                      <p className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm font-medium text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-200">
+                        Marked fixed on {new Date(report.resolvedAt).toLocaleDateString('en-IN')}
+                      </p>
+                    ) : null}
+                  </div>
+                ) : report.status === 'resolved' ? (
+                  <div className="mt-7 rounded-2xl border border-slate-200 p-5 text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
+                    This issue was marked resolved before after-photos became mandatory.
+                  </div>
+                ) : null}
+
+                {report.status === 'resolved' ? (
+                  <div className="mt-5">
+                    <RatingWidget reportId={report.id} avg={report.ratingAvg} count={report.ratingCount} onRated={() => void refresh()} />
                   </div>
                 ) : null}
 
@@ -459,6 +603,16 @@ export function ReportDetails() {
           </motion.aside>
         </div>
       </div>
+      {reopenOpen ? (
+        <ReopenDialog
+          onClose={() => setReopenOpen(false)}
+          onSubmit={async (reason) => {
+            await reopenReport(report.id, reason);
+            setReopenOpen(false);
+            toast.success('Report reopened', 'The ward team has been notified.');
+          }}
+        />
+      ) : null}
     </div>
   );
 }

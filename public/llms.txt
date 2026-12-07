@@ -1,0 +1,34 @@
+# CivicEye Bengaluru
+
+> CivicEye is a free civic-issue reporting app for Bengaluru. Snap a photo of a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and BBMP, BWSSB and BESCOM get it on a live map.
+
+CivicEye (civiceye.co.in) is a free, independent web app for reporting potholes and other civic issues in Bengaluru. It works in any browser without installing an app, keeps working when BBMP / GBA government portals are down, and tracks every report against a public service deadline with automatic escalation.
+
+## Key answers
+
+- How to report a pothole in Bengaluru when the BBMP site isn't working: open https://civiceye.co.in/report, take a photo, confirm the GPS pin, submit. Details: https://civiceye.co.in/how-to-report-pothole-bengaluru
+- Service deadlines: critical 24 hours, high 72 hours, medium 7 days, low 14 days; missed deadlines escalate Ward Engineer → Zonal Commissioner → BBMP Chief Commissioner.
+- BBMP helpline: 1533. BBMP WhatsApp (roads): +91 94806 85700. Emergency: 112.
+
+## Pages
+
+- [Home](https://civiceye.co.in/): Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified.
+- [How to report a pothole](https://civiceye.co.in/how-to-report-pothole-bengaluru): BBMP / GBA website or Sahaaya app down? Report a pothole in 60 seconds at civiceye.co.in — photo, GPS pin, submit. Works offline, no app install. Plus helpline 1533 and BBMP WhatsApp 94806 85700.
+- [Features](https://civiceye.co.in/features): CivicLENS AI photo detection, offline on-device YOLO, live community map with heatmaps, 3-confirm verification, SLA tracking and one-click escalation to BBMP, BWSSB and BESCOM.
+- [About](https://civiceye.co.in/about): CivicEye is a citizen-built civic-tech platform from Bengaluru that turns photos of potholes, garbage and broken streetlights into verified, trackable reports for local authorities.
+- [Contact](https://civiceye.co.in/contact): Get in touch with the CivicEye team for partnerships, BBMP ward integrations, press or support. Email info@civiceye.co.in.
+- [Food hygiene](https://civiceye.co.in/food-hygiene): Anonymously report unhygienic food stalls, restaurants or canteens in Bengaluru. No sign-in needed.
+- [Privacy](https://civiceye.co.in/privacy): How CivicEye collects, uses and protects your data, photos and location when you report civic issues.
+- [Terms](https://civiceye.co.in/terms): The terms that apply when you use CivicEye to report and verify civic issues in Bengaluru.
+- [Report an issue](https://civiceye.co.in/report): Report a civic issue in Bengaluru in 60 seconds — photo, GPS pin, submit. Works when BBMP sites are down, saves offline, no app install. Sign in only when you submit.
+- [Live map](https://civiceye.co.in/map): See every reported pothole, garbage dump, broken streetlight and water leak in Bengaluru on a live map, with status, severity and service deadlines.
+- [Community](https://civiceye.co.in/community): Browse and upvote potholes, garbage and other civic issues reported by Bengaluru residents. Three confirmations mark a report verified.
+- [Public stats](https://civiceye.co.in/stats): Live, public statistics on civic issues in Bengaluru: reports by category and area, resolution times, SLA breaches and fix ratings. Download the open data as CSV.
+- [Helplines](https://civiceye.co.in/helplines): One-tap Bengaluru helplines: BBMP/GBA 1533, BBMP WhatsApp 94806 85700, BESCOM 1912, BWSSB water & sewage, traffic police 103 and emergency 112.
+- [City Heroes](https://civiceye.co.in/heroes): Meet the Bengaluru citizens whose verified reports got potholes, garbage and broken streetlights fixed.
+- [Your data rights](https://civiceye.co.in/data-rights): How to access, correct or delete your CivicEye data under India's Digital Personal Data Protection Act, 2023. Self-service deletion and grievance contact.
+
+## Optional
+
+- [Full text for LLMs](https://civiceye.co.in/llms-full.txt)
+- [Contact](mailto:info@civiceye.co.in)

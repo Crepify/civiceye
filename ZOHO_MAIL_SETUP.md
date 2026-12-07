@@ -97,12 +97,12 @@ Variables**, and add / update these (apply to **Production, Preview, Dev**):
 | `SMTP_FROM`      | `CivicEye <info@civiceye.co.in>` |
 | `EMAIL_WEBHOOK_SECRET` | choose a long random string (e.g. `openssl rand -hex 32`) — used by the "report resolved" thank-you endpoint |
 
-Then add the matching public var (for the browser to fire the thank-you
-call) — same value:
-
-| Key                            | Value                        |
-|--------------------------------|------------------------------|
-| `VITE_EMAIL_WEBHOOK_SECRET`    | `<same secret as above>`     |
+> ⚠️ **Do NOT create a `VITE_EMAIL_WEBHOOK_SECRET`.** Anything prefixed
+> `VITE_` is published in the website's JavaScript. The dashboard now calls
+> `/api/report-resolved` with the admin's Supabase sign-in instead;
+> `EMAIL_WEBHOOK_SECRET` is only for server-to-server callers (webhooks/cron).
+> If you previously set `VITE_EMAIL_WEBHOOK_SECRET`, delete it and rotate
+> `EMAIL_WEBHOOK_SECRET`.
 
 Hit **Save**, then trigger a redeploy (Vercel → Deployments → the latest →
 Redeploy).

@@ -5,6 +5,7 @@ import { founderThemes, isComicSoundOn, playBlip, setComicSoundOn } from '@/util
 import { useReports } from '@/hooks/useReports';
 import { useBrand } from '@/hooks/useBrand';
 import { useAuth } from '@/hooks/useAuth';
+import seoConfig from '@/seo/seoConfig.json';
 
 const steps = [
   ['01', 'Spot it', 'Notice a pothole, a dark street, or an open manhole.'],
@@ -67,12 +68,12 @@ export function Landing() {
 
   const missionProgress = useMemo(() => {
     if (!user) return 2; // demo shows 2/3 for visitors
-    const userReports = reports.filter((r) => r.userId === user.id || r.author === user.email || r.scope === (isAmrita ? 'campus' : 'city'));
+    const userReports = reports.filter((r) => r.isMine || r.userId === user.id);
     const verifiedCount = userReports.filter((r) => r.verified).length;
     const totalCount = userReports.length;
     // Mission: 3 verified reports or 3 total reports with at least 1 verified
     return Math.min(3, Math.max(verifiedCount, Math.min(totalCount, 2) + (verifiedCount > 0 ? 1 : 0)));
-  }, [reports, user, isAmrita]);
+  }, [reports, user]);
   const missionComplete = missionProgress >= 3;
 
 
@@ -331,8 +332,34 @@ export function Landing() {
         </div>
       </section>
 
+      {/* AEO: visible answers that mirror the FAQPage JSON-LD for "/" */}
+      <section aria-labelledby="home-faq" className="mx-auto max-w-5xl px-5 py-14">
+        <h2 id="home-faq" className="inline-block border-3 border-[#172b44] bg-[#ffd630] px-4 py-2 font-serif text-3xl font-black uppercase text-[#172b44] shadow-[5px_5px_0_#172b44]">
+          Questions, answered
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {(seoConfig.publicRoutes.find((r) => r.path === '/')?.faq ?? []).map((f) => (
+            <details key={f.q} className="group border-3 border-[#172b44] bg-[#fff8e7] p-4 shadow-[4px_4px_0_#172b44]">
+              <summary className="cursor-pointer list-none font-black text-[#172b44]">{f.q}</summary>
+              <p className="mt-2 text-sm font-semibold leading-relaxed text-[#172b44]/80">{f.a}</p>
+            </details>
+          ))}
+        </div>
+        <p className="mt-6 text-sm font-bold text-[#172b44]">
+          BBMP website down?{' '}
+          <Link to="/how-to-report-pothole-bengaluru" className="underline decoration-[#ef6b59] decoration-4 underline-offset-4">
+            Read the 60-second pothole reporting guide
+          </Link>{' '}
+          or see all{' '}
+          <Link to="/helplines" className="underline decoration-[#91dcc4] decoration-4 underline-offset-4">
+            Bengaluru civic helplines
+          </Link>
+          .
+        </p>
+      </section>
+
       <button onClick={() => { const next = !soundOn; setSoundOn(next); setComicSoundOn(next); if (next) sound([523, 659, 784]); }} className={`fixed right-5 top-[calc(var(--nav-height)+1.6rem)] z-[60] border-3 border-[#172b44] px-3 py-2 text-xs font-black shadow-[4px_4px_0_#172b44] ${soundOn ? 'bg-[#91dcc4]' : 'bg-[#ffd630]'}`} aria-pressed={soundOn}>♬ SOUND: {soundOn ? 'ON' : 'OFF'}</button>
-      <button onClick={() => { setPromoOpen(true); sound([196, 392, 784]); }} className="fixed bottom-5 left-5 z-40 border-[3px] border-[#172b44] bg-[#ef6b59] px-4 py-3 text-xs font-black shadow-[5px_5px_0_#172b44]">▶ WATCH THE CIVICEYE STORY</button>
+      <button onClick={() => { setPromoOpen(true); sound([196, 392, 784]); }} className="fixed bottom-[10.5rem] left-4 z-40 border-[3px] border-[#172b44] bg-[#ef6b59] px-3 py-2 text-[11px] font-black shadow-[5px_5px_0_#172b44] sm:bottom-7 sm:left-24 sm:px-4 sm:py-3 sm:text-xs">▶ WATCH THE CIVICEYE STORY</button>
       {certificateOpen ? <div role="dialog" aria-label="Civic Hero certificate" className="fixed inset-0 z-[70] grid place-items-center bg-[#172b44]/90 p-5" onClick={() => setCertificateOpen(false)}>
         <div className="w-full max-w-2xl border-[6px] border-[#172b44] bg-[#fff8e7] p-6 shadow-[10px_10px_0_#ffd630] sm:p-10" onClick={(e) => e.stopPropagation()}>
           {!certificateIssued ? <>

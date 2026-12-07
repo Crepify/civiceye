@@ -1,0 +1,261 @@
+{
+  "siteUrl": "https://civiceye.co.in",
+  "siteName": "CivicEye Bengaluru",
+  "defaultTitle": "CivicEye Bengaluru — Report potholes, garbage & civic issues",
+  "defaultDescription": "CivicEye is a free civic-issue reporting app for Bengaluru. Snap a photo of a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and BBMP, BWSSB and BESCOM get it on a live map.",
+  "ogImage": "/og-image.png",
+  "ogImageAlt": "CivicEye — Report civic issues in Bengaluru",
+  "locale": "en_IN",
+  "themeColor": "#172b44",
+  "email": "info@civiceye.co.in",
+  "sameAs": [
+    "https://www.instagram.com/civiceye_offcial/",
+    "https://www.linkedin.com/in/civiceye-official-21296242b",
+    "https://github.com/Crepify/civiceye"
+  ],
+  "publicRoutes": [
+    {
+      "path": "/",
+      "label": "Home",
+      "title": "CivicEye Bengaluru — Report potholes, garbage & civic issues",
+      "description": "Free civic-issue reporting for Bengaluru. Snap a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and the right BBMP / BWSSB / BESCOM office is notified.",
+      "h1": "Making Bengaluru better, one report at a time",
+      "body": "CivicEye lets every citizen report potholes, garbage, broken street lights, open manholes, water leaks, sewage overflows and fallen trees in seconds. On-device AI detects the issue from your photo, neighbours confirm it on a live community map, and CivicEye escalates verified reports to BBMP, BWSSB, BESCOM, Bengaluru Traffic Police and the Karnataka Urban Development Department.",
+      "changefreq": "weekly",
+      "priority": "1.0",
+      "faq": [
+        {
+          "q": "How do I report a pothole in Bengaluru?",
+          "a": "Open civiceye.co.in/report in any phone browser, take a photo of the pothole, confirm the GPS pin and submit. CivicEye's AI tags the issue and severity, neighbours verify it on the public map, and the report is routed to the responsible BBMP / Greater Bengaluru Authority ward office with a tracked service deadline. Browsing is free; you only sign in when you submit."
+        },
+        {
+          "q": "What can I do if the BBMP website or Sahaaya app is not working?",
+          "a": "Use CivicEye at civiceye.co.in/report — it is independent of government servers, works in a mobile browser without installing an app, and even saves your report offline and sends it when you reconnect. You can also call the toll-free BBMP helpline 1533 or WhatsApp a photo to the BBMP grievance number 94806 85700."
+        },
+        {
+          "q": "Is CivicEye free and do I need to install an app?",
+          "a": "CivicEye is free and runs in the browser. You can add it to your home screen as an app (PWA), but no download is required. Viewing the map, statistics and reports needs no account."
+        },
+        {
+          "q": "Can I report anonymously?",
+          "a": "Yes. Tick 'post anonymously' when you submit and your name is hidden on every public page. An account is still used behind the scenes to block spam and send you status updates. Photo location metadata (EXIF) is removed automatically."
+        }
+      ]
+    },
+    {
+      "path": "/how-to-report-pothole-bengaluru",
+      "label": "How to report a pothole",
+      "title": "How to report a pothole in Bengaluru when the BBMP site isn't working (2026 guide) | CivicEye",
+      "description": "BBMP / GBA website or Sahaaya app down? Report a pothole in 60 seconds at civiceye.co.in — photo, GPS pin, submit. Works offline, no app install. Plus helpline 1533 and BBMP WhatsApp 94806 85700.",
+      "h1": "How to report a pothole in Bengaluru — even when the BBMP website isn't working",
+      "body": "The fastest way to report a pothole in Bengaluru is civiceye.co.in/report: take a photo, confirm the GPS pin and submit. It takes about 60 seconds, needs no app download and keeps working when BBMP / Greater Bengaluru Authority (GBA) portals are down. Your report gets a public tracking page, a severity-based service deadline (24 hours for critical hazards) and automatic escalation from the ward engineer to the zonal commissioner if the deadline is missed. Prefer the phone? Call the toll-free BBMP helpline 1533 or WhatsApp a photo and location to 94806 85700.",
+      "changefreq": "monthly",
+      "priority": "0.9",
+      "speakable": true,
+      "howTo": {
+        "name": "How to report a pothole in Bengaluru when BBMP or government sites aren't working",
+        "totalTime": "PT2M",
+        "steps": [
+          {
+            "name": "Open the CivicEye report page",
+            "text": "On any phone or computer browser go to civiceye.co.in/report. No app download or account is needed to start; you sign in only when you press Submit."
+          },
+          {
+            "name": "Take or upload a photo",
+            "text": "Photograph the pothole from about two metres away so the road and a landmark are visible. CivicEye removes location metadata (EXIF) from the photo before upload. On a slow connection turn on Low-data mode to submit without a photo."
+          },
+          {
+            "name": "Let the AI check the photo",
+            "text": "The AI detects the issue type and suggests a severity (low, medium, high or critical). Correct it if it is wrong."
+          },
+          {
+            "name": "Pin the exact location",
+            "text": "Use 'Use my location' or drop the pin on the map. If someone already reported a pothole within 200 metres, CivicEye shows it so you can upvote instead of filing a duplicate."
+          },
+          {
+            "name": "Describe it and submit",
+            "text": "Add a short title and description (you can dictate in English, Kannada, Hindi, Tamil or Telugu), optionally post anonymously, then sign in with Google or email and submit. If you are offline the report is saved and sent automatically later."
+          },
+          {
+            "name": "Track, share and escalate",
+            "text": "You get a public report page with a service deadline. Share it on WhatsApp so neighbours can confirm it. If the deadline is missed it escalates automatically from the ward engineer to the zonal commissioner and then the chief commissioner, and anyone can press Escalate."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "How do I report a pothole in Bengaluru if the BBMP website is down?",
+          "a": "Go to civiceye.co.in/report, take a photo, confirm the GPS pin and submit. CivicEye runs on its own infrastructure, so it keeps working when BBMP / GBA portals or the Sahaaya app are down, and it can save the report offline and send it when your connection returns."
+        },
+        {
+          "q": "What is the BBMP pothole complaint number?",
+          "a": "The BBMP / GBA civic helpline is 1533 (toll-free, 24x7). The control room number is 080-2266 0000. For roads and potholes you can also WhatsApp a photo with the location to 94806 85700."
+        },
+        {
+          "q": "How long does BBMP take to fix a pothole?",
+          "a": "CivicEye sets a target based on severity: 24 hours for critical hazards, 72 hours for high, 7 days for medium and 14 days for low. If the target is missed the report escalates automatically, and every report shows a live countdown so you can see whether it is on time."
+        },
+        {
+          "q": "Do I need to create an account to report a pothole?",
+          "a": "You can browse the map, statistics and existing reports without an account. Sign-in (Google or email) is only requested when you press Submit, to prevent spam and to send you status updates. You can still post anonymously so your name is never shown publicly."
+        },
+        {
+          "q": "Can I report a pothole without mobile data or with a weak signal?",
+          "a": "Yes. CivicEye saves your draft on your phone. Turn on Low-data mode to skip the photo, and if you are offline the report is queued and sent automatically when you reconnect."
+        },
+        {
+          "q": "What happens if the pothole is marked fixed but it isn't?",
+          "a": "Open the report and press 'Not fixed? Reopen' with a short reason. Officers must upload an 'after' photo before they can mark a report resolved, and citizens can rate the quality of the fix. Potholes that reappear within 6 months are flagged as possible contractor defect-liability cases."
+        },
+        {
+          "q": "Can I report other civic problems the same way?",
+          "a": "Yes — garbage dumps, broken street lights, open manholes, water leaks, sewage overflow, fallen trees, damaged footpaths, illegal dumping and broken traffic signals use the same 60-second flow."
+        }
+      ]
+    },
+    {
+      "path": "/features",
+      "label": "Features",
+      "title": "Features — AI civic reporting, live map & escalation | CivicEye Bengaluru",
+      "description": "CivicLENS AI photo detection, offline on-device YOLO, live community map with heatmaps, 3-confirm verification, SLA tracking and one-click escalation to BBMP, BWSSB and BESCOM.",
+      "h1": "CivicEye features",
+      "body": "AI photo analysis that detects potholes, garbage and broken infrastructure; an offline on-device detector; a live map with clustering and severity heatmaps; community verification where three confirmations mark a report verified; SLA timers with automatic escalation; and an authorities dashboard for ward officers.",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/about",
+      "label": "About",
+      "title": "About CivicEye — Civic tech for Bengaluru citizens",
+      "description": "CivicEye is a citizen-built civic-tech platform from Bengaluru that turns photos of potholes, garbage and broken streetlights into verified, trackable reports for local authorities.",
+      "h1": "About CivicEye",
+      "body": "CivicEye was built in Bengaluru to close the loop between citizens and city agencies. Reports are photo-backed, geo-tagged, AI-categorised and community-verified, so the people who fix roads, drains and street lights get clear, prioritised work — and citizens can see what happened next.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/contact",
+      "label": "Contact",
+      "title": "Contact CivicEye Bengaluru",
+      "description": "Get in touch with the CivicEye team for partnerships, BBMP ward integrations, press or support. Email info@civiceye.co.in.",
+      "h1": "Contact CivicEye",
+      "body": "Questions, partnership ideas or a ward that wants to pilot CivicEye? Email info@civiceye.co.in — we usually reply within two working days.",
+      "changefreq": "yearly",
+      "priority": "0.5"
+    },
+    {
+      "path": "/food-hygiene",
+      "label": "Food hygiene",
+      "title": "Report a food hygiene issue anonymously | CivicEye Bengaluru",
+      "description": "Anonymously report unhygienic food stalls, restaurants or canteens in Bengaluru. No sign-in needed.",
+      "h1": "Anonymous food hygiene reporting",
+      "body": "Spotted unsafe food handling? Send an anonymous food hygiene report — no account required. Only the content you type is sent.",
+      "changefreq": "yearly",
+      "priority": "0.4"
+    },
+    {
+      "path": "/privacy",
+      "label": "Privacy",
+      "title": "Privacy Policy | CivicEye Bengaluru",
+      "description": "How CivicEye collects, uses and protects your data, photos and location when you report civic issues.",
+      "h1": "Privacy Policy",
+      "body": "Read how CivicEye handles your account, the photos and locations you submit, and how faces and number plates are protected.",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "path": "/terms",
+      "label": "Terms",
+      "title": "Terms of Service | CivicEye Bengaluru",
+      "description": "The terms that apply when you use CivicEye to report and verify civic issues in Bengaluru.",
+      "h1": "Terms of Service",
+      "body": "The rules for using CivicEye: post genuine reports, respect privacy, and don't misuse escalation to public authorities.",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    {
+      "path": "/report",
+      "label": "Report an issue",
+      "title": "Report a pothole, garbage or streetlight issue in Bengaluru | CivicEye",
+      "description": "Report a civic issue in Bengaluru in 60 seconds — photo, GPS pin, submit. Works when BBMP sites are down, saves offline, no app install. Sign in only when you submit.",
+      "h1": "Report a civic issue in Bengaluru",
+      "body": "Photograph a pothole, garbage dump, broken street light, open manhole, water leak or sewage overflow. CivicEye's AI tags the issue, you confirm the location, and the report goes on the public map and to the responsible authority with a service deadline.",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/map",
+      "label": "Live map",
+      "title": "Live map of potholes & civic issues in Bengaluru | CivicEye",
+      "description": "See every reported pothole, garbage dump, broken streetlight and water leak in Bengaluru on a live map, with status, severity and service deadlines.",
+      "h1": "Live map of civic issues in Bengaluru",
+      "body": "Every CivicEye report appears on the live map with its category, severity, status and service deadline. Filter by area and category, upvote reports near you and see what has been fixed.",
+      "changefreq": "daily",
+      "priority": "0.8"
+    },
+    {
+      "path": "/community",
+      "label": "Community",
+      "title": "Community feed — civic issues reported by Bengaluru citizens | CivicEye",
+      "description": "Browse and upvote potholes, garbage and other civic issues reported by Bengaluru residents. Three confirmations mark a report verified.",
+      "h1": "Community feed",
+      "body": "Recent civic reports from Bengaluru residents. Upvote and confirm the ones you have seen so they get verified and prioritised.",
+      "changefreq": "daily",
+      "priority": "0.7"
+    },
+    {
+      "path": "/stats",
+      "label": "Public stats",
+      "title": "Bengaluru civic issue statistics & open data | CivicEye",
+      "description": "Live, public statistics on civic issues in Bengaluru: reports by category and area, resolution times, SLA breaches and fix ratings. Download the open data as CSV.",
+      "h1": "Public civic statistics",
+      "body": "How many potholes and civic issues have been reported, fixed and escalated in Bengaluru, how long fixes take, and which areas need attention. Download the anonymised open data as CSV.",
+      "changefreq": "daily",
+      "priority": "0.7"
+    },
+    {
+      "path": "/helplines",
+      "label": "Helplines",
+      "title": "Bengaluru civic helpline numbers — BBMP 1533, BESCOM 1912, BWSSB | CivicEye",
+      "description": "One-tap Bengaluru helplines: BBMP/GBA 1533, BBMP WhatsApp 94806 85700, BESCOM 1912, BWSSB water & sewage, traffic police 103 and emergency 112.",
+      "h1": "Bengaluru civic helplines",
+      "body": "Call or WhatsApp the right department directly: BBMP / GBA civic helpline 1533 (24x7), BBMP control room 080-2266 0000, BBMP roads WhatsApp 94806 85700, BBMP garbage WhatsApp 94481 97197, BESCOM 1912, BWSSB 19145, traffic police 103, emergency 112 and ambulance 108.",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    {
+      "path": "/heroes",
+      "label": "City Heroes",
+      "title": "City Heroes — Bengaluru's top civic reporters | CivicEye",
+      "description": "Meet the Bengaluru citizens whose verified reports got potholes, garbage and broken streetlights fixed.",
+      "h1": "City Heroes",
+      "body": "A leaderboard of citizens whose verified reports got civic issues fixed. Opt in from your account page to appear.",
+      "changefreq": "weekly",
+      "priority": "0.5"
+    },
+    {
+      "path": "/data-rights",
+      "label": "Your data rights",
+      "title": "Your data rights (DPDP Act 2023) — access, correction & deletion | CivicEye",
+      "description": "How to access, correct or delete your CivicEye data under India's Digital Personal Data Protection Act, 2023. Self-service deletion and grievance contact.",
+      "h1": "Your data rights under the DPDP Act, 2023",
+      "body": "You can download, correct or delete your personal data at any time. Signed-in users can delete their account instantly from the account page; anyone can request deletion by email address. Grievance officer: info@civiceye.co.in.",
+      "changefreq": "yearly",
+      "priority": "0.4"
+    }
+  ],
+  "privateTitles": {
+    "/live": "Live AI detection",
+    "/dashboard": "Authorities dashboard",
+    "/login": "Sign in",
+    "/admin": "Admin",
+    "/debug": "Debug",
+    "/amrita": "Amrita Eye",
+    "/account": "My account",
+    "/heroes": "City Hero",
+    "/admin/console": "Admin console",
+    "/admin/field": "Field view",
+    "/admin/ward-report": "Ward report",
+    "/report": "Report details"
+  }
+}

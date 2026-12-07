@@ -13,12 +13,14 @@ export interface SLACheck {
 
 const SLA_HOURS: Record<Severity, number> = {
   critical: 24,
-  high: 48,
+  high: 72,
   medium: 7 * 24,
   low: 14 * 24,
 };
 
 export function getSLADeadline(report: Report): Date {
+  // The database is the source of truth (set from severity, reset on reopen).
+  if (report.slaDeadline) return new Date(report.slaDeadline);
   const created = new Date(report.date).getTime();
   const hours = SLA_HOURS[report.severity] || 7 * 24;
   return new Date(created + hours * 60 * 60 * 1000);

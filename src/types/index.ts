@@ -66,6 +66,23 @@ export interface Report {
   authorityReplyReference?: string;
   authorityRepliedAt?: string;
   userId?: string;
+  /** True when the signed-in viewer submitted this report (from public_reports.is_mine). */
+  isMine?: boolean;
+  /** C5: reporter chose to hide their name publicly. */
+  isAnonymous?: boolean;
+  /** T4: moderator's reason when status = rejected. */
+  rejectionReason?: string | null;
+  /** C9: reason given when a closed report was reopened. */
+  reopenReason?: string | null;
+  reopenedCount?: number;
+  /** O2: SLA deadline (severity based, set by the database). */
+  slaDeadline?: string | null;
+  /** O3: after-photo required before resolve. */
+  afterPhotoUrl?: string | null;
+  resolvedAt?: string | null;
+  /** T3: public rating aggregates. */
+  ratingAvg?: number | null;
+  ratingCount?: number;
   scope: 'city' | 'campus';
   ai?: {
     confidence?: number;
@@ -107,6 +124,13 @@ export interface Profile {
   /** True for any email ending in "amrita.edu" (any campus). */
   is_amrita: boolean;
   created_at: string;
+  phone?: string | null;
+  whatsapp_opt_in?: boolean;
+  email_updates?: boolean;
+  preferred_lang?: string;
+  show_on_leaderboard?: boolean;
+  hero_slug?: string | null;
+  hero_bio?: string | null;
 }
 
 /** Which branded product is active. */
@@ -138,6 +162,11 @@ export interface ReportDraft {
   locationName: string;
   title: string;
   description: string;
+  /** C5 anonymous posting. */
+  isAnonymous?: boolean;
+  /** C10 photo skipped in low-data mode → severity picked manually. */
+  manualSeverity?: Severity;
+  skippedPhoto?: boolean;
 }
 
 /** Result of the (mocked) computer-vision photo analysis. */

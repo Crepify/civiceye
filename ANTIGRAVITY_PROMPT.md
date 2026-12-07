@@ -94,7 +94,7 @@ image, auth, download).
   authorityService.ts (EmailJS send + SMTP + WhatsApp/SMS/mailto links + logEscalation to
   Supabase authority_reports). AuthorityContactCard shows contact channels. authorities.ts has
   campus-scoped authorities (Amrita Estate/Facilities/Security) + authorityForCategory routing.
-- Admin panel (/admin): admin-gated (src/data/admins.ts + VITE_ADMIN_EMAILS + admin_users DB
+- Admin panel (/admin): admin-gated (DB public.is_admin(): admin_users table + staff domain rule
   table + teacher rule: any @amrita.edu NOT *.students.* is an Amrita admin). Flags inbox
   (take down/dismiss), scope manager (mark campus/city), reporters table (name/email/count).
 - Dashboard: KPI cards, category/severity donut/weekly charts, hotspots, live ward map
@@ -106,13 +106,13 @@ image, auth, download).
 
 - VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY — REQUIRED (auth/data/storage).
 - VITE_GOOGLE_MAPS_API_KEY — optional (fallback map otherwise).
-- VITE_ROBOFLOW_API_KEY = <ROBOFLOW_API_KEY> (SHARED IN CHAT — ROTATE).
+- ROBOFLOW_API_KEY = <ROBOFLOW_API_KEY> — SERVER-ONLY (Vercel env + Worker secret), never VITE_. Rotate if it was ever shared.
 - VITE_ROBOFLOW_WORKSPACE = aswathram-kumar.
 - VITE_ROBOFLOW_WORKFLOW_ID = civiceye-pothole-reporting-starter-1786336062967 (returns
   output_image + predictions[] with class/confidence).
 - VITE_ROBOFLOW_PROXY_URL = Cloudflare Worker URL (e.g. civiceye.architrenjeev.workers.dev) —
   optional; without it the app uses /api/roboflow (Vercel, 10s Hobby timeout).
-- VITE_ADMIN_EMAILS — extra comma-separated admins.
+- Admins: rows in public.admin_users.
 - VITE_APP_URL, VITE_AUTHORITIES, VITE_DEMO_MODE (true for login-bypass demos).
 - Optional email: SMTP_HOST/PORT/USER/PASS/FROM or VITE_EMAILJS_SERVICE_ID/TEMPLATE_ID/PUBLIC_KEY.
 

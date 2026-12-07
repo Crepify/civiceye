@@ -19,6 +19,7 @@
  */
 
 import nodemailer from 'nodemailer';
+import { clientIp, getSessionUser, isAdminSession, rateLimit, publicOrigin, restAsUser, safeEqual } from './_auth.js';
 
 const CIVIC_EMAIL = 'info@civiceye.co.in';
 const AMRITA_EMAIL = process.env.AMRITA_REPLY_EMAIL || 'info@blr.amrita.edu';
@@ -26,19 +27,6 @@ function fromAddress(scope) {
   return scope === 'campus'
     ? process.env.AMRITA_SMTP_FROM || `Amrita Eye <${AMRITA_EMAIL}>`
     : process.env.SMTP_FROM || `CivicEye <${CIVIC_EMAIL}>`;
-}
-
-const rateMap = new Map();
-function rateLimit(ip, max, windowMs) {
-  const now = Date.now();
-  const entry = rateMap.get(ip);
-  if (!entry || now - entry.start > windowMs) {
-    rateMap.set(ip, { count: 1, start: now });
-    return true;
-  }
-  if (entry.count >= max) return false;
-  entry.count++;
-  return true;
 }
 
 const esc = (s) =>
@@ -63,12 +51,7 @@ function smtpConfig() {
 }
 
 function originFromReq(req) {
-  const host = (process.env.APP_URL || '').replace(/https?:\/\//, '')
-    || req.headers['x-forwarded-host']
-    || req.headers.host
-    || 'civiceye.co.in';
-  const proto = req.headers['x-forwarded-proto'] || 'https';
-  return `${proto}://${host}`;
+  return publicOrigin(req);
 }
 
 function buildThanksEmail({ report, origin }) {
@@ -188,39 +171,93 @@ export default async function handler(req, res) {
     return;
   }
 
-  const ip = req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.headers['x-real-ip'] || 'unknown';
-  if (!rateLimit(ip, 20, 60_000)) {
+  const ip = clientIp(req);
+  if (!rateLimit(`resolved:${ip}`, 20, 60_000)) {
     res.status(429).json({ error: 'Too many requests.' });
     return;
   }
 
-  // Require an internal shared secret so the public can't spam arbitrary
-  // citizens. The dashboard sets this header from a build-time env var. If
-  // the secret is not configured the endpoint stays disabled (fail-closed).
-  const secret = process.env.EMAIL_WEBHOOK_SECRET;
-  if (!secret) {
-    res.status(503).json({ reason: 'EMAIL_WEBHOOK_SECRET_NOT_CONFIGURED' });
-    return;
-  }
-  const provided = req.headers['x-webhook-secret'] || '';
-  if (provided !== secret) {
-    res.status(401).json({ error: 'Unauthorized' });
-    return;
-  }
-
+  // Two ways in — both fail closed:
+  //  1. Server-to-server (Supabase webhook / cron): `x-webhook-secret` must
+  //     match EMAIL_WEBHOOK_SECRET (server-only env, never VITE_-prefixed).
+  //  2. Browser (authorities dashboard): a Supabase session whose JWT passes
+  //     `public.is_admin()`. The report + reporter email are then re-read from
+  //     the database as that admin, so the caller cannot make us email an
+  //     arbitrary address or invent report content.
   const raw = req.body || {};
-  const report = raw.report || {};
-  const reporterEmail = String(report.reporterEmail || '').trim().toLowerCase();
+  const input = raw.report || {};
+  const secret = process.env.EMAIL_WEBHOOK_SECRET || '';
+  const providedSecret = String(req.headers['x-webhook-secret'] || '');
+  let report;
+  let reporterEmail;
+
+  if (providedSecret) {
+    if (!secret || !safeEqual(providedSecret, secret)) {
+      res.status(401).json({ error: 'Unauthorized' });
+      return;
+    }
+    report = input;
+    reporterEmail = String(input.reporterEmail || '').trim().toLowerCase();
+  } else {
+    const session = await getSessionUser(req);
+    if (!session.user) {
+      res.status(session.status).json({ error: session.error });
+      return;
+    }
+    if (!(await isAdminSession(session.token))) {
+      res.status(403).json({ error: 'Only administrators can send resolution emails.' });
+      return;
+    }
+    const id = String(input.id || '').trim();
+    if (!/^[0-9a-f-]{36}$/i.test(id)) {
+      res.status(400).json({ error: 'report.id is required.' });
+      return;
+    }
+    const rows = await restAsUser(
+      session.token,
+      `reports?id=eq.${encodeURIComponent(id)}&select=id,code,title,location_name,scope,status,user_id,author_name&limit=1`,
+    );
+    const row = Array.isArray(rows) ? rows[0] : null;
+    if (!row) {
+      res.status(404).json({ error: 'Report not found.' });
+      return;
+    }
+    if (row.status !== 'resolved') {
+      res.status(409).json({ error: 'Report is not resolved yet.' });
+      return;
+    }
+    let profile = null;
+    if (row.user_id) {
+      const p = await restAsUser(
+        session.token,
+        `profiles?id=eq.${encodeURIComponent(row.user_id)}&select=email,full_name&limit=1`,
+      );
+      profile = Array.isArray(p) ? p[0] : null;
+    }
+    reporterEmail = String(profile?.email || '').trim().toLowerCase();
+    report = {
+      id: row.id,
+      code: row.code,
+      title: row.title,
+      locationName: row.location_name,
+      scope: row.scope,
+      author: profile?.full_name || row.author_name || 'Citizen',
+      resolverName: String(input.resolverName || '').slice(0, 120) || 'the concerned authority',
+      resolvedAt: new Date().toISOString(),
+    };
+  }
 
   // Basic email shape validation.
   if (!reporterEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reporterEmail)) {
-    res.status(400).json({ error: 'report.reporterEmail must be a valid email address.' });
+    res.status(400).json({ error: 'No valid reporter email for this report.' });
     return;
   }
   if (!report.title) {
     res.status(400).json({ error: 'report.title is required.' });
     return;
   }
+  // Never let callers inject their own link into the email.
+  delete report.url;
 
   const smtp = smtpConfig();
   if (!smtp) {
@@ -242,7 +279,7 @@ export default async function handler(req, res) {
       html: mail.html,
     });
 
-    res.status(200).json({ ok: true, to: reporterEmail });
+    res.status(200).json({ ok: true });
   } catch (err) {
     console.error('[report-resolved] send failed:', err);
     res.status(502).json({ error: 'Email delivery failed.' });

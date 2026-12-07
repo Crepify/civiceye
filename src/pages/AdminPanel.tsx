@@ -2,13 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { CheckCheck, Flag, Inbox, School, ShieldCheck, Trash2, UserRound, Users } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
 import { useBrand } from '@/hooks/useBrand';
 import { useToast } from '@/hooks/useToast';
 import { useReports } from '@/hooks/useReports';
 import { flagService } from '@/services/flagService';
 import type { Flag as FlagModel } from '@/services/flagService';
-import { isAdminEmail } from '@/data/admins';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { categoryById } from '@/data/categories';
 import { timeAgo } from '@/utils/format';
 import { cn } from '@/utils/cn';
@@ -18,12 +17,11 @@ import { AuthorityResponseReview } from '@/components/AuthorityResponseReview';
 
 /** Staff / admin panel — flagged posts, take-downs, user details. */
 export function AdminPanel() {
-  const { user } = useAuth();
   const { brand } = useBrand();
   const toast = useToast();
   const { reports, loading, removeReport, setScope } = useReports();
 
-  const isAdmin = isAdminEmail(user?.email, brand);
+  const { isAdmin } = useIsAdmin();
   const [flags, setFlags] = useState<FlagModel[]>([]);
   const [flagsLoading, setFlagsLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);

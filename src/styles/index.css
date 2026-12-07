@@ -811,3 +811,63 @@ html.amrita main.has-top-nav {
 .gm-style .gm-style-iw-c > button.gm-ui-hover-effect {
   display: none !important;
 }
+
+/* ------------------------------------------------------------------ */
+/* C12 accessibility + C10 low-data preferences (see PreferencesContext) */
+/* ------------------------------------------------------------------ */
+html.a11y-large-text {
+  font-size: 118.75%;
+}
+html.a11y-high-contrast body {
+  filter: contrast(1.25) saturate(1.1);
+}
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  text-decoration-thickness: 2px;
+}
+html.a11y-high-contrast :focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 2px;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+html.low-data .low-data-hide {
+  display: none !important;
+}
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100px;
+  z-index: 1000;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+@media print {
+  header,
+  footer,
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+  .print-page {
+    padding: 0 !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

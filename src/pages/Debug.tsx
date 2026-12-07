@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { useBrand } from '@/hooks/useBrand';
-import { isAdminEmail } from '@/data/admins';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { PageHeader } from '@/components/PageHeader';
+import { authHeaders } from '@/lib/supabase';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 type LogRow = Record<string, unknown> & {
@@ -17,12 +16,10 @@ type LogRow = Record<string, unknown> & {
 };
 
 export function Debug() {
-  const { user } = useAuth();
-  const { brand } = useBrand();
-  const isAdmin = isAdminEmail(user?.email, brand);
+  const { isAdmin } = useIsAdmin();
   const [unlocked, setUnlocked] = useState(false);
   const [requiresKey, setRequiresKey] = useState<boolean | null>(null);
-  const [status, setStatus] = useState<{ hasApiKey?: boolean; supabaseConfigured?: boolean; mockMode?: boolean; provider?: string; model?: string }>({});
+  const [status, setStatus] = useState<{ reason?: string; authorized?: boolean; hasApiKey?: boolean; supabaseConfigured?: boolean; mockMode?: boolean; provider?: string; model?: string }>({});
 
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState('');
@@ -38,28 +35,39 @@ export function Debug() {
   const [toast, setToast] = useState('');
   const msgsRef = useRef<HTMLDivElement>(null);
 
-  const getKey = () => localStorage.getItem('civiceye_debug_key') || '';
+  // Session-only storage: the key disappears when the tab closes.
+  const getKey = () => sessionStorage.getItem('civiceye_debug_key') || '';
+
+  const hdrs = useCallback(async (): Promise<Record<string, string>> => {
+    const k = getKey();
+    return {
+      'Content-Type': 'application/json',
+      ...(k ? { 'x-debug-key': k } : {}),
+      ...(await authHeaders()),
+    };
+  }, []);
+
+  const loadInfo = useCallback(async () => {
+    try {
+      const r = await fetch('/api/debug/logs?source=info', { headers: await hdrs() });
+      const info = await r.json();
+      setRequiresKey(true);
+      setStatus(info);
+      setUnlocked(Boolean(info.authorized));
+    } catch {
+      setRequiresKey(true);
+    }
+  }, [hdrs]);
 
   useEffect(() => {
-    fetch('/api/debug/info')
-      .then((r) => r.json())
-      .then((info) => {
-        setRequiresKey(info.requiresKey);
-        setStatus(info);
-        if (!info.requiresKey) setUnlocked(true);
-        else if (getKey()) setUnlocked(true);
-      })
-      .catch(() => setRequiresKey(false));
-  }, []);
+    // Old builds kept the key in localStorage — clear it.
+    localStorage.removeItem('civiceye_debug_key');
+    void loadInfo();
+  }, [loadInfo]);
 
   useEffect(() => {
     msgsRef.current?.scrollTo({ top: msgsRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, thinking]);
-
-  const hdrs = useCallback((): Record<string, string> => {
-    const k = getKey();
-    return k ? { 'Content-Type': 'application/json', 'x-debug-key': k } : { 'Content-Type': 'application/json' };
-  }, []);
 
   const fetchLogs = async (source: 'supabase' | 'vercel') => {
     setLogsLoading(true);
@@ -73,7 +81,7 @@ export function Debug() {
         limit: '100',
       });
       const res = await fetch(`/api/debug/logs?${params.toString()}`, {
-        headers: hdrs(),
+        headers: await hdrs(),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -100,7 +108,7 @@ export function Debug() {
     try {
       const res = await fetch('/api/debug/chat', {
         method: 'POST',
-        headers: hdrs(),
+        headers: await hdrs(),
         body: JSON.stringify({ messages: history, logs: contextLogs }),
       });
       if (res.status === 401) {
@@ -185,6 +193,7 @@ export function Debug() {
         <div className="max-w-md mx-auto mt-20 rounded-2xl border border-white/10 bg-white/5 p-6">
           <h1 className="text-xl font-bold">Debug Access Required</h1>
           <p className="mt-2 text-sm text-white/60">Enter DEBUG_ACCESS_KEY to unlock backend chatbot</p>
+          {status.reason ? <p className="mt-2 text-xs text-amber-300">{status.reason}</p> : null}
           <input
             type="password"
             placeholder="Debug access key"
@@ -193,14 +202,13 @@ export function Debug() {
               if (e.key === 'Enter') {
                 const val = (e.target as HTMLInputElement).value;
                 if (val) {
-                  localStorage.setItem('civiceye_debug_key', val);
-                  setUnlocked(true);
-                  setToast('Unlocked');
+                  sessionStorage.setItem('civiceye_debug_key', val);
+                  void loadInfo().then(() => setToast('Checked key'));
                 }
               }
             }}
           />
-          <p className="mt-3 text-xs text-white/40">Key stored in localStorage as civiceye_debug_key</p>
+          <p className="mt-3 text-xs text-white/40">Key is kept in sessionStorage for this tab only. You must also be signed in as an admin.</p>
         </div>
       </div>
     );

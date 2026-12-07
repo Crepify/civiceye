@@ -8,6 +8,8 @@ import { NotificationProvider } from './NotificationContext';
 import { PwaInstallPrompt } from '@/components/PwaInstallPrompt';
 import { AIChatbot } from '@/components/AIChatbot';
 import { AmritaNetworkPrompt } from '@/components/AmritaNetworkPrompt';
+import { PreferencesProvider } from './PreferencesContext';
+import { OfflineSync } from '@/components/OfflineSync';
 
 /**
  * Composition root for all cross-cutting providers.
@@ -19,6 +21,7 @@ import { AmritaNetworkPrompt } from '@/components/AmritaNetworkPrompt';
  */
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
+    <PreferencesProvider>
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
@@ -29,11 +32,13 @@ export function AppProviders({ children }: { children: ReactNode }) {
                 <PwaInstallPrompt />
                 <AmritaNetworkPrompt />
                 <AIChatbot />
+                <OfflineSync />
               </NotificationProvider>
             </ReportsProvider>
           </BrandProvider>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
+    </PreferencesProvider>
   );
 }

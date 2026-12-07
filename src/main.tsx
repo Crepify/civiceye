@@ -5,9 +5,11 @@ import App from './App';
 import { AppProviders } from './context/AppProviders';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { registerServiceWorker } from './utils/pwa';
+import { installErrorReporter } from './lib/errorReporter';
 import './styles/index.css';
 
 registerServiceWorker();
+installErrorReporter();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

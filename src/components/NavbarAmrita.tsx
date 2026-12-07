@@ -5,9 +5,8 @@ import { Logo } from './Logo';
 import { Drawer } from './Drawer';
 import { NotificationBell } from './NotificationBell';
 import { useAuth } from '@/hooks/useAuth';
-import { useBrand } from '@/hooks/useBrand';
 import { useTheme } from '@/hooks/useTheme';
-import { isAdminEmail } from '@/data/admins';
+import { useIsAdmin } from '@/hooks/useIsAdmin';
 import { cn } from '@/utils/cn';
 
 const NAV_LINKS = [
@@ -27,10 +26,9 @@ export function NavbarAmrita() {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, profile, signOut } = useAuth();
-  const { brand } = useBrand();
   const { theme, toggleTheme } = useTheme();
   const profileRef = useRef<HTMLDivElement>(null);
-  const isAdmin = isAdminEmail(user?.email, brand);
+  const { isAdmin } = useIsAdmin();
 
   useEffect(() => {
     setMenuOpen(false);

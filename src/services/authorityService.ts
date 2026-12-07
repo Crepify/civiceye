@@ -1,6 +1,6 @@
 import type { Authority, CategoryId, Report } from '@/types';
 import { authorityForCategory, mailToLink, smsLink, whatsAppLinks } from '@/data/authorities';
-import { supabase } from '@/lib/supabase';
+import { authHeaders, supabase } from '@/lib/supabase';
 import emailjs from '@emailjs/browser';
 
 /**
@@ -194,7 +194,7 @@ export async function buildEscalationPayload(
 export async function sendEscalationEmail(payload: EscalationPayload): Promise<EscalationResult> {
   const res = await fetch('/api/report-authority', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify(payload),
   });
 

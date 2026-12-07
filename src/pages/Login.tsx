@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { safeNext } from '@/lib/safeNext';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { z } from 'zod';
@@ -46,16 +47,8 @@ export function Login() {
   // Sanitise `next` so we never end up in a /login → /login?next=/login loop
   // (happens if RequireAuth fires from /login itself or if someone bookmarks
   // a stale URL). Auth pages, external URLs and empty strings all go to /.
-  const rawNext = params.get('next') ?? '/';
-  const blocked = ['/login', '/auth/callback', '/reset', '/auth'];
-  const next =
-    !rawNext ||
-    rawNext.startsWith('//') ||
-    rawNext.startsWith('http:') ||
-    rawNext.startsWith('https:') ||
-    blocked.some((p) => rawNext === p || rawNext.startsWith(p + '/') || rawNext.startsWith(p + '?'))
-      ? '/'
-      : rawNext;
+  // Open-redirect / javascript: guard (see src/lib/safeNext.ts).
+  const next = safeNext(params.get('next'));
   const campusLogin = location.pathname.startsWith('/amrita') || next.startsWith('/amrita');
 
   const [mode, setMode] = useState<Mode>('signin');

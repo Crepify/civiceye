@@ -1,23 +1,23 @@
 import type { AnalysisResult, CategoryId, Coordinates, Severity } from '@/types';
 import { detectBlur } from '@/utils/image';
+import { authHeaders } from '@/lib/supabase';
 
 /**
  * Hugging Face Inference API engine — third cloud backup.
  * Used after on-device + Roboflow have failed or been skipped.
  *
- * Env:
- *   VITE_HF_API_TOKEN = your HF token (free at huggingface.co/settings/tokens)
- *   VITE_HF_MODEL     = object-detection model, default 'facebook/detr-resnet-50'
+ * SECURITY: the HF token lives ONLY on the server (Vercel env `HF_API_TOKEN`).
+ * The browser posts the photo to our own `/api/huggingface` route with the
+ * user's Supabase session; the route adds the token server-side.
  *
- * NOTE: a VITE_ token is public (same caveat as the other keys). For
- * production, route this through a tiny serverless proxy (like
- * api/roboflow.js) so the token stays server-side.
+ * Public env (safe for the bundle):
+ *   VITE_HF_ENABLED = 'true' to try this engine
+ *   VITE_HF_MODEL   = object-detection model, default 'facebook/detr-resnet-50'
  */
 
-const HF_TOKEN = import.meta.env.VITE_HF_API_TOKEN?.trim() ?? '';
 const HF_MODEL = import.meta.env.VITE_HF_MODEL?.trim() || 'facebook/detr-resnet-50';
 
-export const hasHuggingFaceKey = Boolean(HF_TOKEN);
+export const hasHuggingFaceKey = import.meta.env.VITE_HF_ENABLED?.trim().toLowerCase() === 'true';
 
 interface HFDetection {
   label: string;
@@ -47,20 +47,15 @@ export async function analyzeWithHuggingFace(
   photo: string,
   coordinates: Coordinates | null,
 ): Promise<AnalysisResult> {
-  if (!hasHuggingFaceKey) throw new Error('VITE_HF_API_TOKEN is not configured.');
+  if (!hasHuggingFaceKey) throw new Error('Hugging Face engine is not enabled (VITE_HF_ENABLED).');
 
-  // Extract the raw bytes from the data URL (HF wants the raw image body).
   const match = /^data:image\/(?:png|jpeg|jpg|webp|gif);base64,(.+)$/s.exec(photo);
   if (!match) throw new Error('Unsupported image format.');
-  const bytes = Uint8Array.from(atob(match[1]), (c) => c.charCodeAt(0));
 
-  const res = await fetch(`https://api-inference.huggingface.co/models/${encodeURIComponent(HF_MODEL)}`, {
+  const res = await fetch('/api/huggingface', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${HF_TOKEN}`,
-      'Content-Type': 'image/jpeg',
-    },
-    body: bytes,
+    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+    body: JSON.stringify({ image: match[1], model: HF_MODEL }),
   });
 
   if (!res.ok) {

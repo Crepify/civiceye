@@ -1,6 +1,7 @@
 /**
  * Shared security utilities for Vercel API routes
  */
+import { isAllowedOrigin } from './_auth.js';
 
 const rateMap = new Map();
 
@@ -25,18 +26,17 @@ export function getClientIp(req) {
   );
 }
 
+// CORS allowlist lives in _auth.js (production domain, this project's
+// Vercel previews, localhost). Never '*'.
 export function allowedOrigin(origin) {
-  const cfg = (process.env.CIVICEYE_ORIGIN || '*').trim();
-  if (cfg === '*') return '*';
-  const allowed = cfg.split(',').map((s) => s.trim()).filter(Boolean);
-  if (origin && allowed.includes(origin)) return origin;
-  return null;
+  return isAllowedOrigin(origin) ? origin : null;
 }
 
 export function securityHeaders(origin) {
   const ao = allowedOrigin(origin);
   return {
     ...(ao ? { 'Access-Control-Allow-Origin': ao } : {}),
+    Vary: 'Origin',
     'Access-Control-Allow-Methods': 'POST, OPTIONS, GET',
     'Access-Control-Allow-Headers': 'Content-Type, x-debug-key, Authorization',
     'X-Content-Type-Options': 'nosniff',

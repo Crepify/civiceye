@@ -24,3 +24,19 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
       },
     })
   : null;
+
+/**
+ * `Authorization: Bearer <access token>` for calls to our own /api/* routes
+ * (and the Roboflow Worker). Server routes verify this token with Supabase —
+ * the browser never holds a private API key or shared secret.
+ */
+export async function authHeaders(): Promise<Record<string, string>> {
+  if (!supabase) return {};
+  try {
+    const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token;
+    return token ? { Authorization: `Bearer ${token}` } : {};
+  } catch {
+    return {};
+  }
+}
