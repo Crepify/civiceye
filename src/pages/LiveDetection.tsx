@@ -597,7 +597,7 @@ export function LiveDetection() {
           : 'bg-emerald-500';
 
   return (
-    <div className="pb-20 pt-[calc(var(--nav-height)+2.5rem)] sm:pt-[calc(var(--nav-height)+3.5rem)]">
+    <div className="pb-20 pt-10 sm:pt-14">
       <div className="section-pad">
         {/* Real-model status */}
         <div

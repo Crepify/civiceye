@@ -111,13 +111,9 @@ export function Community() {
       />
 
       <section className="section-pad py-6 sm:py-8">
-        {/* Compact leaderboard strip — visible first, reports come right after */}
-        <div className="mb-6 rounded-2xl border border-slate-200/70 bg-gradient-to-r from-amber-50 via-white to-emerald-50 p-4 backdrop-blur dark:border-white/5 dark:from-amber-500/10 dark:via-white/[0.02] dark:to-emerald-500/10">
-          <Leaderboard compact />
-        </div>
-      </section>
+        {/* Compact leaderboard strip (renders nothing until there are reporters) */}
+        <Leaderboard compact />
 
-      <section className="section-pad py-4 sm:py-8">
         {/* Controls */}
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <SearchBar

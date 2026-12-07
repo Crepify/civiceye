@@ -207,7 +207,7 @@ export function AdminBackfill() {
   }
 
   return (
-    <div className="pb-20 pt-[calc(var(--nav-height)+2.5rem)]">
+    <div className="pb-20 pt-10">
       <PageHeader
         eyebrow="Admin"
         title="Backfill AI Annotations"

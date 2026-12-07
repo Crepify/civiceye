@@ -1,21 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  Calendar,
-  CheckCheck,
-  CheckCircle2,
-  Crosshair,
-  Mail,
-  MapPin,
-  Navigation,
-  Phone,
-  Share2,
-  ShieldCheck,
-  ThumbsDown,
-  Wrench,
-} from 'lucide-react';
+import { ArrowLeft, Calendar, CheckCheck, CheckCircle2, Crosshair, Mail, MapPin, Navigation, Phone, Share2, ShieldCheck, ThumbsDown, Wrench, Timer } from 'lucide-react';
 import { useReports } from '@/hooks/useReports';
 import { useToast } from '@/hooks/useToast';
 import { categoryById, SEVERITY_META, STATUS_META } from '@/data/categories';
@@ -125,7 +111,7 @@ export function ReportDetails() {
   const reportBasePath = report.scope === 'campus' ? '/amrita/report' : '/report';
 
   return (
-    <div className="pb-20 pt-[calc(var(--nav-height)+2.5rem)] sm:pt-[calc(var(--nav-height)+3.5rem)]">
+    <div className="pb-20 pt-10 sm:pt-14">
       <div className="section-pad">
         <button
           onClick={() => navigate(-1)}
@@ -135,7 +121,7 @@ export function ReportDetails() {
           Back
         </button>
 
-        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr] [&>*]:min-w-0">
           {/* Main column */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -156,10 +142,12 @@ export function ReportDetails() {
                   <Badge className="bg-white/90 text-slate-700 backdrop-blur dark:bg-slate-900/80 dark:text-slate-200">
                     {category.label}
                   </Badge>
-                  <Badge className={cn('backdrop-blur', severity.bg, severity.color)}>
+                  {/* Solid dark chips: the 10% tints were pink-on-pink over the photo. */}
+                  <Badge className="bg-slate-950/85 text-white backdrop-blur">
+                    <span className={cn('h-1.5 w-1.5 rounded-full', severity.dot)} />
                     {severity.label} severity
                   </Badge>
-                  <Badge className={cn('backdrop-blur', status.bg, status.color)}>
+                  <Badge className="bg-slate-950/85 text-white backdrop-blur">
                     {status.label}
                   </Badge>
                   {report.verified ? (
@@ -187,13 +175,13 @@ export function ReportDetails() {
                   <div className="space-y-2">
                     <div className="text-xs font-bold uppercase tracking-widest text-emerald-600">AI Annotated with exact outline</div>
                     <img src={report.ai.annotatedImage || report.image} alt="AI Annotated" className="h-32 w-full rounded-xl object-cover border border-emerald-300" />
-                    <div className="text-xs text-slate-500">Model: {report.ai.model} · Confidence: {report.ai.confidence ? Math.round(report.ai.confidence*100)+'%' : '—'} · Detected: {(report.ai.objects||[]).join(', ')}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">{[report.ai.model ? `Model: ${report.ai.model}` : null, `Confidence: ${report.ai.confidence ? Math.round(report.ai.confidence * 100) + '%' : '—'}`, report.ai.objects?.length ? `Detected: ${report.ai.objects.join(', ')}` : null].filter(Boolean).join(' · ')}</div>
                   </div>
                 </div>
               ) : null}
 
               <div className="p-6 sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+                <p className="break-all text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
                   {report.id} · {timeAgo(report.date)}
                 </p>
                 <h1 className="mt-2 text-2xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-3xl">
@@ -374,14 +362,14 @@ export function ReportDetails() {
                 {/* SLA & Escalation */}
                 <div className="mt-7 rounded-2xl border border-slate-200 p-5 dark:border-white/10">
                   <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#A51636]/10 text-[#A51636]">⏱</span> SLA & Escalation Tracking
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#A51636]/10 text-[#A51636] dark:bg-rose-400/15 dark:text-rose-300"><Timer className="h-3.5 w-3.5" /></span> SLA & Escalation Tracking
                   </h3>
                   {(() => {
                     const sla = getSLAStatus(report);
                     return (
                       <div className="mt-3 space-y-2 text-sm">
                         <div className="flex justify-between"><span className="text-slate-500">Deadline</span><span className="font-mono font-medium">{new Date(sla.deadline).toLocaleDateString()}</span></div>
-                        <div className="flex justify-between"><span className="text-slate-500">Time left</span><span className={`font-bold ${sla.status === 'breached' ? 'text-rose-600' : sla.status === 'at-risk' ? 'text-amber-600' : 'text-emerald-600'}`}>{formatSLATime(sla.hoursLeft)}</span></div>
+                        <div className="flex justify-between"><span className="text-slate-500">Time left</span><span className={`font-bold ${sla.status === 'breached' ? 'text-rose-600 dark:text-rose-400' : sla.status === 'at-risk' ? 'text-amber-600' : 'text-emerald-600'}`}>{formatSLATime(sla.hoursLeft)}</span></div>
                         <div className="flex justify-between"><span className="text-slate-500">Status</span><span className={`rounded-full px-2 py-0.5 text-xs font-bold ${sla.status === 'breached' ? 'bg-rose-100 text-rose-700' : sla.status === 'at-risk' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>{sla.status.toUpperCase()}</span></div>
                         {report.escalation ? <div className="flex justify-between"><span className="text-slate-500">Escalated to</span><span className="font-medium">{getEscalationTarget(report)} L{report.escalation.level}</span></div> : null}
                       </div>
@@ -398,7 +386,7 @@ export function ReportDetails() {
                                   (report.scope !== 'campus' && (report.escalation?.level || 0) >= 3);
                     if (atTop) {
                       return (
-                        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800">
+                        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200">
                           This report has already been escalated to the highest level ({getEscalationTarget(report)}).
                           Please follow up directly with the office via the contact details above.
                         </p>

@@ -21,7 +21,12 @@ export default function StatsPage() {
 
   useEffect(() => {
     publicStats(scope)
-      .then(setStats)
+      .then((data) => {
+        // A null payload (backend not configured / RPC returned nothing) used to
+        // leave the skeleton spinning forever.
+        if (data) setStats(data);
+        else setError('Statistics are not available right now. Please try again later.');
+      })
       .catch((e) => setError(e instanceof Error ? e.message : 'Could not load statistics.'));
   }, [scope]);
 
@@ -50,7 +55,7 @@ export default function StatsPage() {
         </p>
       </PageHeader>
 
-      {error ? <p className="card p-6 text-sm text-rose-600">{error}</p> : null}
+      {error ? <p className="card p-6 text-sm text-rose-600 dark:text-rose-300">{error}</p> : null}
       {!stats && !error ? <div className="skeleton h-40 w-full rounded-2xl" /> : null}
 
       {stats ? (
@@ -143,7 +148,7 @@ export default function StatsPage() {
             </button>
           </section>
           <p className="text-xs text-slate-400">
-            Generated {new Date(stats.generated_at).toLocaleString('en-IN')}. See also <Link to="/heroes" className="underline">City Heroes</Link>.
+            {stats.generated_at ? `Generated ${new Date(stats.generated_at).toLocaleString('en-IN')}. ` : ''}See also <Link to="/heroes" className="underline">City Heroes</Link>.
           </p>
         </div>
       ) : null}

@@ -215,7 +215,7 @@ export function Debug() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b1020] text-[#e5e7eb] pb-20 pt-[calc(var(--nav-height)+1rem)]" style={{ fontFamily: '-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' }}>
+    <div className="min-h-screen bg-[#0b1020] text-[#e5e7eb] pb-20 pt-4" style={{ fontFamily: '-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif' }}>
       <PageHeader
         eyebrow="Developer"
         title="Platform Ops — Debug Console"

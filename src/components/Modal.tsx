@@ -52,7 +52,7 @@ export function Modal({
     <AnimatePresence>
       {open ? (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-[95] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
         >
@@ -85,14 +85,14 @@ export function Modal({
             onClick={(e) => e.stopPropagation()}
           >
             {title !== undefined ? (
-              <div className="flex items-center justify-between border-b-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3 dark:border-white dark:bg-slate-800">
-                <h2 className="font-serif text-lg font-black uppercase leading-none text-[#172b44] dark:text-white">
+              <div className="flex items-center justify-between gap-3 border-b-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3">
+                <h2 className="min-w-0 font-serif text-lg font-black uppercase leading-tight text-[#172b44]">
                   {title}
                 </h2>
                 {!hideClose && onClose ? (
                   <button
                     onClick={onClose}
-                    className="flex h-8 w-8 items-center justify-center border-[3px] border-[#172b44] bg-[#fffdf4] text-[#172b44] shadow-[2px_2px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center border-[3px] border-[#172b44] bg-[#fffdf4] text-[#172b44] shadow-[2px_2px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white"
                     style={{ borderRadius: 0 }}
                     aria-label="Close"
                   >

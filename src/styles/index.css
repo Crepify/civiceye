@@ -83,10 +83,16 @@
     color-scheme: dark;
   }
 
-  html,
+  /* body/#root use MIN-height, not height: with `height:100%` plus the
+     overflow-x guards below, <body> became its own scroll box — the window
+     never scrolled, so window.scrollY stayed 0 and every scroll listener
+     (sticky ABOUT US pill, compact header, reveal effects) silently broke. */
+  html {
+    height: 100%;
+  }
   body,
   #root {
-    height: 100%;
+    min-height: 100%;
   }
 
   /* Root-level horizontal overflow guard — decorative glows/wide content must
@@ -409,8 +415,11 @@ body.comic-map-route .comic-map-page .border-slate-200\/70 { border-color:#172b4
 
 /* Comic navigation bar — one strong street-sign header on every page. */
 @layer components {
-  html:not(.amrita) { --nav-height: 5.65rem; }
-  html:not(.amrita) header { background:#fff8e7!important; border-bottom:4px solid #172b44; box-shadow:0 5px 0 #ef6b59; }
+  /* = nav 4.9rem + header py-4 (2rem) + 4px border + 5px coral shadow ≈ 7.45rem.
+     Must match the REAL fixed-header height or fixed UI (sound toggle, About
+     pill, toasts) and page tops tuck under the stripe. */
+  html:not(.amrita) { --nav-height: 7.45rem; }
+  html:not(.amrita) header.site-header { background:#fff8e7!important; border-bottom:4px solid #172b44; box-shadow:0 5px 0 #ef6b59; }
   html:not(.amrita) header nav { min-height:4.9rem!important; height:auto!important; max-width:none!important; border:0!important; border-radius:0!important; background:#fff8e7!important; box-shadow:none!important; padding-inline:1rem!important; }
   html:not(.amrita) header nav ul { gap:.45rem!important; }
   html:not(.amrita) header nav ul a { border:2px solid transparent!important; color:#172b44!important; font-weight:900!important; padding:.5rem .65rem!important; }
@@ -437,19 +446,19 @@ body.comic-map-route .comic-map-page .border-slate-200\/70 { border-color:#172b4
 
 /* Header spacing repair: fixed comic header never sits on top of page titles/controls. */
 @layer components {
-  html:not(.amrita) header { z-index:80!important; }
+  html:not(.amrita) header.site-header { z-index:80!important; }
   html:not(.amrita) main { position:relative; z-index:1; }
   @media (max-width: 1023px) {
-    html:not(.amrita) { --nav-height: 7.75rem; }
+    html:not(.amrita) { --nav-height: 8.9rem; } /* nav 6.35rem + 2rem + 9px */
     html:not(.amrita) header nav { min-height:6.35rem!important; align-items:center!important; }
     html:not(.amrita) header nav > * { min-width:0; }
     html:not(.amrita) header nav .logo { max-width:45%; }
-    html:not(.amrita) .comic-map-page { padding-top:calc(var(--nav-height) + .75rem)!important; }
+    html:not(.amrita) .comic-map-page { padding-top:var(--nav-height)!important; }
   }
   @media (max-width: 640px) {
-    html:not(.amrita) { --nav-height: 6.7rem; }
+    html:not(.amrita) { --nav-height: 7.45rem; } /* nav 5.4rem + py-3 1.5rem + 9px */
     html:not(.amrita) header nav { min-height:5.4rem!important; padding-inline:.65rem!important; }
-    html:not(.amrita) .comic-map-page { padding-top:calc(var(--nav-height) + .5rem)!important; }
+    html:not(.amrita) .comic-map-page { padding-top:var(--nav-height)!important; }
   }
 }
 
@@ -470,7 +479,7 @@ body.comic-map-route .comic-map-page .border-slate-200\/70 { border-color:#172b4
 
 /* Night Issue mode — a distinct midnight comic UI, not a dimmed light page. */
 html:not(.amrita).dark body { background:#081521!important; color:#eaf5f0!important; background-image:radial-gradient(rgba(145,220,196,.16) 1px,transparent 1.2px)!important; background-size:10px 10px; }
-html:not(.amrita).dark header { background:#0d2030!important; border-bottom-color:#ffd630!important; box-shadow:0 5px 0 #ef6b59!important; }
+html:not(.amrita).dark header.site-header { background:#0d2030!important; border-bottom-color:#ffd630!important; box-shadow:0 5px 0 #ef6b59!important; }
 html:not(.amrita).dark header nav { background:#0d2030!important; }
 html:not(.amrita).dark header nav a,html:not(.amrita).dark header nav button { color:#fff8e7!important; }
 /* Icon buttons (theme, home, bell, menu) keep the light cream bg otherwise —
@@ -770,12 +779,10 @@ html.amrita main.has-top-nav {
   }
 }
 
-/* CivicEye comic map: desktop comic header is ~114px; give the map extra
-   clearance so its yellow header bar never tucks under the fixed header. */
-@media (min-width: 1024px) {
-  html:not(.amrita) .comic-map-page {
-    padding-top: calc(var(--nav-height) + 1.25rem) !important;
-  }
+/* CivicEye comic map: --nav-height now equals the real header height, so the
+   yellow map bar sits flush under the header at every breakpoint. */
+html:not(.amrita) .comic-map-page {
+  padding-top: var(--nav-height) !important;
 }
 
 /* ---- Amrita Eye floating nav — compact + never overflows on phones ----
@@ -879,7 +886,7 @@ html.low-data .low-data-hide {
   outline-offset: 2px;
 }
 @media print {
-  header,
+  header.site-header,
   footer,
   .no-print,
   .skip-link {
@@ -1001,3 +1008,39 @@ html:not(.amrita).dark .comic-page [class*="repeating-linear-gradient(135deg,#91
 @media (max-width: 767px) {
   html:not(.amrita) .comic-drawer button[aria-pressed="true"] { background:#ffd630!important; color:#172b44!important; }
 }
+
+/* =====================================================================
+   Night Issue audit, round 2
+   ===================================================================== */
+
+/* 10. Paper surfaces NESTED inside a yellow bar (map toolbar "On map" /
+       "Heatmap", modal close buttons). They flip to navy, but inherited the
+       yellow parent's navy ink → navy on navy. Must beat rule 7. */
+html:not(.amrita).dark .bg-\[\#ffd630\] :is(.bg-\[\#fffdf4\], .bg-\[\#fff8e7\], .bg-\[\#91dcc4\]),
+html:not(.amrita).dark .bg-\[\#ffd630\] :is(.bg-\[\#fffdf4\], .bg-\[\#fff8e7\], .bg-\[\#91dcc4\]) :is(.text-\[\#172b44\], .text-\[\#172b44\]\/80, .text-\[\#172b44\]\/70) {
+  color: #fff8e7 !important;
+}
+
+/* 11. Map page: slate-600 legend/labels weren't remapped; a SELECTED list
+       item turns yellow, so its slate text must go back to navy ink. */
+html:not(.amrita).dark .comic-map-page .text-slate-600 { color: #d6e9e2 !important; }
+html:not(.amrita).dark .comic-map-page .bg-\[\#ffd630\] :is(.text-slate-800, .text-slate-700, .text-slate-500) { color: #172b44 !important; }
+
+/* 12. Modal title bar stays the comic yellow in dark mode (navy ink); the old
+       dark:bg-slate-800 + rule 7 rendered the title navy-on-navy. */
+html:not(.amrita).dark [role="dialog"] .bg-\[\#ffd630\] h2 { color: #172b44 !important; }
+
+/* 13. Scrolled header. Window scrolling works again, so the Navbar's
+       "scrolled" state (py-2 + .glass-strong + mx-3) now actually applies.
+       The comic street-sign header must stay flat and keep ONE height —
+       --nav-height (and every fixed control under it) assumes it. */
+html:not(.amrita) header.site-header { padding-block: .75rem !important; }
+@media (min-width: 640px) { html:not(.amrita) header.site-header { padding-block: 1rem !important; } }
+html:not(.amrita) header nav.glass-strong,
+html:not(.amrita).dark header nav.glass-strong {
+  margin-inline: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+html:not(.amrita).dark header nav.glass-strong { background: #0d2030 !important; }

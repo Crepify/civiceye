@@ -252,7 +252,7 @@ export function Dashboard() {
   const maxTrend = Math.max(1, ...weeklyTrend.map((w) => w.count));
 
   return (
-    <div className="pb-16 pt-[calc(var(--nav-height)+2.5rem)] sm:pt-[calc(var(--nav-height)+3.5rem)]">
+    <div className="pb-16 pt-10 sm:pt-14">
       {/* Header */}
       <div className="section-pad">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">

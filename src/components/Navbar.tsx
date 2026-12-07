@@ -74,7 +74,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 transition-all duration-300',
+          'site-header fixed inset-x-0 top-0 z-50 transition-all duration-300',
           scrolled ? 'py-2' : 'py-3 sm:py-4',
         )}
       >
