@@ -144,7 +144,7 @@ export function MapPage() {
             <h1 className="flex items-center gap-2 font-serif text-xl font-black uppercase text-[#172b44]">
               <Layers className="h-5 w-5 text-primary-500" /> Live issue map
             </h1>
-            <p className="text-xs text-slate-500">{visibleReports.length} of {reports.length} reports shown</p>
+            <p className="text-xs font-semibold text-[#172b44]/70">{visibleReports.length} of {reports.length} reports shown</p>
           </div>
           <div className="flex items-center gap-2">
             <div className="flex flex-1 items-stretch gap-0 lg:w-[380px]">

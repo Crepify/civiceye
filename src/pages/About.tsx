@@ -16,7 +16,7 @@ const VALUES = [
   {
     icon: Compass,
     title: 'City knowledge, shared',
-    text: 'Broken lights, dark streets, flooded junctions — the things locals know and newcomers don\u2019t. We make that knowledge visible to everyone.',
+    text: 'Broken lights, dark streets, flooded junctions — the things locals know and newcomers don’t. We make that knowledge visible to everyone.',
   },
   {
     icon: ShieldCheck,
@@ -26,7 +26,7 @@ const VALUES = [
   {
     icon: Lightbulb,
     title: 'Progress you can see',
-    text: 'When a report goes Pending \u2192 Verified \u2192 In progress \u2192 Resolved, everyone can watch it. Fixing things visibly builds trust.',
+    text: 'When a report goes Pending → Verified → In progress → Resolved, everyone can watch it. Fixing things visibly builds trust.',
   },
 ];
 
@@ -39,7 +39,7 @@ const TIMELINE = [
   {
     date: 'August 2026',
     title: 'The first build',
-    text: 'The very first version of CivicEye — a shared map where anyone can report what\u2019s broken, dark, flooded or unsafe, and neighbours can verify it. Real logins, real reports, live on a map.',
+    text: 'The very first version of CivicEye — a shared map where anyone can report what’s broken, dark, flooded or unsafe, and neighbours can verify it. Real logins, real reports, live on a map.',
   },
   {
     date: 'Ongoing',
@@ -127,7 +127,7 @@ export function About() {
       <PageHeader
         eyebrow={`About ${appName}`}
         title="Know your place before it bites"
-        description={`${appName} is a shared, living map of what\u2019s broken, dark, flooded or unsafe in your ${placeWord} — reported and verified by the people around you, so newcomers and locals alike know where they\u2019re going.`}
+        description={`${appName} is a shared, living map of what’s broken, dark, flooded or unsafe in your ${placeWord} — reported and verified by the people around you, so newcomers and locals alike know where they’re going.`}
       />
 
       <section className="section-pad py-16 sm:py-20">

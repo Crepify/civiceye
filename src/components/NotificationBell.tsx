@@ -81,7 +81,7 @@ export function NotificationBell() {
             <div className="max-h-80 overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="px-4 py-10 text-center text-sm text-slate-400 dark:text-slate-500">
-                  You\u2019re all caught up. ✨
+                  You’re all caught up. ✨
                 </div>
               ) : (
                 notifications.slice(0, 8).map((n) => {

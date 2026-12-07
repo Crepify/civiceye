@@ -10,7 +10,7 @@ interface ErrorStateProps {
 /** Recoverable error panel with a retry action. */
 export function ErrorState({
   title = 'Something went wrong',
-  message = 'We couldn\u2019t load this content. Please try again.',
+  message = 'We couldn’t load this content. Please try again.',
   onRetry,
 }: ErrorStateProps) {
   return (
