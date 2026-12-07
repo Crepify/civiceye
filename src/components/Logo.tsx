@@ -119,7 +119,7 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
         {meta.wordmarkPrefix}
         <span className="text-gradient">Eye</span>
       </span>
-      <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:block">
+      <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:block">
         {meta.tagline}
       </span>
     </span>

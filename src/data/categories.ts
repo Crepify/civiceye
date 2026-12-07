@@ -212,28 +212,28 @@ export const SEVERITY_META: Record<
 > = {
   low: {
     label: 'Low',
-    color: 'text-emerald-600',
+    color: 'text-emerald-600 dark:text-emerald-400',
     bg: 'bg-emerald-500/10',
     dot: 'bg-emerald-500',
     weight: 1,
   },
   medium: {
     label: 'Medium',
-    color: 'text-amber-600',
+    color: 'text-amber-600 dark:text-amber-400',
     bg: 'bg-amber-500/10',
     dot: 'bg-amber-500',
     weight: 2,
   },
   high: {
     label: 'High',
-    color: 'text-orange-600',
+    color: 'text-orange-600 dark:text-orange-400',
     bg: 'bg-orange-500/10',
     dot: 'bg-orange-500',
     weight: 3,
   },
   critical: {
     label: 'Critical',
-    color: 'text-rose-600',
+    color: 'text-rose-600 dark:text-rose-400',
     bg: 'bg-rose-500/10',
     dot: 'bg-rose-500',
     weight: 4,
@@ -241,9 +241,9 @@ export const SEVERITY_META: Record<
 };
 
 export const STATUS_META: Record<string, { label: string; color: string; bg: string }> = {
-  pending: { label: 'Pending', color: 'text-slate-600', bg: 'bg-slate-500/10' },
-  verified: { label: 'Verified', color: 'text-emerald-600', bg: 'bg-emerald-500/10' },
-  'in-progress': { label: 'In Progress', color: 'text-blue-600', bg: 'bg-blue-500/10' },
-  resolved: { label: 'Resolved', color: 'text-teal-600', bg: 'bg-teal-500/10' },
-  rejected: { label: 'Rejected', color: 'text-rose-600', bg: 'bg-rose-500/10' },
+  pending: { label: 'Pending', color: 'text-slate-600 dark:text-slate-300', bg: 'bg-slate-500/10' },
+  verified: { label: 'Verified', color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10' },
+  'in-progress': { label: 'In Progress', color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-500/10' },
+  resolved: { label: 'Resolved', color: 'text-teal-600 dark:text-teal-400', bg: 'bg-teal-500/10' },
+  rejected: { label: 'Rejected', color: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-500/10' },
 };

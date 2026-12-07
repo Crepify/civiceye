@@ -59,7 +59,7 @@ export function Contact() {
       <PageHeader
         eyebrow="Contact us"
         title="Talk to the team"
-        description="Questions, partnerships, or a ward office that wants in? We\u2019d love to hear from you."
+        description="Questions, partnerships, or a ward office that wants in? We’d love to hear from you."
       />
 
       <section className="section-pad py-14 sm:py-16">
@@ -224,7 +224,7 @@ export function Contact() {
                       rows={5}
                       {...register('message')}
                       className="input-base resize-none"
-                      placeholder="Tell us what\u2019s on your mind…"
+                      placeholder="Tell us what’s on your mind…"
                       aria-invalid={Boolean(errors.message)}
                     />
                     {errors.message ? (

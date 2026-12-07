@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -40,10 +41,13 @@ export function Drawer({
 
   const fromLeft = side === 'left';
 
-  return (
+  // Portal to <body> so the panel escapes <main>'s stacking context
+  // (z-index:1) and always sits above the fixed comic header (z-80).
+  if (typeof document === 'undefined') return null;
+  return createPortal(
     <AnimatePresence>
       {open ? (
-        <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-[95]" role="dialog" aria-modal="true">
           <motion.button
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -58,7 +62,7 @@ export function Drawer({
             exit={fromLeft ? { x: '-100%' } : { x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             className={cn(
-              'absolute inset-y-0 flex flex-col border-white/60 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-900',
+              'comic-drawer absolute inset-y-0 flex flex-col border-white/60 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-900',
               fromLeft ? 'left-0 border-r' : 'right-0 border-l',
               width,
             )}
@@ -81,6 +85,7 @@ export function Drawer({
           </motion.div>
         </div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

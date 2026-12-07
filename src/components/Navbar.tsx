@@ -91,13 +91,13 @@ export function Navbar() {
               so they always sit dead-center, no matter what appears on the right. */}
           <ul className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => (
-              <li key={link.to}>
+              <li key={link.to} className="shrink-0">
                 <NavLink
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'relative rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
+                      'relative block whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
                       isActive
                         ? 'text-primary-600 dark:text-primary-400'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white',
@@ -128,7 +128,9 @@ export function Navbar() {
               aria-label="Go to Home page"
               className={({ isActive }) =>
                 cn(
-                  'flex h-9 w-9 items-center justify-center rounded-xl border transition-all',
+                  // Hidden on lg (1024–1279px): the "Home" text link already shows there
+                  // and the space keeps the Report button inside the viewport.
+                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all lg:hidden xl:flex',
                   isActive
                     ? 'border-primary-500 bg-primary-500/10 text-primary-700 dark:border-primary-400/50 dark:text-primary-300'
                     : 'border-slate-200 bg-white/70 text-slate-600 hover:border-primary-300 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300',
@@ -212,15 +214,16 @@ export function Navbar() {
                 ) : null}
               </div>
             ) : (
-              <Link to="/login" className="btn-secondary hidden !px-4 !py-2 text-xs sm:inline-flex">
+              <Link to="/login" title="Sign in" className="btn-secondary hidden shrink-0 whitespace-nowrap !px-4 !py-2 text-xs sm:inline-flex">
                 <User className="h-4 w-4" />
-                Sign in
+                <span className="lg:sr-only xl:not-sr-only">Sign in</span>
               </Link>
             )}
 
-            <Link to="/report" className="btn-primary hidden !px-4 sm:inline-flex">
+            <Link to="/report" className="btn-primary hidden shrink-0 whitespace-nowrap !px-4 sm:inline-flex">
               <Plus className="h-4 w-4" />
-              <span className="hidden md:inline">Report issue</span>
+              <span className="hidden md:inline lg:hidden xl:inline">Report issue</span>
+              <span className="hidden lg:inline xl:hidden">Report</span>
             </Link>
             <button
               onClick={() => setMenuOpen(true)}

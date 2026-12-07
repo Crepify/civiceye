@@ -160,15 +160,13 @@ export function Community() {
 
         {/* Desktop filter bar */}
         <div className="mb-8 hidden rounded-2xl border border-slate-200/70 bg-white/60 p-5 backdrop-blur lg:block dark:border-white/5 dark:bg-white/[0.02]">
-          <div className="grid gap-8 xl:grid-cols-[1fr_auto_auto]">
-            <FilterBar
-              filters={filters}
-              onChange={(f) => {
-                setFilters(f);
-                resetPagination();
-              }}
-            />
-          </div>
+          <FilterBar
+            filters={filters}
+            onChange={(f) => {
+              setFilters(f);
+              resetPagination();
+            }}
+          />
         </div>
 
         {/* Grid */}

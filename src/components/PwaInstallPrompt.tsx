@@ -141,8 +141,8 @@ export function PwaInstallPrompt() {
                 </button>
               ) : isIos ? (
                 <div className="border-[3px] border-[#172b44] bg-[#fff8e7] p-3 text-[11px] font-bold leading-snug text-[#172b44] shadow-[3px_3px_0_#172b44]">
-                  <span className="inline-flex items-center gap-1">
-                    <Smartphone className="h-3.5 w-3.5" />
+                  <span>
+                    <Smartphone className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
                     On iPhone/iPad: tap the
                     <span className="mx-1 rounded border-2 border-[#172b44] bg-white px-1 font-black">Share</span>
                     button then <strong>“Add to Home Screen”</strong>.
@@ -150,8 +150,8 @@ export function PwaInstallPrompt() {
                 </div>
               ) : (
                 <div className="border-[3px] border-[#172b44] bg-[#fff8e7] p-3 text-[11px] font-bold leading-snug text-[#172b44] shadow-[3px_3px_0_#172b44]">
-                  <span className="inline-flex items-center gap-1">
-                    <Laptop className="h-3.5 w-3.5" />
+                  <span>
+                    <Laptop className="mr-1 inline-block h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
                     On desktop: open your browser menu and click
                     <strong className="mx-1">“Install CivicEye…”</strong>
                     or look for the install icon in the address bar.

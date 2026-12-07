@@ -17,7 +17,7 @@ const COMPANY_LINKS = [
   { to: '/amrita/map', label: 'How it works' },
 ];
 
-const AMRITA_PLACE = 'Amrita Vishwa Vidyapeetham \u00b7 Bengaluru Campus';
+const AMRITA_PLACE = 'Amrita Vishwa Vidyapeetham · Bengaluru Campus';
 
 const SOCIALS = [
   { href: 'https://www.amrita.edu/campus/bengaluru/', label: 'Amrita Bengaluru', icon: MapPin },
@@ -118,7 +118,7 @@ export function FooterAmrita() {
 
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-neutral-200 dark:border-neutral-800 pt-8 sm:flex-row">
           <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-            \u00a9 {new Date().getFullYear()} {meta.appName}. All rights reserved. Built in
+            © {new Date().getFullYear()} {meta.appName}. All rights reserved. Built in
             {isAmrita ? ' Amritapuri & Bengaluru' : ' Bengaluru'}.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium text-neutral-500 dark:text-neutral-400">
