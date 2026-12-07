@@ -125,3 +125,21 @@ test('food-hygiene refuses cross-site browser origins', async () => {
   assert.equal(res.statusCode, 403);
   assert.equal(res.headers['Access-Control-Allow-Origin'], undefined);
 });
+
+test('photo upload never fetch()es data: URLs (CSP blocks it → "Failed to fetch" on Submit)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../src/lib/storage.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /fetch\(\s*dataUrl\s*\)/);
+  assert.match(src, /export function dataUrlToBlob/);
+});
+
+test('CSP is identical in vercel.json and public/_headers and allows data:/blob: connections', async () => {
+  const { readFileSync } = await import('node:fs');
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const fromVercel = vercel.headers.flatMap((h) => h.headers).find((x) => x.key === 'Content-Security-Policy' && x.value.includes('connect-src')).value;
+  const fromHeaders = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').split('\n').find((l) => l.includes('connect-src')).split('Content-Security-Policy:')[1].trim();
+  assert.equal(fromHeaders, fromVercel);
+  const connect = fromVercel.split(';').find((d) => d.trim().startsWith('connect-src'));
+  assert.match(connect, /\sdata:\s/);
+  assert.match(connect, /\sblob:\s/);
+});

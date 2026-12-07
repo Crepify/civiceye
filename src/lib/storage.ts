@@ -1,6 +1,24 @@
 import { supabase } from './supabase';
 import { sanitizePhoto } from '@/utils/sanitizePhoto';
 
+/**
+ * Decode a data: URL into a Blob WITHOUT fetch(). fetch('data:…') is
+ * blocked by our Content-Security-Policy (connect-src has no data:), which
+ * surfaced to users as "Failed to fetch" on Submit.
+ */
+export function dataUrlToBlob(dataUrl: string): Blob {
+  const comma = dataUrl.indexOf(',');
+  if (!dataUrl.startsWith('data:') || comma < 0) throw new Error('The photo could not be read. Please retake or re-upload it.');
+  const meta = dataUrl.slice(5, comma);
+  const mime = meta.split(';')[0] || 'application/octet-stream';
+  const payload = dataUrl.slice(comma + 1);
+  if (!/;base64/i.test(meta)) return new Blob([decodeURIComponent(payload)], { type: mime });
+  const bin = atob(payload);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
 function randomId(n = 12): string {
   const a = new Uint8Array(n);
   crypto.getRandomValues(a);
@@ -26,7 +44,7 @@ export async function uploadReportPhoto(
   if (sessionError || !sessionData.user) throw new Error('Your sign-in session expired. Sign in again before uploading a report photo.');
   if (sessionData.user.id !== userId) throw new Error('Your sign-in session does not match this report. Sign in again and retry.');
   const dataUrl = await sanitizePhoto(rawDataUrl, opts.lowData ? { maxDim: 1024, quality: 0.65 } : { maxDim: 1600, quality: 0.82 });
-  const blob = await (await fetch(dataUrl)).blob();
+  const blob = dataUrlToBlob(dataUrl);
   const ext = blob.type === 'image/png' ? 'png' : 'jpg';
   const folder = opts.anonymous ? `a/${randomId(8)}` : `${userId}${opts.folder ? `/${opts.folder}` : ''}`;
   const filePath = `${folder}/${Date.now()}-${randomId(4)}.${ext}`;
@@ -55,7 +73,7 @@ export async function uploadAnnotatedPhoto(dataUrl: string, userId: string, opts
   if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl;
   const { data: sessionData } = await supabase.auth.getUser();
   if (!sessionData.user || sessionData.user.id !== userId) return dataUrl;
-  const blob = await (await fetch(dataUrl)).blob();
+  const blob = dataUrlToBlob(dataUrl);
   const ext = blob.type === 'image/png' ? 'png' : 'jpg';
   const filePath = `${opts.anonymous ? `a/${randomId(8)}` : `${userId}/annotated`}/${Date.now()}-${randomId(4)}.${ext}`;
 
