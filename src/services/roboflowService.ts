@@ -8,8 +8,9 @@ import { authHeaders } from '@/lib/supabase';
  * The browser cannot call Roboflow directly (their serverless endpoint omits
  * `Access-Control-Allow-Origin` in the preflight, so browsers block it — CORS).
  * Instead we call OUR OWN proxy:
- *   - Cloudflare Worker (VITE_ROBOFLOW_PROXY_URL), preferred, or
- *   - Vercel function `api/roboflow.js` (mirrored in dev by the vite proxy)
+ *   - Vercel function `api/roboflow.js` (mirrored in dev by the vite proxy), or
+ *   - Cloudflare Worker (VITE_ROBOFLOW_PROXY_URL) — fallback only, for hosts
+ *     without /api/roboflow
  * The proxy forwards to Roboflow server-side (no CORS there) and returns the
  * response unchanged.
  *
@@ -41,16 +42,14 @@ const PROXY_URL = import.meta.env.VITE_ROBOFLOW_PROXY_URL?.trim() ?? '';
 const USE_MODEL = Boolean(MODEL) && !(WORKSPACE && WORKFLOW_ID);
 
 /**
- * True when cloud Roboflow should be attempted. The key itself is checked
- * server-side; if it is missing there the proxy errors and the app falls
- * back to on-device AI.
+ * True when cloud Roboflow should be attempted. The key lives only on the
+ * server (Vercel `ROBOFLOW_API_KEY`); if it is missing there the proxy
+ * answers 503 `{ fallback: true }` and the app drops to on-device AI, so it
+ * is safe to try by default.
  *   VITE_ROBOFLOW_ENABLED=false → force off
- *   VITE_ROBOFLOW_ENABLED=true  → force on (proxy uses its own defaults)
- *   otherwise on when a proxy URL / workflow / model is configured.
+ *   anything else               → on
  */
-export const hasRoboflowKey =
-  ENABLED_FLAG !== 'false' &&
-  (ENABLED_FLAG === 'true' || Boolean(PROXY_URL) || Boolean(WORKSPACE && WORKFLOW_ID) || Boolean(MODEL));
+export const hasRoboflowKey = ENABLED_FLAG !== 'false';
 
 /** Validate a proxy URL — reject placeholders like "<you>". */
 function isValidProxyUrl(url: string): boolean {
@@ -62,12 +61,18 @@ function isValidProxyUrl(url: string): boolean {
   }
 }
 
-/** Where the browser sends the request (Worker → Vercel function). */
-export const PROXY_TARGET = PROXY_URL
-  ? isValidProxyUrl(PROXY_URL)
-    ? `${PROXY_URL.replace(/\/+$/, '')}/`
-    : null
-  : '/api/roboflow';
+/**
+ * Primary target: our own same-origin Vercel function. It holds the current
+ * private key, so rotating the key in Vercel takes effect immediately.
+ *
+ * The optional Cloudflare Worker (VITE_ROBOFLOW_PROXY_URL) is only a
+ * FALLBACK for hosts where /api/roboflow does not exist (404/405 or network
+ * failure, e.g. a static-only deploy). It used to be preferred, which meant
+ * a stale key in the Worker broke AI for everyone even after the Vercel key
+ * was fixed ("Unauthorized api_key … not authorized for serverless").
+ */
+export const PROXY_TARGET = '/api/roboflow';
+const WORKER_TARGET = PROXY_URL && isValidProxyUrl(PROXY_URL) ? `${PROXY_URL.replace(/\/+$/, '')}/` : null;
 
 /** Diagnostics for the UI/console (booleans only — no secrets). */
 export const roboflowConfig = {
@@ -75,18 +80,18 @@ export const roboflowConfig = {
   workspace: Boolean(WORKSPACE),
   workflowId: Boolean(WORKFLOW_ID),
   model: Boolean(MODEL),
-  proxyUrl: PROXY_URL && isValidProxyUrl(PROXY_URL) ? PROXY_URL : null,
+  proxyUrl: PROXY_TARGET,
+  fallbackProxyUrl: WORKER_TARGET,
 };
 
 /** Human-readable reason Roboflow is skipped (or null when it will run). */
 export function roboflowStatus(): { ok: boolean; reason: string } {
   if (hasRoboflowKey) return { ok: true, reason: '' };
-  if (ENABLED_FLAG === 'false') return { ok: false, reason: 'Disabled via VITE_ROBOFLOW_ENABLED=false.' };
   return {
     ok: false,
     reason:
-      'Cloud AI is not enabled: set VITE_ROBOFLOW_ENABLED=true (or VITE_ROBOFLOW_PROXY_URL) and put ' +
-      'ROBOFLOW_API_KEY on the server (Vercel env / Worker secret) — never in a VITE_ variable.',
+      'Cloud AI is turned off (VITE_ROBOFLOW_ENABLED=false). Remove that flag and keep ' +
+      'ROBOFLOW_API_KEY on the server (Vercel env) — never in a VITE_ variable.',
   };
 }
 
@@ -391,25 +396,28 @@ export function extractAnnotatedImage(node: unknown): string | null {
 /* Public API                                                          */
 /* ------------------------------------------------------------------ */
 
-/** Call the Roboflow proxy (Worker or /api/roboflow). */
+/** Call the Roboflow proxy (/api/roboflow; the Worker only as a fallback). */
 async function callProxy(body: { image: string; model?: string }): Promise<unknown> {
-  if (!PROXY_TARGET) {
-    throw new RoboflowError(
-      'VITE_ROBOFLOW_PROXY_URL is invalid (looks like a placeholder, e.g. <you>). ' +
-        'Set it to your real Cloudflare Worker URL, or remove it to use /api/roboflow.',
-      undefined,
-      'config',
-    );
-  }
   // postJsonWithRetry manages its own per-attempt AbortController (so retries
-  // aren't killed by the first attempt's timeout). We still enforce a global
-  // cap of REQUEST_TIMEOUT_MS * MAX_ATTEMPTS here as a safety net.
-  const res: Response = await postJsonWithRetry(
-    PROXY_TARGET,
-    JSON.stringify(body),
-    REQUEST_TIMEOUT_MS,
-    await authHeaders(),
-  );
+  // aren't killed by the first attempt's timeout).
+  const payload = JSON.stringify(body);
+  const headers = await authHeaders();
+
+  let res: Response | null = null;
+  let primaryError: unknown = null;
+  try {
+    res = await postJsonWithRetry(PROXY_TARGET, payload, REQUEST_TIMEOUT_MS, headers);
+  } catch (err) {
+    primaryError = err;
+  }
+
+  // Route missing on this host (static deploy) or unreachable → try the Worker.
+  const routeMissing = !res || res.status === 404 || res.status === 405;
+  if (routeMissing && WORKER_TARGET) {
+    res = await postJsonWithRetry(WORKER_TARGET, payload, REQUEST_TIMEOUT_MS, headers);
+  } else if (!res) {
+    throw primaryError;
+  }
 
   if (!res.ok) {
     const text = await res.text().catch(() => '');

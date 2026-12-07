@@ -78,11 +78,11 @@ All keys are stored on **Vercel** (or `.env` locally). Every `VITE_` var is **ba
 | --- | --- |
 | `VITE_SUPABASE_URL` · `VITE_SUPABASE_ANON_KEY` | Supabase project (auth + data + storage) |
 | `VITE_GOOGLE_MAPS_API_KEY` | Real Google Maps (optional; fallback map otherwise) |
-| `ROBOFLOW_API_KEY` *(server-only)* | CivicLENS AI key — Vercel env + Worker secret. **Never** `VITE_` |
+| `ROBOFLOW_API_KEY` *(server-only)* | CivicLENS AI **private** key — Vercel env (and Worker secret if you use the Worker). **Never** `VITE_` |
 | `VITE_ROBOFLOW_ENABLED` | `true` to use CivicLENS cloud AI (auto-on when a proxy/workflow is set) |
 | `VITE_ROBOFLOW_WORKSPACE` | Roboflow workspace slug |
 | `VITE_ROBOFLOW_WORKFLOW_ID` | Roboflow workflow slug (your pothole workflow) |
-| `VITE_ROBOFLOW_PROXY_URL` | Cloudflare Worker URL for Roboflow (30s timeout; else Vercel `/api/roboflow`) |
+| `VITE_ROBOFLOW_PROXY_URL` | *Optional* Cloudflare Worker URL — used only as a fallback when `/api/roboflow` doesn't exist on the host |
 | `VITE_AI_ONDEVICE` · `VITE_ONDEVICE_MODEL` | On-device AI (default `true`, model `Xenova/yolos-tiny`) |
 | `VITE_ONDEVICE_YOLO_URL` · `VITE_ONDEVICE_YOLO_LABELS` | Custom civic YOLO ONNX model (optional — detect potholes etc. on-device) |
 | `HF_API_TOKEN` *(server-only)* · `VITE_HF_ENABLED` · `VITE_HF_MODEL` | Hugging Face backup via `/api/huggingface` (default `facebook/detr-resnet-50`) |
@@ -96,7 +96,7 @@ All keys are stored on **Vercel** (or `.env` locally). Every `VITE_` var is **ba
 
 ## 🧠 AI engines (order)
 
-1. **CivicLENS AI (Roboflow)** — **PRIMARY** cloud engine, trained on civic issues. Runs via a proxy (Cloudflare Worker preferred, or `/api/roboflow`).
+1. **CivicLENS AI (Roboflow)** — **PRIMARY** cloud engine, trained on civic issues. Runs via the same-origin Vercel function `/api/roboflow` (60s max); the Cloudflare Worker is an optional fallback.
 2. **Custom on-device YOLO** *(fallback)* — if `VITE_ONDEVICE_YOLO_URL` is set, runs your YOLO ONNX model in the browser (Crepify/CivicEyeModel). Used when Roboflow is unavailable/unconfigured — free, private, offline.
 3. **On-device (Transformers.js)** — general COCO model, only trusted when it confidently maps to a civic category.
 4. **Hugging Face Inference API** — cloud backup via `/api/huggingface` (server env `HF_API_TOKEN` + `VITE_HF_ENABLED=true`).
@@ -136,7 +136,7 @@ Photos are compressed before sending (768px, JPEG ~72) to stay within free-tier 
 - **Host:** Vercel (auto-deploys from GitHub). Build: `npm run build` → output `dist`.
 - **Supabase:** free project for auth/data/storage — run `supabase/schema.sql` (re-runnable), plus `supabase/storage-fix.sql` if uploads fail with RLS errors. For live cross-user updates (confirm counts, resolves, new reports), enable Realtime on the `reports` table: Database → Replication → `supabase_realtime` → toggle `reports` ON, or run `supabase/realtime-fix.sql`.
 - **Email links (magic link / confirm / reset):** the app uses the PKCE flow and routes links through `/auth/callback`. In Supabase → **Authentication → URL Configuration** set **Site URL** to `https://<your-app>.vercel.app` and add these **Redirect URLs**: `https://<your-app>.vercel.app/auth/callback`, `https://<your-app>.vercel.app/**`, and `http://localhost:5173/**` for dev. If a confirmation link still lands on a "sign in to Vercel" page, that's Vercel **Deployment Protection** on a preview URL — use the production domain, or turn it off in Vercel → Settings → Deployment Protection.
-- **Roboflow proxy:** deploy `worker/roboflow-proxy.js` as a Cloudflare Worker (see `worker/README.md`) and set `VITE_ROBOFLOW_PROXY_URL` — avoids Vercel's 10s serverless timeout.
+- **Roboflow proxy:** `/api/roboflow` on Vercel (key in `ROBOFLOW_API_KEY`, `maxDuration` 60s in `vercel.json`). The Cloudflare Worker in `worker/` is only needed for static hosts without `/api`.
 
 ---
 
