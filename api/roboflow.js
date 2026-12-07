@@ -13,7 +13,8 @@
  *  - `model` is validated (project/version) and optionally allow-listed via
  *    ROBOFLOW_ALLOWED_MODELS.
  *
- * Has an 8s upstream timeout to stay under the Vercel Hobby 10s limit.
+ * maxDuration is 60s (vercel.json `functions`); the upstream timeout is 55s so
+ * slow cold-start workflow runs (often 20–50s) finish instead of 504-ing.
  */
 
 import { aiAccess, bumpAiUsage, clientIp, rateLimit } from './_auth.js';
@@ -21,6 +22,7 @@ import { aiAccess, bumpAiUsage, clientIp, rateLimit } from './_auth.js';
 const WORKFLOW_BASE = 'https://serverless.roboflow.com';
 const DETECT_BASE = 'https://detect.roboflow.com';
 const MAX_BASE64_CHARS = 12 * 1024 * 1024;
+const UPSTREAM_TIMEOUT_MS = 55_000;
 
 export const config = { api: { bodyParser: { sizeLimit: '12mb' } } };
 
@@ -74,7 +76,7 @@ async function healthCheck(req, res) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ api_key: key, inputs: { image: { type: 'base64', value: HEALTH_IMAGE } } }),
-          signal: AbortSignal.timeout(8000),
+          signal: AbortSignal.timeout(25_000),
         },
       );
       let message = '';
@@ -179,7 +181,7 @@ export default async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: payload,
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
     });
     const text = await rf.text();
     res.status(rf.status).setHeader('Content-Type', 'application/json').send(text);
@@ -187,7 +189,7 @@ export default async function handler(req, res) {
     const isAbort = err?.name === 'TimeoutError' || err?.name === 'AbortError';
     console.error('[roboflow proxy] error:', err?.message);
     res.status(isAbort ? 504 : 502).json({
-      error: isAbort ? 'Roboflow timed out (8s Vercel limit).' : 'Roboflow proxy failed.',
+      error: isAbort ? 'Roboflow timed out (55s).' : 'Roboflow proxy failed.',
       fallback: true,
     });
   }

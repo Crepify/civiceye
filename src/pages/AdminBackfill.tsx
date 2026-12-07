@@ -102,7 +102,7 @@ export function AdminBackfill() {
       } else {
         engineNote =
           'Roboflow not enabled in this build (set VITE_ROBOFLOW_ENABLED=true; key stays server-side as ROBOFLOW_API_KEY); used local boxes. ' +
-          `proxy=${roboflowConfig.proxyUrl || '/api/roboflow'}`;
+          `proxy=${roboflowConfig.proxyUrl}${roboflowConfig.fallbackProxyUrl ? ' (worker fallback)' : ''}`;
       }
 
       // ── FALLBACK: only draw locally when Roboflow did NOT return an

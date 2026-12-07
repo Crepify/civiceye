@@ -34,8 +34,15 @@ Plain vars (Dashboard → Worker → Settings → Variables, or `wrangler.toml [
 VITE_ROBOFLOW_PROXY_URL=https://roboflow-proxy.<you>.workers.dev
 ```
 
-The app prefers `VITE_ROBOFLOW_PROXY_URL` when set, else falls back to
-the Vercel `/api/roboflow` function. Both require a signed-in user.
+The app calls the same-origin Vercel function `/api/roboflow` first and only
+uses `VITE_ROBOFLOW_PROXY_URL` when that route is missing (404/405/network
+error). If you do use the Worker, its `ROBOFLOW_API_KEY` secret must be the
+**private** key — a stale/publishable key returns 401 "not authorized for
+serverless inference":
+
+```bash
+npx wrangler secret put ROBOFLOW_API_KEY   # paste the private key
+```
 
 ## Test locally
 
