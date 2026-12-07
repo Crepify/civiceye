@@ -263,7 +263,7 @@ export function Landing() {
                 </div>
                 <h3 className="mt-3 font-serif text-3xl font-black uppercase leading-[.9] tracking-[-.01em] text-[#fff8e7] [text-shadow:2px_2px_0_#ef6b59]">Street<br />Guardian</h3>
                 <p className="mt-4 text-sm font-medium leading-relaxed text-[#fff8e7]/80">Earn a CivicEye badge and an appreciation certificate for verified community action.</p>
-                <button disabled={!missionComplete} onClick={() => { setCertificateOpen(true); setCertificateIssued(false); sound([523, 659, 784, 1046]); }} className="mt-6 w-full border-[3px] border-[#172b44] bg-[#ffd630] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#172b44] shadow-[4px_4px_0_#fff8e7] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#fff8e7] disabled:cursor-not-allowed disabled:translate-y-0 disabled:bg-[#2a3a4a] disabled:text-[#5a6a7a] disabled:shadow-none">{missionComplete ? 'View City Hero Rewards ✦' : `Locked — Complete ${3 - missionProgress} More`}</button>
+                <button disabled={!missionComplete} onClick={() => { setCertificateOpen(true); setCertificateIssued(false); sound([523, 659, 784, 1046]); }} className="mt-6 w-full border-[3px] border-[#172b44] bg-[#ffd630] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#172b44] shadow-[4px_4px_0_#fff8e7] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#fff8e7] disabled:cursor-not-allowed disabled:translate-y-0 disabled:!border-dashed disabled:!border-[#91dcc4] disabled:!bg-[#102b3d] disabled:!text-[#d6e8e1] disabled:shadow-none">{missionComplete ? 'View City Hero Rewards ✦' : `Locked — Complete ${3 - missionProgress} More`}</button>
                 <p className="mt-3 text-[11px] font-bold uppercase tracking-wide text-[#91dcc4]/70">{missionComplete ? 'Ready to claim!' : 'Complete 1 more report to unlock'}</p>
               </div>
             </div>
@@ -322,7 +322,7 @@ export function Landing() {
                 .map((leader: any, i: number) => (
                   <div key={leader.author} className="flex items-center gap-2 border-[3px] border-[#172b44] bg-[#fff8e7] p-2.5 shadow-[3px_3px_0_#ffd630]">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center bg-[#172b44] text-[12px] font-black text-white">{i + 1}</span>
-                    <span className="font-black truncate flex-1 text-[13px]" style={{ color: '#172b44' }}>{leader.author}</span>
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-black text-[#172b44]">{leader.author}</span>
                     <span className="rounded bg-[#172b44] px-2 py-1 text-[11px] font-black text-white">{leader.count} reports</span>
                   </div>
                 ))}
