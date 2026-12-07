@@ -30,6 +30,10 @@ const PUBLIC_ALLOWLIST = new Set([
   'VITE_EMAILJS_PUBLIC_KEY',
   'VITE_SUPABASE_URL',
   'SUPABASE_URL',
+  // Web Push: the VAPID *public* key must ship to browsers (the private key
+  // stays server-only as VAPID_PRIVATE_KEY).
+  'VITE_VAPID_PUBLIC_KEY',
+  'VAPID_PUBLIC_KEY',
 ]);
 const SECRET_NAME = /(KEY|SECRET|TOKEN|PASS(WORD)?|PRIVATE|CREDENTIAL|SERVICE_ROLE)/i;
 // Env vars injected by CI / Vercel / the OS that aren't app secrets or are
