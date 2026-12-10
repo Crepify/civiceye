@@ -190,7 +190,12 @@ function ReportWizard() {
             draft.coordinates,
           );
           update({ analysis: result, category: result.category });
-          if (result.imageQuality && result.imageQuality !== 'clear') {
+          if ((result as { aiUnavailable?: boolean }).aiUnavailable) {
+            toast.warning(
+              'Automatic detection unavailable',
+              'Please choose the category and severity yourself.',
+            );
+          } else if (result.imageQuality && result.imageQuality !== 'clear') {
             toast.warning(
               'Photo may be unclear',
               result.qualityNote ??
@@ -220,7 +225,9 @@ function ReportWizard() {
     try {
       const result = await runImageAnalysis(draft.photo as string, draft.coordinates);
       update({ analysis: result, category: result.category });
-      if (result.imageQuality && result.imageQuality !== 'clear') {
+      if ((result as { aiUnavailable?: boolean }).aiUnavailable) {
+        toast.warning('Automatic detection unavailable', 'Please choose the category and severity yourself.');
+      } else if (result.imageQuality && result.imageQuality !== 'clear') {
         toast.warning(
           'Photo may be unclear',
           result.qualityNote ?? 'The AI suggests retaking the photo for a more accurate detection.',

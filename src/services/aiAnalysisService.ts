@@ -1,6 +1,6 @@
 import type { AnalysisResult, CategoryId, Coordinates, Severity } from '@/types';
 import { CATEGORIES, categoryById } from '@/data/categories';
-import { compressImageForAI, generateMockAnnotatedImage } from '@/utils/image';
+import { compressImageForAI } from '@/utils/image';
 import { analyzePhotoWithRoboflow, hasRoboflowKey, roboflowStatus } from './roboflowService';
 import { analyzeOnDevice, onDeviceEnabled } from './onDeviceService';
 import { analyzeWithHuggingFace, hasHuggingFaceKey } from './huggingfaceService';
@@ -180,21 +180,14 @@ export async function runImageAnalysis(
       const real = await analyzePhotoWithRoboflow(aiPhoto, coordinates);
       let annotatedImage: string | null = (real as any).annotatedImage || null;
       const predictions = (real as any).predictions || [];
-      if (!annotatedImage) {
+      // Only draw boxes from REAL predictions. Never invent outlines.
+      if (!annotatedImage && predictions.length > 0) {
         try {
           const { generateAnnotatedFromPredictions } = await import('@/utils/image');
-          if (predictions.length > 0) {
-            annotatedImage = await generateAnnotatedFromPredictions(photo, predictions, real.category, real.confidence);
-          } else {
-            annotatedImage = await generateMockAnnotatedImage(photo, real.category, real.confidence, real.objects);
-          }
+          annotatedImage = await generateAnnotatedFromPredictions(photo, predictions, real.category, real.confidence);
         } catch (e) {
           console.warn('Failed to generate annotated from predictions', e);
-          try {
-            annotatedImage = await generateMockAnnotatedImage(photo, real.category, real.confidence, real.objects);
-          } catch {
-            annotatedImage = null;
-          }
+          annotatedImage = null;
         }
       }
       return { ...real, photo, annotatedImage };
@@ -211,14 +204,7 @@ export async function runImageAnalysis(
     try {
       const { confident, result } = await analyzeOnDevice(aiPhoto, coordinates);
       if (confident) {
-        let annotatedImage: string | null = (result as any).annotatedImage || null;
-        if (!annotatedImage) {
-          try {
-            annotatedImage = await generateMockAnnotatedImage(photo, result.category, result.confidence, result.objects);
-          } catch {
-            annotatedImage = null;
-          }
-        }
+        const annotatedImage: string | null = (result as any).annotatedImage || null;
         return { ...result, photo, annotatedImage };
       }
       console.warn('[CivicEye] on-device AI not confident — using cloud engines.');
@@ -231,25 +217,27 @@ export async function runImageAnalysis(
   if (hasHuggingFaceKey) {
     try {
       const real = await analyzeWithHuggingFace(aiPhoto, coordinates);
-      let annotatedImage: string | null = (real as any).annotatedImage || null;
-      if (!annotatedImage) {
-        try {
-          annotatedImage = await generateMockAnnotatedImage(photo, real.category, real.confidence, real.objects);
-        } catch {
-          annotatedImage = null;
-        }
-      }
+      const annotatedImage: string | null = (real as any).annotatedImage || null;
       return { ...real, photo, annotatedImage };
     } catch (err) {
       console.warn('[CivicEye] Hugging Face unavailable:', err);
     }
   }
-  const mock = analyzePhoto({ photo, coordinates });
-  let annotatedImage: string | null = null;
-  try {
-    annotatedImage = await generateMockAnnotatedImage(photo, mock.category, mock.confidence, mock.objects);
-  } catch {
-    annotatedImage = null;
-  }
-  return { ...mock, engine: 'mock' as const, annotatedImage };
+  // 4) Every engine failed. Do NOT present a made-up category, confidence or
+  //    outline as an AI result: tell the user and let them pick the category.
+  return {
+    photo,
+    category: 'other' as CategoryId,
+    confidence: 0,
+    severity: 'medium' as Severity,
+    description:
+      'Automatic detection is unavailable right now. Please choose the category and severity yourself.',
+    objects: [],
+    coordinates,
+    timestamp: new Date().toISOString(),
+    tags: [],
+    engine: 'mock' as const,
+    annotatedImage: null,
+    aiUnavailable: true,
+  } as AnalysisOutput;
 }
