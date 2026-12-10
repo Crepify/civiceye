@@ -1,39 +1,51 @@
 /**
- * Compress a photo (data URL) before sending it to an AI vision API.
- * Phone photos are 4–12 MB; the free tiers charge/limit by tokens, and a
- * giant base64 image blows the quota instantly. Downscaling to ~768px and
- * re-encoding as JPEG ~72 keeps quality for detection while shrinking the
- * payload ~10–20x — keeping API calls small and fast.
+ * Prepare a photo for the AI vision API WITHOUT throwing away detail.
+ *
+ * We keep full resolution and a high-quality JPEG (0.95). We only step down
+ * when the payload would exceed the serverless request limit (Vercel caps a
+ * request body at ~4.5 MB, and base64 adds a third), and then we reduce as
+ * little as possible. Re-encoding through a canvas also applies the phone's
+ * EXIF rotation, so the coordinates Roboflow returns match what we display.
  */
+const AI_MAX_BYTES = 3_000_000; // ~4 MB as base64, under the 4.5 MB body cap
+const AI_STEPS: Array<{ maxDim: number; quality: number }> = [
+  { maxDim: Infinity, quality: 0.95 },
+  { maxDim: 3072, quality: 0.92 },
+  { maxDim: 2560, quality: 0.9 },
+  { maxDim: 2048, quality: 0.88 },
+];
 
-const MAX_DIM = 768;
-const JPEG_QUALITY = 0.72;
+/** Approximate decoded size of a data URL's payload, in bytes. */
+function dataUrlBytes(dataUrl: string): number {
+  const comma = dataUrl.indexOf(',');
+  const b64Length = dataUrl.length - (comma + 1);
+  return Math.floor((b64Length * 3) / 4);
+}
 
 export async function compressImageForAI(dataUrl: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => {
-      try {
-        let { width, height } = img;
-        const scale = Math.min(1, MAX_DIM / Math.max(width, height));
-        width = Math.max(1, Math.round(width * scale));
-        height = Math.max(1, Math.round(height * scale));
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Canvas unavailable.');
-        ctx.drawImage(img, 0, 0, width, height);
-
-        resolve(canvas.toDataURL('image/jpeg', JPEG_QUALITY));
-      } catch (e) {
-        reject(e instanceof Error ? e : new Error('Could not compress image.'));
-      }
-    };
-    img.onerror = () => reject(new Error('Could not load image for analysis.'));
-    img.src = dataUrl;
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => reject(new Error('Could not load image for analysis.'));
+    el.src = dataUrl;
   });
+
+  let last = '';
+  for (const step of AI_STEPS) {
+    const scale = Math.min(1, step.maxDim / Math.max(img.width, img.height));
+    const width = Math.max(1, Math.round(img.width * scale));
+    const height = Math.max(1, Math.round(img.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas unavailable.');
+    ctx.drawImage(img, 0, 0, width, height);
+    last = canvas.toDataURL('image/jpeg', step.quality);
+    if (dataUrlBytes(last) <= AI_MAX_BYTES) return last;
+  }
+  // Even the smallest step is over the limit (extremely large photo): send it anyway.
+  return last;
 }
 
 /**
