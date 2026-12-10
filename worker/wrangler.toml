@@ -1,0 +1,13 @@
+# CivicEye — Roboflow proxy Worker.
+# Deploy from the worker/ folder only:  cd worker && npx wrangler deploy
+# Secrets (never put these in this file):
+#   npx wrangler secret put ROBOFLOW_API_KEY
+#   npx wrangler secret put SUPABASE_ANON_KEY
+name = "roboflow-proxy"
+main = "roboflow-proxy.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Public project URL (safe to commit).
+SUPABASE_URL = "https://vlflugqgcquwuytvgxjd.supabase.co"
+ALLOWED_ORIGINS = "https://civiceye.co.in,https://www.civiceye.co.in,http://localhost:5173,http://localhost:4173"
