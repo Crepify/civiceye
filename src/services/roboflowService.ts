@@ -455,7 +455,9 @@ async function runRoboflowInference(photo: string): Promise<RoboflowInference> {
     const roots = outputs.length > 0 ? outputs : [data];
     for (const entry of roots) {
       predictions = predictions.concat(extractPredictions(entry));
-      annotatedImage = annotatedImage ?? extractAnnotatedImage(entry);
+      // Prefer the workflow's named annotated output, then any base64 image.
+      const named = (entry as { output_image?: unknown })?.output_image;
+      annotatedImage = annotatedImage ?? extractAnnotatedImage(named) ?? extractAnnotatedImage(entry);
     }
   } else {
     data = await callProxy({ image: match[1], model: MODEL });

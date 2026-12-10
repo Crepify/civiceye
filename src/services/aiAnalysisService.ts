@@ -184,7 +184,9 @@ export async function runImageAnalysis(
       if (!annotatedImage && predictions.length > 0) {
         try {
           const { generateAnnotatedFromPredictions } = await import('@/utils/image');
-          annotatedImage = await generateAnnotatedFromPredictions(photo, predictions, real.category, real.confidence);
+          // Predictions are in the coordinates of the image Roboflow analysed
+          // (aiPhoto), so draw on that same image, not the full-size original.
+          annotatedImage = await generateAnnotatedFromPredictions(aiPhoto, predictions, real.category, real.confidence);
         } catch (e) {
           console.warn('Failed to generate annotated from predictions', e);
           annotatedImage = null;

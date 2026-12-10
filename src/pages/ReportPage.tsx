@@ -929,7 +929,8 @@ function AnalysisResultCard({
   const { isAmrita } = useBrand();
   const availableCategories = getAvailableCategories(isAmrita);
   const confidencePct = Math.round(analysis.confidence * 100);
-  const [showAnnotated, setShowAnnotated] = useState(false);
+  // Show the AI-annotated photo by default when one exists; "Original" stays one click away.
+  const [showAnnotated, setShowAnnotated] = useState(true);
   const canShowAnnotated = Boolean(analysis.annotatedImage);
   return (
     <div className="space-y-4">
