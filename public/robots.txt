@@ -1,7 +1,10 @@
 # CivicEye Bengaluru — https://civiceye.co.in
+# Public pages are open to every crawler, including AI search and answer engines.
+# Signed-in and internal areas are kept out of every crawler.
+
+
 User-agent: *
 Allow: /
-# Signed-in / personal areas and internal tooling — nothing useful to index.
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/
@@ -15,5 +18,194 @@ Disallow: /amrita/dashboard
 Disallow: /*?session=
 Disallow: /*?watchLat=
 
-# Answer engines: a plain-text summary lives at /llms.txt and /llms-full.txt
+# OpenAI (ChatGPT search and answers)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Anthropic (Claude)
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Perplexity
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Google (Gemini training control; Googlebot also feeds AI Overviews)
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Apple Intelligence / Siri
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Microsoft Bing / Copilot
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Common Crawl (feeds many LLM training sets)
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
+Disallow: /account
+Disallow: /debug
+Disallow: /dashboard
+Disallow: /login
+Disallow: /auth/
+Disallow: /reset
+Disallow: /amrita/dashboard
+Disallow: /*?session=
+Disallow: /*?watchLat=
+
+# Plain-text summaries for answer engines
+# https://civiceye.co.in/llms.txt (short guide)
+# https://civiceye.co.in/llms-full.txt (full detail)
 Sitemap: https://civiceye.co.in/sitemap.xml
