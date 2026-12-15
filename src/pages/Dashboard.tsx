@@ -540,7 +540,7 @@ export function Dashboard() {
           subtitle={isAmrita ? "Campus map with buildings and floor plans" : "Click a pin to inspect a report"}
           className="lg:col-span-2"
         >
-          <div className={isAmrita ? "h-[520px] min-h-[520px] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/10" : "h-[420px] min-h-[420px] w-full overflow-hidden border border-[#263850] shadow-sm"}>
+          <div className={isAmrita ? "h-[520px] min-h-[520px] w-full overflow-hidden rounded-xl border border-slate-200 dark:border-white/10" : "h-[420px] min-h-[420px] w-full overflow-hidden border border-[#3B5030] shadow-sm"}>
             {isAmrita ? (
               <AmritaCampusMap reports={scopedReports} selectedId={selectedId} onSelect={setSelectedId} className="h-full w-full rounded-none border-0" />
             ) : (

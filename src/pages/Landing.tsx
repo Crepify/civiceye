@@ -32,18 +32,18 @@ const creators = [
 const mission =
   'Our team of four built CivicEye to solve a specific problem: urban hazards are frequently ignored until they cause harm. CivicEye is a reporting platform that allows citizens across India to document and track infrastructure failures like potholes and broken streetlights. Beyond infrastructure, we prioritize personal security. CivicEye exists to give citizens a practical tool to improve their surroundings and ensure their safety.';
 
-const INK = '#263850';
-const MUTED = '#536B80';
-const SOFT = '#9DB2BE';
-const PALE = '#DDE5ED';
+const INK = '#3B5030';
+const MUTED = '#3B5030';
+const SOFT = '#6E8C57';
+const PALE = '#FBF6DC';
 
-const sectionTitle = 'text-3xl font-bold tracking-tight text-[#263850] sm:text-4xl';
-const eyebrow = 'text-xs font-semibold uppercase tracking-[.14em] text-[#536B80]';
-const card = 'rounded-2xl border border-[#9DB2BE]/50 bg-[#F5F8FA] shadow-sm';
+const sectionTitle = 'text-3xl font-bold tracking-tight text-[#3B5030] sm:text-4xl';
+const eyebrow = 'text-xs font-semibold uppercase tracking-[.14em] text-[#3B5030]';
+const card = 'rounded-2xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm';
 const primaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#263850] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#334A63] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9DB2BE]';
+  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#3B5030] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3B5030] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E8C57]';
 const secondaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-[#9DB2BE] bg-[#F5F8FA] px-5 py-3 text-sm font-semibold text-[#263850] transition hover:bg-[#F5F8FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9DB2BE]';
+  'inline-flex items-center justify-center gap-2 rounded-xl border border-[#6E8C57] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#3B5030] transition hover:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E8C57]';
 
 /** CivicEye landing page — clean, professional civic-reporting homepage. Keeps routes and live report data intact. */
 export function Landing() {
@@ -138,11 +138,11 @@ export function Landing() {
   };
 
   return (
-    <div className="overflow-hidden bg-[#DDE5ED] text-[#263850]">
+    <div className="overflow-hidden bg-[#FBF6DC] text-[#3B5030]">
       {pastHero ? (
         <Link
           to="/about#creators"
-          className="fixed left-3 top-[calc(var(--nav-height)+.5rem)] z-[55] inline-flex items-center gap-2 rounded-full bg-[#263850] px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:bg-[#334A63] sm:left-5"
+          className="fixed left-3 top-[calc(var(--nav-height)+.5rem)] z-[55] inline-flex items-center gap-2 rounded-full bg-[#3B5030] px-4 py-2 text-xs font-semibold text-white shadow-md transition hover:bg-[#3B5030] sm:left-5"
         >
           <Users className="h-4 w-4" strokeWidth={2.25} />
           <span>About us</span>
@@ -154,34 +154,34 @@ export function Landing() {
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className={eyebrow}>Civic reporting for Bengaluru</p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#263850] sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#3B5030] sm:text-5xl lg:text-6xl">
               Your street.<br />
-              <span className="text-[#536B80]">Your report.</span><br />
+              <span className="text-[#3B5030]">Your report.</span><br />
               Resolved together.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#536B80] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#3B5030] sm:text-lg">
               CivicEye turns everyday city problems into clear, trackable reports. Citizens report, neighbours verify, and authorities respond.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link to="/report" className={primaryBtn}>Report an issue</Link>
               <Link to="/map" className={secondaryBtn}><MapPin className="h-4 w-4" /> Explore the map</Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#536B80]">
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#3B5030]">
               {['Free for citizens', 'Verified by neighbours', 'Shared with authorities'].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#DDE5ED] text-[#263850]"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#FBF6DC] text-[#3B5030]"><Check className="h-3 w-3" strokeWidth={3} /></span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative overflow-hidden rounded-3xl border border-[#9DB2BE]/50 bg-[#263850] shadow-xl">
+          <div className="relative overflow-hidden rounded-3xl border border-[#6E8C57]/50 bg-[#3B5030] shadow-xl">
             <img
               src="/comic-assets/civiceye-talking-characters.gif"
               alt="Ravi and Meera discussing a civic issue"
               className="aspect-video w-full object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-[#263850]/85 px-5 py-3 text-sm font-medium text-[#DDE5ED]">
+            <div className="absolute inset-x-0 bottom-0 bg-[#3B5030]/85 px-5 py-3 text-sm font-medium text-[#FBF6DC]">
               Ravi and Meera — reporting a street issue, step by step
             </div>
           </div>
@@ -189,33 +189,33 @@ export function Landing() {
       </section>
 
       {/* Founders / about */}
-      <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#9DB2BE]/50 py-16 sm:py-20">
+      <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#6E8C57]/50 py-16 sm:py-20">
         <div className="section-pad">
           <p className={eyebrow}>About us</p>
           <h2 id="about-us-title" className={`mt-3 ${sectionTitle}`}>Built by four founders for one city.</h2>
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#536B80] sm:text-lg">{mission}</p>
+          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#3B5030] sm:text-lg">{mission}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-xl bg-[#DDE5ED] px-4 py-2.5 text-xs font-semibold text-[#263850]">
+            <span className="inline-flex items-center gap-2 rounded-xl bg-[#FBF6DC] px-4 py-2.5 text-xs font-semibold text-[#3B5030]">
               <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women — alerts local law enforcement
             </span>
             <Link to="/about#creators" className={secondaryBtn}><Users className="h-4 w-4" /> Meet the founders</Link>
             <Link to="/contact" className={secondaryBtn}>Talk to the team</Link>
           </div>
-          <p className="mt-10 text-xs font-semibold uppercase tracking-[.14em] text-[#536B80]">The four founders of CivicEye</p>
+          <p className="mt-10 text-xs font-semibold uppercase tracking-[.14em] text-[#3B5030]">The four founders of CivicEye</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {creators.map(([badge, name, role]) => (
               <li key={name}>
                 <Link to="/about#creators" className={`${card} flex h-full items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-md`}>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DDE5ED] text-sm font-bold text-[#263850]">{badge}</span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FBF6DC] text-sm font-bold text-[#3B5030]">{badge}</span>
                   <span className="min-w-0">
-                    <span className="block text-base font-semibold text-[#263850]">{name}</span>
-                    <span className="mt-1 block text-xs text-[#536B80]">{role}</span>
+                    <span className="block text-base font-semibold text-[#3B5030]">{name}</span>
+                    <span className="mt-1 block text-xs text-[#3B5030]">{role}</span>
                   </span>
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="mt-8 text-lg font-semibold text-[#263850]">Alert today, alive tomorrow.</p>
+          <p className="mt-8 text-lg font-semibold text-[#3B5030]">Alert today, alive tomorrow.</p>
         </div>
       </section>
 
@@ -223,48 +223,48 @@ export function Landing() {
       <section className="section-pad py-14 sm:py-16">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Fixed issues</p>
-            <p className="mt-3 text-4xl font-bold text-[#263850]">{stats.resolved}</p>
-            <p className="mt-2 text-sm text-[#536B80]">Resolved and verified with before/after proof.</p>
-            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#DDE5ED]">
-              <div className="h-full rounded-full bg-[#263850]" style={{ width: `${Math.min(100, (stats.resolved / Math.max(1, stats.total)) * 100)}%` }} />
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Fixed issues</p>
+            <p className="mt-3 text-4xl font-bold text-[#3B5030]">{stats.resolved}</p>
+            <p className="mt-2 text-sm text-[#3B5030]">Resolved and verified with before/after proof.</p>
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#FBF6DC]">
+              <div className="h-full rounded-full bg-[#3B5030]" style={{ width: `${Math.min(100, (stats.resolved / Math.max(1, stats.total)) * 100)}%` }} />
             </div>
           </div>
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Pending issues</p>
-            <p className="mt-3 text-4xl font-bold text-[#263850]">{pendingCount}</p>
-            <p className="mt-2 text-sm text-[#536B80]">Awaiting community verification.</p>
-            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#DDE5ED]">
-              <div className="h-full rounded-full bg-[#9DB2BE]" style={{ width: `${Math.min(100, (pendingCount / Math.max(1, stats.total)) * 100)}%` }} />
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Pending issues</p>
+            <p className="mt-3 text-4xl font-bold text-[#3B5030]">{pendingCount}</p>
+            <p className="mt-2 text-sm text-[#3B5030]">Awaiting community verification.</p>
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#FBF6DC]">
+              <div className="h-full rounded-full bg-[#6E8C57]" style={{ width: `${Math.min(100, (pendingCount / Math.max(1, stats.total)) * 100)}%` }} />
             </div>
           </div>
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Escalated</p>
-            <p className="mt-3 text-4xl font-bold text-[#263850]">{escalatedCount}</p>
-            <p className="mt-2 text-sm text-[#536B80]">SLA breached and auto-escalated.</p>
-            <ul className="mt-5 space-y-2 text-sm text-[#263850]">
-              <li className="flex justify-between border-b border-[#9DB2BE]/50 pb-2"><span>Critical</span><span className="font-semibold">24h</span></li>
-              <li className="flex justify-between border-b border-[#9DB2BE]/50 pb-2"><span>High</span><span className="font-semibold">48h</span></li>
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Escalated</p>
+            <p className="mt-3 text-4xl font-bold text-[#3B5030]">{escalatedCount}</p>
+            <p className="mt-2 text-sm text-[#3B5030]">SLA breached and auto-escalated.</p>
+            <ul className="mt-5 space-y-2 text-sm text-[#3B5030]">
+              <li className="flex justify-between border-b border-[#6E8C57]/50 pb-2"><span>Critical</span><span className="font-semibold">24h</span></li>
+              <li className="flex justify-between border-b border-[#6E8C57]/50 pb-2"><span>High</span><span className="font-semibold">48h</span></li>
               <li className="flex justify-between"><span>Medium</span><span className="font-semibold">7d</span></li>
             </ul>
           </div>
-          <div className="rounded-2xl bg-[#263850] p-6 text-white shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#9DB2BE]">Top reporters</p>
+          <div className="rounded-2xl bg-[#3B5030] p-6 text-white shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Top reporters</p>
             <ul className="mt-4 space-y-3">
               {leaders.length === 0 ? (
-                <li className="text-sm text-[#9DB2BE]">No reports yet this period.</li>
+                <li className="text-sm text-[#6E8C57]">No reports yet this period.</li>
               ) : leaders.map((leader, i) => (
                 <li key={leader.author} className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#9DB2BE] text-xs font-bold text-[#263850]">{i + 1}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6E8C57] text-xs font-bold text-[#3B5030]">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{leader.author}</span>
-                  <span className="text-xs text-[#DDE5ED]">{leader.count} reports</span>
+                  <span className="text-xs text-[#FBF6DC]">{leader.count} reports</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-xs text-[#9DB2BE]">Report 3 issues to earn a Street Guardian certificate.</p>
+            <p className="mt-5 text-xs text-[#6E8C57]">Report 3 issues to earn a Street Guardian certificate.</p>
           </div>
         </div>
-        <p className="mt-6 text-sm text-[#536B80]">{stats.verified} reports verified so far.</p>
+        <p className="mt-6 text-sm text-[#3B5030]">{stats.verified} reports verified so far.</p>
       </section>
 
       {/* How it works */}
@@ -274,27 +274,27 @@ export function Landing() {
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(([number, title, text]) => (
             <li key={title} className={`${card} min-h-48 p-5`}>
-              <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#DDE5ED] px-2 text-xs font-bold text-[#263850]">{number}</span>
-              <h3 className="mt-4 text-lg font-semibold text-[#263850]">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#536B80]">{text}</p>
+              <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#FBF6DC] px-2 text-xs font-bold text-[#3B5030]">{number}</span>
+              <h3 className="mt-4 text-lg font-semibold text-[#3B5030]">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#3B5030]">{text}</p>
             </li>
           ))}
         </ol>
       </section>
 
       {/* Features */}
-      <section className="border-y border-[#9DB2BE]/50 py-14 sm:py-20">
+      <section className="border-y border-[#6E8C57]/50 py-14 sm:py-20">
         <div className="section-pad">
           <p className={eyebrow}>Features</p>
           <h2 className={`mt-3 ${sectionTitle}`}>A complete civic toolkit</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {features.map(({ icon: Icon, title, text }) => (
               <article key={title} className={`${card} p-7 transition hover:-translate-y-0.5 hover:shadow-md`}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DDE5ED] text-[#263850]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FBF6DC] text-[#3B5030]">
                   <Icon className="h-5 w-5" strokeWidth={2} />
                 </span>
-                <h3 className="mt-6 text-xl font-semibold text-[#263850]">{title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#536B80]">{text}</p>
+                <h3 className="mt-6 text-xl font-semibold text-[#3B5030]">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#3B5030]">{text}</p>
               </article>
             ))}
           </div>
@@ -303,16 +303,16 @@ export function Landing() {
 
       {/* Live map */}
       <section className="section-pad py-14 sm:py-20">
-        <div className="grid overflow-hidden rounded-3xl border border-[#9DB2BE]/50 bg-[#F5F8FA] shadow-sm lg:grid-cols-[1.1fr_.9fr]">
+        <div className="grid overflow-hidden rounded-3xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm lg:grid-cols-[1.1fr_.9fr]">
           <div className="p-8 sm:p-12">
             <p className={eyebrow}>Live map</p>
-            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#263850] sm:text-4xl">See the danger before you hit it.</h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#536B80]">
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#3B5030] sm:text-4xl">See the danger before you hit it.</h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3B5030]">
               Heatmaps, filters, and severity pins help people choose safer routes and show authorities where action is needed first.
             </p>
             <Link to="/map" className={`${primaryBtn} mt-8`}><MapPin className="h-4 w-4" /> Open interactive map</Link>
           </div>
-          <div className="relative min-h-64 border-t border-[#9DB2BE]/50 bg-[#DDE5ED] lg:border-l lg:border-t-0">
+          <div className="relative min-h-64 border-t border-[#6E8C57]/50 bg-[#FBF6DC] lg:border-l lg:border-t-0">
             <iframe
               title="Live Bengaluru map"
               loading="lazy"
@@ -325,37 +325,37 @@ export function Landing() {
 
       {/* Civic hero missions */}
       <section className="section-pad pb-16 sm:pb-24">
-        <div className="rounded-3xl bg-[#263850] p-6 text-white shadow-lg sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#9DB2BE]">Civic hero missions</p>
+        <div className="rounded-3xl bg-[#3B5030] p-6 text-white shadow-lg sm:p-10">
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#6E8C57]">Civic hero missions</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
             <div>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Your next city mission.</h2>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#DDE5ED]/90">
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#FBF6DC]/90">
                 Confirm three neighbourhood reports and help a real civic issue get resolved.
               </p>
               <div className="mt-6 rounded-2xl bg-white/10 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#9DB2BE]">Mission — Light up the block</p>
+                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Mission — Light up the block</p>
                 <p className="mt-2 text-xl font-semibold">Progress: {missionProgress} / 3</p>
                 <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/20">
-                  <div className="h-full rounded-full bg-[#9DB2BE]" style={{ width: `${(missionProgress / 3) * 100}%` }} />
+                  <div className="h-full rounded-full bg-[#6E8C57]" style={{ width: `${(missionProgress / 3) * 100}%` }} />
                 </div>
-                <p className="mt-3 text-xs text-[#DDE5ED]/80">{missionProgress} of 3 confirmed{missionComplete ? '. Complete!' : ' — keep going.'}</p>
+                <p className="mt-3 text-xs text-[#FBF6DC]/80">{missionProgress} of 3 confirmed{missionComplete ? '. Complete!' : ' — keep going.'}</p>
               </div>
             </div>
-            <div className="flex flex-col justify-between rounded-2xl bg-[#F5F8FA] p-6 text-[#263850]">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#FFFFFF] p-6 text-[#3B5030]">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Reward at 3 / 3</p>
+                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Reward at 3 / 3</p>
                 <h3 className="mt-3 text-2xl font-bold">Street Guardian</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#536B80]">A personalised appreciation certificate for verified civic action.</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#3B5030]">A personalised appreciation certificate for verified civic action.</p>
               </div>
               <button
                 disabled={!missionComplete}
                 onClick={() => { setCertificateOpen(true); setCertificateIssued(false); }}
-                className="mt-6 w-full rounded-xl bg-[#263850] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#334A63] disabled:cursor-not-allowed disabled:bg-[#DDE5ED] disabled:text-[#536B80]"
+                className="mt-6 w-full rounded-xl bg-[#3B5030] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#3B5030] disabled:cursor-not-allowed disabled:bg-[#FBF6DC] disabled:text-[#3B5030]"
               >
                 {missionComplete ? 'View City Hero rewards' : `Locked — complete ${3 - missionProgress} more`}
               </button>
-              <p className="mt-3 text-xs text-[#536B80]">{missionComplete ? 'Ready to claim.' : 'Complete one more report to unlock.'}</p>
+              <p className="mt-3 text-xs text-[#3B5030]">{missionComplete ? 'Ready to claim.' : 'Complete one more report to unlock.'}</p>
             </div>
           </div>
         </div>
@@ -367,18 +367,18 @@ export function Landing() {
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {(seoConfig.publicRoutes.find((r) => r.path === '/')?.faq ?? []).map((f) => (
             <details key={f.q} className={`${card} group p-5`}>
-              <summary className="cursor-pointer list-none font-semibold text-[#263850]">{f.q}</summary>
-              <p className="mt-3 text-sm leading-relaxed text-[#536B80]">{f.a}</p>
+              <summary className="cursor-pointer list-none font-semibold text-[#3B5030]">{f.q}</summary>
+              <p className="mt-3 text-sm leading-relaxed text-[#3B5030]">{f.a}</p>
             </details>
           ))}
         </div>
-        <p className="mt-8 text-sm text-[#536B80]">
+        <p className="mt-8 text-sm text-[#3B5030]">
           BBMP website down?{' '}
-          <Link to="/how-to-report-pothole-bengaluru" className="font-medium text-[#263850] underline underline-offset-4">
+          <Link to="/how-to-report-pothole-bengaluru" className="font-medium text-[#3B5030] underline underline-offset-4">
             Read the 60-second pothole reporting guide
           </Link>{' '}
           or see all{' '}
-          <Link to="/helplines" className="font-medium text-[#263850] underline underline-offset-4">
+          <Link to="/helplines" className="font-medium text-[#3B5030] underline underline-offset-4">
             Bengaluru civic helplines
           </Link>
           .
@@ -390,24 +390,24 @@ export function Landing() {
         onClick={() => setPromoOpen(true)}
         aria-label="Watch the CivicEye story"
         title="Watch the CivicEye story"
-        className={`fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#263850] font-semibold text-white shadow-lg transition hover:bg-[#334A63] ${pastHero ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-xs'}`}
+        className={`fixed bottom-6 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#3B5030] font-semibold text-white shadow-lg transition hover:bg-[#3B5030] ${pastHero ? 'px-3 py-2 text-xs' : 'px-4 py-2.5 text-xs'}`}
       >
         {pastHero ? 'Story' : 'Watch the CivicEye story'}
       </button>
 
       {certificateOpen ? (
-        <div role="dialog" aria-label="City Hero certificate" className="fixed inset-0 z-[95] grid place-items-center bg-[#263850]/70 p-5" onClick={() => setCertificateOpen(false)}>
-          <div className="w-full max-w-2xl rounded-2xl bg-[#F5F8FA] p-6 shadow-2xl sm:p-10" onClick={(e) => e.stopPropagation()}>
+        <div role="dialog" aria-label="City Hero certificate" className="fixed inset-0 z-[95] grid place-items-center bg-[#3B5030]/70 p-5" onClick={() => setCertificateOpen(false)}>
+          <div className="w-full max-w-2xl rounded-2xl bg-[#FFFFFF] p-6 shadow-2xl sm:p-10" onClick={(e) => e.stopPropagation()}>
             {!certificateIssued ? (
               <>
                 <p className={eyebrow}>City Hero certificate</p>
-                <h2 className="mt-3 text-3xl font-bold text-[#263850]">Tell us who helped the block.</h2>
-                <p className="mt-3 text-sm text-[#536B80]">Enter your name and neighbourhood to create your Street Guardian appreciation certificate.</p>
-                <label className="mt-6 block text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">
+                <h2 className="mt-3 text-3xl font-bold text-[#3B5030]">Tell us who helped the block.</h2>
+                <p className="mt-3 text-sm text-[#3B5030]">Enter your name and neighbourhood to create your Street Guardian appreciation certificate.</p>
+                <label className="mt-6 block text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">
                   Your name
                   <input value={certificateName} onChange={(e) => setCertificateName(e.target.value)} className="input-base mt-2 w-full" placeholder="Your name" />
                 </label>
-                <label className="mt-4 block text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">
+                <label className="mt-4 block text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">
                   Your place / ward
                   <input value={certificatePlace} onChange={(e) => setCertificatePlace(e.target.value)} className="input-base mt-2 w-full" placeholder="Example: Koramangala, Bengaluru" />
                 </label>
@@ -422,10 +422,10 @@ export function Landing() {
             ) : (
               <div className="text-center">
                 <p className={eyebrow}>CivicEye City Hero certificate</p>
-                <h2 className="mt-4 text-4xl font-bold text-[#263850]">Street Guardian</h2>
-                <p className="mt-6 text-2xl font-semibold text-[#263850]">{certificateName}</p>
-                <p className="mt-3 text-sm text-[#536B80]">is recognised for verified civic action in <strong className="text-[#263850]">{certificatePlace}</strong></p>
-                {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 rounded-lg border border-[#9DB2BE]/50 shadow-sm" /> : null}
+                <h2 className="mt-4 text-4xl font-bold text-[#3B5030]">Street Guardian</h2>
+                <p className="mt-6 text-2xl font-semibold text-[#3B5030]">{certificateName}</p>
+                <p className="mt-3 text-sm text-[#3B5030]">is recognised for verified civic action in <strong className="text-[#3B5030]">{certificatePlace}</strong></p>
+                {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 rounded-lg border border-[#6E8C57]/50 shadow-sm" /> : null}
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <a href={certificateImage || '#'} download={`CivicEye-Street-Guardian-${certificateName || 'Certificate'}.jpg`} className={primaryBtn}>Download JPG</a>
                   <a href={certificateImage || '#'} target="_blank" rel="noopener" className={secondaryBtn}>Open JPG</a>
@@ -439,11 +439,11 @@ export function Landing() {
       ) : null}
 
       {promoOpen ? (
-        <div role="dialog" aria-label="CivicEye story" className="fixed inset-0 z-[95] grid place-items-center bg-[#263850]/80 p-5" onClick={() => setPromoOpen(false)}>
-          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-[#263850] shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setPromoOpen(false)} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-xl font-semibold text-[#263850] shadow">×</button>
+        <div role="dialog" aria-label="CivicEye story" className="fixed inset-0 z-[95] grid place-items-center bg-[#3B5030]/80 p-5" onClick={() => setPromoOpen(false)}>
+          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-[#3B5030] shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setPromoOpen(false)} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#FFFFFF] text-xl font-semibold text-[#3B5030] shadow">×</button>
             <img src="/comic-assets/civiceye-talking-characters.gif" alt="Animated CivicEye awareness story" className="aspect-video w-full object-cover" />
-            <div className="absolute bottom-6 left-6 rounded-xl bg-white/95 px-5 py-3 text-xl font-semibold text-[#263850] shadow sm:text-2xl">See it. Speak up.</div>
+            <div className="absolute bottom-6 left-6 rounded-xl bg-white/95 px-5 py-3 text-xl font-semibold text-[#3B5030] shadow sm:text-2xl">See it. Speak up.</div>
           </div>
         </div>
       ) : null}
