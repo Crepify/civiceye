@@ -300,7 +300,7 @@ export function AIChatbot() {
             style={{ height: 'calc(100dvh - 16px)', paddingBottom: 'env(safe-area-inset-bottom, 0)' }}
           >
             <ChatHeader config={config} onClose={() => setOpen(false)} />
-            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} />
+            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} formatted={!isAmrita} />
             <Composer config={config} input={input} setInput={setInput} send={send} sending={sending} theme={theme} />
           </motion.div>
 
@@ -316,7 +316,7 @@ export function AIChatbot() {
             )}
           >
             <ChatHeader config={config} onClose={() => setOpen(false)} />
-            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} />
+            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} formatted={!isAmrita} />
             <Composer config={config} input={input} setInput={setInput} send={send} sending={sending} theme={theme} />
           </motion.div>
         </motion.div>
@@ -366,7 +366,52 @@ function ChatHeader({ config, onClose }: { config: ChatConfig; onClose: () => vo
   );
 }
 
-function MessageList({ messages, bottomRef, theme }: { messages: Message[]; bottomRef: React.RefObject<HTMLDivElement>; theme: { surface: string; assistantIcon: string } }) {
+/** Light markdown for CivicEye replies: headings, **bold**, `code`, lists, paragraphs. No HTML is injected. */
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>;
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={i} className="rounded bg-slate-200/70 px-1 py-0.5 text-[12px] dark:bg-white/10">{part.slice(1, -1)}</code>;
+    return <span key={i}>{part}</span>;
+  });
+}
+
+function ChatMarkdown({ text }: { text: string }) {
+  // The model sometimes runs headings and list items into one line; restore the breaks first.
+  const normalized = text
+    .replace(/\s*(#{1,4}\s)/g, '\n$1')
+    .replace(/\s+(\d+\.\s)/g, '\n$1')
+    .replace(/\s+([-*•]\s)/g, '\n$1');
+  const blocks: React.ReactNode[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  const flush = () => {
+    if (!list) return;
+    const items = list.items.map((item, i) => <li key={i}>{renderInline(item)}</li>);
+    blocks.push(list.ordered
+      ? <ol key={blocks.length} className="my-1.5 ml-5 list-decimal space-y-1">{items}</ol>
+      : <ul key={blocks.length} className="my-1.5 ml-5 list-disc space-y-1">{items}</ul>);
+    list = null;
+  };
+  for (const raw of normalized.split('\n')) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    const heading = line.match(/^#{1,4}\s+(.*)$/);
+    const ordered = line.match(/^\d+\.\s+(.*)$/);
+    const bullet = line.match(/^[-*•]\s+(.*)$/);
+    if (heading) { flush(); blocks.push(<p key={blocks.length} className="mt-2 font-bold">{renderInline(heading[1])}</p>); continue; }
+    if (ordered || bullet) {
+      const isOrdered = Boolean(ordered);
+      if (!list || list.ordered !== isOrdered) { flush(); list = { ordered: isOrdered, items: [] }; }
+      list.items.push((ordered ?? bullet)![1]);
+      continue;
+    }
+    flush();
+    blocks.push(<p key={blocks.length} className="my-1">{renderInline(line)}</p>);
+  }
+  flush();
+  return <>{blocks}</>;
+}
+
+function MessageList({ messages, bottomRef, theme, formatted }: { messages: Message[]; bottomRef: React.RefObject<HTMLDivElement>; theme: { surface: string; assistantIcon: string }; formatted: boolean }) {
   return (
     <div className={cn('flex-1 overflow-y-auto overscroll-contain p-3', theme.surface)}>
       <div className="space-y-3">
@@ -378,7 +423,7 @@ function MessageList({ messages, bottomRef, theme }: { messages: Message[]; bott
               </div>
             ) : null}
             <div className={cn('max-w-[80%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-sm', message.role === 'user' ? 'rounded-br-md bg-slate-900 text-white' : 'rounded-bl-md bg-white text-slate-800 dark:bg-white/10 dark:text-slate-100')}>
-              {message.text}
+              {message.role === 'assistant' && formatted ? <ChatMarkdown text={message.text} /> : message.text}
             </div>
           </div>
         ))}
