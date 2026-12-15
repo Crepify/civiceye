@@ -39,11 +39,11 @@ const PALE = '#DDE5ED';
 
 const sectionTitle = 'text-3xl font-bold tracking-tight text-[#263850] sm:text-4xl';
 const eyebrow = 'text-xs font-semibold uppercase tracking-[.14em] text-[#536B80]';
-const card = 'rounded-2xl border border-[#536B80]/30 bg-[#DDE5ED] shadow-sm';
+const card = 'rounded-2xl border border-[#9DB2BE]/50 bg-[#F5F8FA] shadow-sm';
 const primaryBtn =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-[#263850] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#334A63] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9DB2BE]';
 const secondaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-[#9DB2BE] bg-[#DDE5ED] px-5 py-3 text-sm font-semibold text-[#263850] transition hover:bg-[#DDE5ED] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9DB2BE]';
+  'inline-flex items-center justify-center gap-2 rounded-xl border border-[#9DB2BE] bg-[#F5F8FA] px-5 py-3 text-sm font-semibold text-[#263850] transition hover:bg-[#F5F8FA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9DB2BE]';
 
 /** CivicEye landing page — clean, professional civic-reporting homepage. Keeps routes and live report data intact. */
 export function Landing() {
@@ -138,7 +138,7 @@ export function Landing() {
   };
 
   return (
-    <div className="overflow-hidden bg-[#9DB2BE] text-[#263850]">
+    <div className="overflow-hidden bg-[#DDE5ED] text-[#263850]">
       {pastHero ? (
         <Link
           to="/about#creators"
@@ -169,13 +169,13 @@ export function Landing() {
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#536B80]">
               {['Free for citizens', 'Verified by neighbours', 'Shared with authorities'].map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#9DB2BE]/60 text-[#263850]"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#DDE5ED] text-[#263850]"><Check className="h-3 w-3" strokeWidth={3} /></span>
                   {item}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative overflow-hidden rounded-3xl border border-[#536B80]/30 bg-[#263850] shadow-xl">
+          <div className="relative overflow-hidden rounded-3xl border border-[#9DB2BE]/50 bg-[#263850] shadow-xl">
             <img
               src="/comic-assets/civiceye-talking-characters.gif"
               alt="Ravi and Meera discussing a civic issue"
@@ -189,13 +189,13 @@ export function Landing() {
       </section>
 
       {/* Founders / about */}
-      <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#536B80]/30 py-16 sm:py-20">
+      <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#9DB2BE]/50 py-16 sm:py-20">
         <div className="section-pad">
           <p className={eyebrow}>About us</p>
           <h2 id="about-us-title" className={`mt-3 ${sectionTitle}`}>Built by four founders for one city.</h2>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#536B80] sm:text-lg">{mission}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-xl bg-[#9DB2BE]/60 px-4 py-2.5 text-xs font-semibold text-[#263850]">
+            <span className="inline-flex items-center gap-2 rounded-xl bg-[#DDE5ED] px-4 py-2.5 text-xs font-semibold text-[#263850]">
               <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women — alerts local law enforcement
             </span>
             <Link to="/about#creators" className={secondaryBtn}><Users className="h-4 w-4" /> Meet the founders</Link>
@@ -206,7 +206,7 @@ export function Landing() {
             {creators.map(([badge, name, role]) => (
               <li key={name}>
                 <Link to="/about#creators" className={`${card} flex h-full items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-md`}>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#9DB2BE]/60 text-sm font-bold text-[#263850]">{badge}</span>
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#DDE5ED] text-sm font-bold text-[#263850]">{badge}</span>
                   <span className="min-w-0">
                     <span className="block text-base font-semibold text-[#263850]">{name}</span>
                     <span className="mt-1 block text-xs text-[#536B80]">{role}</span>
@@ -226,7 +226,7 @@ export function Landing() {
             <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Fixed issues</p>
             <p className="mt-3 text-4xl font-bold text-[#263850]">{stats.resolved}</p>
             <p className="mt-2 text-sm text-[#536B80]">Resolved and verified with before/after proof.</p>
-            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#9DB2BE]/60">
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#DDE5ED]">
               <div className="h-full rounded-full bg-[#263850]" style={{ width: `${Math.min(100, (stats.resolved / Math.max(1, stats.total)) * 100)}%` }} />
             </div>
           </div>
@@ -234,7 +234,7 @@ export function Landing() {
             <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Pending issues</p>
             <p className="mt-3 text-4xl font-bold text-[#263850]">{pendingCount}</p>
             <p className="mt-2 text-sm text-[#536B80]">Awaiting community verification.</p>
-            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#9DB2BE]/60">
+            <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#DDE5ED]">
               <div className="h-full rounded-full bg-[#9DB2BE]" style={{ width: `${Math.min(100, (pendingCount / Math.max(1, stats.total)) * 100)}%` }} />
             </div>
           </div>
@@ -243,8 +243,8 @@ export function Landing() {
             <p className="mt-3 text-4xl font-bold text-[#263850]">{escalatedCount}</p>
             <p className="mt-2 text-sm text-[#536B80]">SLA breached and auto-escalated.</p>
             <ul className="mt-5 space-y-2 text-sm text-[#263850]">
-              <li className="flex justify-between border-b border-[#536B80]/30 pb-2"><span>Critical</span><span className="font-semibold">24h</span></li>
-              <li className="flex justify-between border-b border-[#536B80]/30 pb-2"><span>High</span><span className="font-semibold">48h</span></li>
+              <li className="flex justify-between border-b border-[#9DB2BE]/50 pb-2"><span>Critical</span><span className="font-semibold">24h</span></li>
+              <li className="flex justify-between border-b border-[#9DB2BE]/50 pb-2"><span>High</span><span className="font-semibold">48h</span></li>
               <li className="flex justify-between"><span>Medium</span><span className="font-semibold">7d</span></li>
             </ul>
           </div>
@@ -274,7 +274,7 @@ export function Landing() {
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(([number, title, text]) => (
             <li key={title} className={`${card} min-h-48 p-5`}>
-              <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#9DB2BE]/60 px-2 text-xs font-bold text-[#263850]">{number}</span>
+              <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#DDE5ED] px-2 text-xs font-bold text-[#263850]">{number}</span>
               <h3 className="mt-4 text-lg font-semibold text-[#263850]">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#536B80]">{text}</p>
             </li>
@@ -283,14 +283,14 @@ export function Landing() {
       </section>
 
       {/* Features */}
-      <section className="border-y border-[#536B80]/30 py-14 sm:py-20">
+      <section className="border-y border-[#9DB2BE]/50 py-14 sm:py-20">
         <div className="section-pad">
           <p className={eyebrow}>Features</p>
           <h2 className={`mt-3 ${sectionTitle}`}>A complete civic toolkit</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {features.map(({ icon: Icon, title, text }) => (
               <article key={title} className={`${card} p-7 transition hover:-translate-y-0.5 hover:shadow-md`}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#9DB2BE]/60 text-[#263850]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DDE5ED] text-[#263850]">
                   <Icon className="h-5 w-5" strokeWidth={2} />
                 </span>
                 <h3 className="mt-6 text-xl font-semibold text-[#263850]">{title}</h3>
@@ -303,7 +303,7 @@ export function Landing() {
 
       {/* Live map */}
       <section className="section-pad py-14 sm:py-20">
-        <div className="grid overflow-hidden rounded-3xl border border-[#536B80]/30 bg-[#DDE5ED] shadow-sm lg:grid-cols-[1.1fr_.9fr]">
+        <div className="grid overflow-hidden rounded-3xl border border-[#9DB2BE]/50 bg-[#F5F8FA] shadow-sm lg:grid-cols-[1.1fr_.9fr]">
           <div className="p-8 sm:p-12">
             <p className={eyebrow}>Live map</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#263850] sm:text-4xl">See the danger before you hit it.</h2>
@@ -312,7 +312,7 @@ export function Landing() {
             </p>
             <Link to="/map" className={`${primaryBtn} mt-8`}><MapPin className="h-4 w-4" /> Open interactive map</Link>
           </div>
-          <div className="relative min-h-64 border-t border-[#536B80]/30 bg-[#9DB2BE]/60 lg:border-l lg:border-t-0">
+          <div className="relative min-h-64 border-t border-[#9DB2BE]/50 bg-[#DDE5ED] lg:border-l lg:border-t-0">
             <iframe
               title="Live Bengaluru map"
               loading="lazy"
@@ -342,7 +342,7 @@ export function Landing() {
                 <p className="mt-3 text-xs text-[#DDE5ED]/80">{missionProgress} of 3 confirmed{missionComplete ? '. Complete!' : ' — keep going.'}</p>
               </div>
             </div>
-            <div className="flex flex-col justify-between rounded-2xl bg-[#DDE5ED] p-6 text-[#263850]">
+            <div className="flex flex-col justify-between rounded-2xl bg-[#F5F8FA] p-6 text-[#263850]">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#536B80]">Reward at 3 / 3</p>
                 <h3 className="mt-3 text-2xl font-bold">Street Guardian</h3>
@@ -351,7 +351,7 @@ export function Landing() {
               <button
                 disabled={!missionComplete}
                 onClick={() => { setCertificateOpen(true); setCertificateIssued(false); }}
-                className="mt-6 w-full rounded-xl bg-[#263850] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#334A63] disabled:cursor-not-allowed disabled:bg-[#9DB2BE]/60 disabled:text-[#536B80]"
+                className="mt-6 w-full rounded-xl bg-[#263850] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#334A63] disabled:cursor-not-allowed disabled:bg-[#DDE5ED] disabled:text-[#536B80]"
               >
                 {missionComplete ? 'View City Hero rewards' : `Locked — complete ${3 - missionProgress} more`}
               </button>
@@ -397,7 +397,7 @@ export function Landing() {
 
       {certificateOpen ? (
         <div role="dialog" aria-label="City Hero certificate" className="fixed inset-0 z-[95] grid place-items-center bg-[#263850]/70 p-5" onClick={() => setCertificateOpen(false)}>
-          <div className="w-full max-w-2xl rounded-2xl bg-[#DDE5ED] p-6 shadow-2xl sm:p-10" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-2xl rounded-2xl bg-[#F5F8FA] p-6 shadow-2xl sm:p-10" onClick={(e) => e.stopPropagation()}>
             {!certificateIssued ? (
               <>
                 <p className={eyebrow}>City Hero certificate</p>
@@ -425,7 +425,7 @@ export function Landing() {
                 <h2 className="mt-4 text-4xl font-bold text-[#263850]">Street Guardian</h2>
                 <p className="mt-6 text-2xl font-semibold text-[#263850]">{certificateName}</p>
                 <p className="mt-3 text-sm text-[#536B80]">is recognised for verified civic action in <strong className="text-[#263850]">{certificatePlace}</strong></p>
-                {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 rounded-lg border border-[#536B80]/30 shadow-sm" /> : null}
+                {certificateImage ? <img src={certificateImage} alt="Generated CivicEye certificate" className="mx-auto mt-6 max-h-64 rounded-lg border border-[#9DB2BE]/50 shadow-sm" /> : null}
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <a href={certificateImage || '#'} download={`CivicEye-Street-Guardian-${certificateName || 'Certificate'}.jpg`} className={primaryBtn}>Download JPG</a>
                   <a href={certificateImage || '#'} target="_blank" rel="noopener" className={secondaryBtn}>Open JPG</a>
@@ -441,7 +441,7 @@ export function Landing() {
       {promoOpen ? (
         <div role="dialog" aria-label="CivicEye story" className="fixed inset-0 z-[95] grid place-items-center bg-[#263850]/80 p-5" onClick={() => setPromoOpen(false)}>
           <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-[#263850] shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => setPromoOpen(false)} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#DDE5ED] text-xl font-semibold text-[#263850] shadow">×</button>
+            <button onClick={() => setPromoOpen(false)} aria-label="Close" className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F8FA] text-xl font-semibold text-[#263850] shadow">×</button>
             <img src="/comic-assets/civiceye-talking-characters.gif" alt="Animated CivicEye awareness story" className="aspect-video w-full object-cover" />
             <div className="absolute bottom-6 left-6 rounded-xl bg-white/95 px-5 py-3 text-xl font-semibold text-[#263850] shadow sm:text-2xl">See it. Speak up.</div>
           </div>
