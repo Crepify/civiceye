@@ -62,7 +62,7 @@ export function Drawer({
             exit={fromLeft ? { x: '-100%' } : { x: '100%' }}
             transition={{ type: 'spring', stiffness: 320, damping: 34 }}
             className={cn(
-              'comic-drawer absolute inset-y-0 flex flex-col border-white/60 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-900',
+              ' absolute inset-y-0 flex flex-col border-white/60 bg-white shadow-2xl dark:border-white/10 dark:bg-slate-900',
               fromLeft ? 'left-0 border-r' : 'right-0 border-l',
               width,
             )}
