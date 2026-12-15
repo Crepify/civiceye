@@ -137,11 +137,11 @@ export function MapPage() {
   }
 
   return (
-    <div className="comic-map-page flex h-[100dvh] min-h-[600px] flex-col bg-[#DDE5ED] pt-[var(--nav-height)] text-[#263850]">
-      <div className="z-20 border-b-4 border-[#263850] bg-[#9DB2BE] shadow-[0_5px_0_#536B80]">
+    <div className=" flex h-[100dvh] min-h-[600px] flex-col bg-[#DDE5ED] pt-[var(--nav-height)] text-[#263850]">
+      <div className="z-20 border-b border-[#263850] bg-[#9DB2BE] shadow-sm">
         <div className="flex flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h1 className="flex items-center gap-2 font-serif text-xl font-black uppercase text-[#263850]">
+            <h1 className="flex items-center gap-2  text-xl font-bold  text-[#263850]">
               <Layers className="h-5 w-5 text-primary-500" /> Live issue map
             </h1>
             <p className="text-xs font-semibold text-[#263850]/70">{visibleReports.length} of {reports.length} reports shown</p>
@@ -153,29 +153,29 @@ export function MapPage() {
                 onClick={handleFindOnMap}
                 disabled={!filters.search.trim()}
                 title="Find this place on the map (fly to + blackout)"
-                className="ml-2 flex h-11 shrink-0 items-center gap-1.5 rounded-xl border-[3px] border-[#263850] bg-[#F5F8FA] px-3 text-xs font-black text-[#263850] shadow-[3px_3px_0_#263850] transition enabled:hover:-translate-y-0.5 enabled:hover:bg-[#9DB2BE] disabled:cursor-not-allowed disabled:opacity-60"
+                className="ml-2 flex h-11 shrink-0 items-center gap-1.5 rounded-xl border border-[#263850] bg-[#F5F8FA] px-3 text-xs font-bold text-[#263850] shadow-sm transition enabled:hover:-translate-y-0.5 enabled:hover:bg-[#9DB2BE] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <MapPin className="h-3.5 w-3.5" /> <span className="hidden sm:inline">On map</span>
               </button>
             </div>
-            <button onClick={() => setHeatmap(!heatmap)} aria-pressed={heatmap} className={cn('flex h-11 shrink-0 items-center gap-2 rounded-xl border-[3px] border-[#263850] px-3.5 text-sm font-semibold text-[#263850] shadow-[3px_3px_0_#263850]', heatmap ? 'bg-[#9DB2BE]' : 'bg-[#F5F8FA]')}>
+            <button onClick={() => setHeatmap(!heatmap)} aria-pressed={heatmap} className={cn('flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#263850] px-3.5 text-sm font-semibold text-[#263850] shadow-sm', heatmap ? 'bg-[#9DB2BE]' : 'bg-[#F5F8FA]')}>
               <Thermometer className="h-4 w-4" /> <span className="hidden sm:inline">Heatmap</span>
             </button>
-            <button onClick={() => setFiltersOpen(true)} aria-label="Filters" className="flex h-11 shrink-0 items-center gap-2 rounded-xl border-[3px] border-[#263850] bg-[#F5F8FA] px-3.5 text-sm font-semibold text-[#263850] shadow-[3px_3px_0_#263850] lg:hidden">
+            <button onClick={() => setFiltersOpen(true)} aria-label="Filters" className="flex h-11 shrink-0 items-center gap-2 rounded-xl border border-[#263850] bg-[#F5F8FA] px-3.5 text-sm font-semibold text-[#263850] shadow-sm lg:hidden">
               <ListFilter className="h-4 w-4" /> <span className="hidden sm:inline">Filters</span>
             </button>
           </div>
         </div>
-        <p className="px-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-[#263850]/60 sm:px-6">
+        <p className="px-4 pb-2 text-[10px] font-bold  tracking-widest text-[#263850]/60 sm:px-6">
           Type a place &amp; hit "On map" to fly there and dim everything outside the area.
         </p>
       </div>
 
       <div className="grid min-h-0 flex-1 grid-rows-[1fr_auto] lg:grid-cols-[1fr_340px] lg:grid-rows-1">
         <div className="relative min-h-[320px] bg-[#DDE5ED] p-4 sm:p-5">
-          <MapView ref={mapRef} reports={visibleReports} selectedId={selectedId} onSelect={setSelectedId} center={view.center} zoom={view.zoom} onViewChange={(c, z) => setView({ center: c, zoom: z })} heatmap={heatmap} className="h-full min-h-[320px] border-[3px] border-[#263850] shadow-[5px_5px_0_#536B80]" />
-          <div className="pointer-events-none absolute bottom-24 left-8 z-20 hidden border-2 border-[#263850] bg-[#DDE5ED] px-4 py-3 shadow-[3px_3px_0_#263850] sm:block">
-            <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-[#263850]/60">Severity</p>
+          <MapView ref={mapRef} reports={visibleReports} selectedId={selectedId} onSelect={setSelectedId} center={view.center} zoom={view.zoom} onViewChange={(c, z) => setView({ center: c, zoom: z })} heatmap={heatmap} className="h-full min-h-[320px] border border-[#263850] shadow-sm" />
+          <div className="pointer-events-none absolute bottom-24 left-8 z-20 hidden border-2 border-[#263850] bg-[#DDE5ED] px-4 py-3 shadow-sm sm:block">
+            <p className="mb-2 text-[10px] font-bold  tracking-widest text-[#263850]/60">Severity</p>
             <div className="space-y-1.5">
               {Object.entries(SEVERITY_META).map(([key, meta]) => (
                 <div key={key} className="flex items-center gap-2 text-xs font-semibold text-[#263850]">
@@ -192,7 +192,7 @@ export function MapPage() {
             ) : null}
           </AnimatePresence>
         </div>
-        <aside className="hidden min-h-0 flex-col overflow-hidden border-l-4 border-[#263850] bg-[#9DB2BE] lg:flex">
+        <aside className="hidden min-h-0 flex-col overflow-hidden border-l border-[#263850] bg-[#9DB2BE] lg:flex">
           <div className="flex items-center justify-between border-b-2 border-[#263850]/30 px-4 py-3">
             <p className="text-sm font-bold text-slate-800">Visible reports</p>
             {hasActiveFilters ? (
@@ -204,7 +204,7 @@ export function MapPage() {
               const severity = SEVERITY_META[r.severity];
               const status = STATUS_META[r.status];
               return (
-                <button key={r.id} onClick={() => setSelectedId(r.id)} className={cn('flex w-full items-start gap-3 rounded-xl border-2 p-2.5 text-left transition-all', selectedId === r.id ? 'border-[#536B80] bg-[#9DB2BE] shadow-[3px_3px_0_#263850]' : 'border-[#263850] bg-[#F5F8FA] hover:border-[#536B80]')}>
+                <button key={r.id} onClick={() => setSelectedId(r.id)} className={cn('flex w-full items-start gap-3 rounded-xl border-2 p-2.5 text-left transition-all', selectedId === r.id ? 'border-[#536B80] bg-[#9DB2BE] shadow-sm' : 'border-[#263850] bg-[#F5F8FA] hover:border-[#536B80]')}>
                   <img src={r.image} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" loading="lazy" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-slate-800">{r.title}</p>

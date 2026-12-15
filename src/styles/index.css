@@ -364,9 +364,13 @@
   }
 }
 
-/* Comic CivicEye production theme: removes the former navy/glass landing aesthetic.
-   Scoped to CivicEye ONLY (html:not(.amrita)) — Amrita Eye keeps its own clean
-   campus look (maroon palette) and must never inherit the comic cream/navy skin. */
+/* ------------------------------------------------------------------ */
+/* CivicEye professional theme — clean civic-services look.           */
+/* Scoped to CivicEye only (html:not(.amrita)); Amrita Eye keeps its   */
+/* own maroon campus styling and never inherits these rules.           */
+/* Palette: deep navy #263850 · slate #536B80 · blue-grey #9DB2BE ·    */
+/* pale #DDE5ED · surface #F5F8FA.                                     */
+/* ------------------------------------------------------------------ */
 @layer base {
   html:not(.amrita) {
     --c-primary-50: 245 248 250; --c-primary-100: 221 229 237; --c-primary-200: 197 210 220;
@@ -375,181 +379,141 @@
     --c-primary-900: 27 42 61; --c-primary-950: 17 29 44;
     --c-accent-300: 185 201 212; --c-accent-400: 157 178 190; --c-accent-500: 111 134 153; --c-accent-600: 83 107 128;
   }
-  html:not(.amrita) body { background:#DDE5ED; color:#263850; }
-}
-@layer components {
-  .comic-page .btn-primary { background:#9DB2BE; color:#263850; box-shadow:4px 4px 0 #263850; border:2px solid #263850; }
-  .comic-page .btn-secondary { background:#F5F8FA; color:#263850; border:2px solid #263850; }
-  .comic-button { display:inline-flex; align-items:center; justify-content:center; gap:.55rem; border:3px solid #263850; padding:.75rem 1rem; color:#263850; font-size:.875rem; font-weight:900; box-shadow:3px 3px 0 #263850; transition:transform .18s,box-shadow .18s; }
-  .comic-button:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 #263850; }
-}
-
-/* Map route only — comic field-guide theme. Home and all other routes stay unchanged. */
-body.comic-map-route { background:#DDE5ED; color:#263850; }
-body.comic-map-route header nav { background:#DDE5ED!important; border:3px solid #263850!important; border-radius:0!important; box-shadow:5px 5px 0 #536B80!important; }
-body.comic-map-route header nav a,body.comic-map-route header nav button { color:#263850!important; }
-body.comic-map-route header nav .logo-mark { background:#9DB2BE!important; }
-body.comic-map-route .comic-map-page .input-base { border:3px solid #263850!important; border-radius:0!important; background:#F5F8FA!important; color:#263850!important; }
-body.comic-map-route .comic-map-page button { border-color:#263850!important; }
-body.comic-map-route .comic-map-page aside button { border:3px solid #263850!important; border-radius:0!important; background:#F5F8FA!important; box-shadow:3px 3px 0 #263850; }
-body.comic-map-route .comic-map-page aside button:hover { background:#9DB2BE!important; transform:translate(-2px,-2px); box-shadow:5px 5px 0 #536B80; }
-body.comic-map-route .comic-map-page .text-slate-900,body.comic-map-route .comic-map-page .text-slate-800,body.comic-map-route .comic-map-page .text-slate-700 { color:#263850!important; }
-body.comic-map-route .comic-map-page .text-slate-500,body.comic-map-route .comic-map-page .text-slate-400 { color:#52606a!important; }
-body.comic-map-route .comic-map-page .border-slate-200\/70 { border-color:#263850!important; }
-
-/* Product-wide comic operating system — applies to every existing route. */
-@layer components {
-  html:not(.amrita) body { background-color:#DDE5ED; background-image:radial-gradient(rgba(23,43,68,.13) 1px,transparent 1.2px); background-size:10px 10px; }
-  html:not(.amrita) .card { border:3px solid #263850!important; border-radius:0!important; background:#F5F8FA!important; box-shadow:5px 5px 0 #263850!important; }
-  html:not(.amrita) .card:hover { transform:translate(-2px,-3px) rotate(-.25deg); box-shadow:8px 8px 0 #536B80!important; }
-  html:not(.amrita) .glass,html:not(.amrita) .glass-strong { border:3px solid #263850!important; border-radius:0!important; background:#DDE5ED!important; box-shadow:4px 4px 0 #263850!important; backdrop-filter:none!important; }
-  html:not(.amrita) .btn,html:not(.amrita) .btn-primary,html:not(.amrita) .btn-secondary,html:not(.amrita) .btn-ghost { border:3px solid #263850!important; border-radius:0!important; font-weight:900!important; box-shadow:4px 4px 0 #263850!important; }
-  html:not(.amrita) .btn-primary { background:#9DB2BE!important; color:#263850!important; }
-  html:not(.amrita) .btn-secondary { background:#F5F8FA!important; color:#263850!important; }
-  html:not(.amrita) .btn:hover,html:not(.amrita) .btn-primary:hover,html:not(.amrita) .btn-secondary:hover,html:not(.amrita) .btn-ghost:hover { transform:translate(-2px,-2px) rotate(-.5deg)!important; box-shadow:6px 6px 0 #536B80!important; }
-  html:not(.amrita) .chip { border:2px solid #263850!important; border-radius:0!important; background:#9DB2BE!important; color:#263850!important; font-weight:800!important; }
-  html:not(.amrita) .input-base { border:3px solid #263850!important; border-radius:0!important; background:#F5F8FA!important; color:#263850!important; box-shadow:3px 3px 0 #263850!important; }
-  html:not(.amrita) .input-base:focus { border-color:#536B80!important; box-shadow:5px 5px 0 #536B80!important; }
-  html:not(.amrita) .heading-xl,html:not(.amrita) .heading-lg { font-family:Georgia,serif!important; text-transform:uppercase; letter-spacing:-.045em!important; color:#263850!important; }
-}
-
-/* Comic navigation bar — one strong street-sign header on every page. */
-@layer components {
-  /* = nav 4.9rem + header py-4 (2rem) + 4px border + 5px coral shadow ≈ 7.45rem.
-     Must match the REAL fixed-header height or fixed UI (sound toggle, About
-     pill, toasts) and page tops tuck under the stripe. */
-  html:not(.amrita) { --nav-height: 7.45rem; }
-  html:not(.amrita) header.site-header { background:#DDE5ED!important; border-bottom:4px solid #263850; box-shadow:0 5px 0 #536B80; }
-  html:not(.amrita) header nav { min-height:4.9rem!important; height:auto!important; max-width:none!important; border:0!important; border-radius:0!important; background:#DDE5ED!important; box-shadow:none!important; padding-inline:1rem!important; }
-  html:not(.amrita) header nav ul { gap:.45rem!important; }
-  html:not(.amrita) header nav ul a { border:2px solid transparent!important; color:#263850!important; font-weight:900!important; padding:.5rem .65rem!important; }
-  html:not(.amrita) header nav ul a:hover,html:not(.amrita) header nav ul a:focus-visible { background:#9DB2BE!important; border-color:#263850!important; box-shadow:3px 3px 0 #263850; transform:translate(-2px,-2px) rotate(-1deg); }
-  html:not(.amrita) header nav .btn-primary { background:#9DB2BE!important; color:#263850!important; border:3px solid #263850!important; box-shadow:4px 4px 0 #263850!important; }
-  html:not(.amrita) header nav .btn-secondary { background:#9DB2BE!important; border:3px solid #263850!important; }
-  html:not(.amrita) header nav button { border:2px solid #263850!important; background:#F5F8FA!important; box-shadow:2px 2px 0 #263850; }
-}
-
-/* Desktop nav fit: labels never wrap ("Live AI" used to break onto two
-   lines), so tighten link spacing on mid-width screens to keep the Sign in /
-   Report buttons inside the viewport. */
-@layer components {
-  @media (min-width: 1024px) and (max-width: 1439px) {
-    html:not(.amrita) header nav ul { gap:.1rem!important; }
-    html:not(.amrita) header nav ul a { padding:.45rem .4rem!important; font-size:.8rem!important; }
-    html:not(.amrita) header nav { gap:.5rem!important; }
+  html:not(.amrita) body {
+    background: #F5F8FA;
+    color: #263850;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
-  @media (min-width: 1024px) and (max-width: 1199px) {
-    html:not(.amrita) header nav ul a { padding:.4rem .28rem!important; font-size:.74rem!important; }
-    html:not(.amrita) header nav .logo-tagline { display:none!important; }
+  html:not(.amrita) .heading-xl,
+  html:not(.amrita) .heading-lg {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    color: #263850;
   }
 }
 
-/* Header spacing repair: fixed comic header never sits on top of page titles/controls. */
 @layer components {
-  html:not(.amrita) header.site-header { z-index:80!important; }
-  html:not(.amrita) main { position:relative; z-index:1; }
-  @media (max-width: 1023px) {
-    html:not(.amrita) { --nav-height: 8.9rem; } /* nav 6.35rem + 2rem + 9px */
-    html:not(.amrita) header nav { min-height:6.35rem!important; align-items:center!important; }
-    html:not(.amrita) header nav > * { min-width:0; }
-    html:not(.amrita) header nav .logo { max-width:45%; }
-    html:not(.amrita) .comic-map-page { padding-top:var(--nav-height)!important; }
+  /* Header: quiet white bar with a hairline border. */
+  html:not(.amrita) header.site-header {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #DDE5ED;
+    box-shadow: 0 1px 2px rgba(38, 56, 80, 0.06);
+    backdrop-filter: blur(8px);
   }
-  @media (max-width: 640px) {
-    html:not(.amrita) { --nav-height: 7.45rem; } /* nav 5.4rem + py-3 1.5rem + 9px */
-    html:not(.amrita) header nav { min-height:5.4rem!important; padding-inline:.65rem!important; }
-    html:not(.amrita) .comic-map-page { padding-top:var(--nav-height)!important; }
+  html:not(.amrita) header nav ul a {
+    color: #536B80;
+    font-weight: 600;
+    border-radius: 0.5rem;
+  }
+  html:not(.amrita) header nav ul a:hover,
+  html:not(.amrita) header nav ul a:focus-visible {
+    background: #F5F8FA;
+    color: #263850;
+  }
+
+  /* Surfaces */
+  html:not(.amrita) .card,
+  html:not(.amrita) .glass,
+  html:not(.amrita) .glass-strong {
+    background: #FFFFFF;
+    border: 1px solid #DDE5ED;
+    border-radius: 1rem;
+    box-shadow: 0 1px 2px rgba(38, 56, 80, 0.06);
+    backdrop-filter: none;
+  }
+
+  /* Buttons */
+  html:not(.amrita) .btn,
+  html:not(.amrita) .btn-primary,
+  html:not(.amrita) .btn-secondary,
+  html:not(.amrita) .btn-ghost {
+    border-radius: 0.75rem;
+    font-weight: 600;
+    box-shadow: none;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  html:not(.amrita) .btn-primary {
+    background: #263850;
+    color: #FFFFFF;
+    border: 1px solid #263850;
+  }
+  html:not(.amrita) .btn-primary:hover { background: #334A63; border-color: #334A63; }
+  html:not(.amrita) .btn-secondary {
+    background: #FFFFFF;
+    color: #263850;
+    border: 1px solid #9DB2BE;
+  }
+  html:not(.amrita) .btn-secondary:hover { background: #F5F8FA; }
+  html:not(.amrita) .btn-ghost { color: #536B80; }
+  html:not(.amrita) .btn-ghost:hover { background: #F5F8FA; color: #263850; }
+
+  /* Chips and inputs */
+  html:not(.amrita) .chip {
+    background: #DDE5ED;
+    color: #263850;
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  html:not(.amrita) .input-base {
+    background: #FFFFFF;
+    color: #263850;
+    border: 1px solid #9DB2BE;
+    border-radius: 0.75rem;
+    box-shadow: none;
+  }
+  html:not(.amrita) .input-base:focus {
+    outline: none;
+    border-color: #536B80;
+    box-shadow: 0 0 0 3px rgba(157, 178, 190, 0.35);
   }
 }
 
-/* Mobile header and menu repair — no controls can escape/overlap the viewport.
-   Scoped to the slide-in Drawer (.comic-drawer) only: a bare [role="dialog"]
-   selector used to repaint every modal/popup cream on phones, which broke
-   dark mode in the PWA prompt, report dialogs and the certificate. */
-@media (max-width: 767px) {
-  html:not(.amrita) header nav .btn-secondary, html:not(.amrita) header nav .btn-primary, html:not(.amrita) header nav button[title] { display:none!important; }
-  html:not(.amrita) header nav { gap:.45rem!important; }
-  html:not(.amrita) header nav > :first-child { flex:1 1 auto!important; min-width:0!important; }
-  html:not(.amrita) header nav > :last-child { flex:0 0 auto!important; }
-  html:not(.amrita) .comic-drawer { background:#DDE5ED!important; border:4px solid #263850!important; box-shadow:8px 0 0 #536B80!important; }
-  html:not(.amrita) .comic-drawer > div:first-child { background:#9DB2BE!important; border-bottom:4px solid #263850!important; }
-  html:not(.amrita) .comic-drawer h2 { font-family:Georgia,serif!important; font-weight:900!important; color:#263850!important; }
-  html:not(.amrita) .comic-drawer button { border:2px solid #263850!important; background:#F5F8FA!important; }
+/* Interior pages clear the fixed header. */
+html:not(.amrita) main.has-top-nav {
+  padding-top: var(--nav-height);
 }
 
-/* Night Issue mode — a distinct midnight comic UI, not a dimmed light page. */
-html:not(.amrita).dark body { background:#111D2C!important; color:#eaf5f0!important; background-image:radial-gradient(rgba(145,220,196,.16) 1px,transparent 1.2px)!important; background-size:10px 10px; }
-html:not(.amrita).dark header.site-header { background:#1B2A3D!important; border-bottom-color:#9DB2BE!important; box-shadow:0 5px 0 #536B80!important; }
-html:not(.amrita).dark header nav { background:#1B2A3D!important; }
-html:not(.amrita).dark header nav a,html:not(.amrita).dark header nav button { color:#DDE5ED!important; }
-/* Icon buttons (theme, home, bell, menu) keep the light cream bg otherwise —
-   they must flip to the midnight navy so their cream icons stay visible. */
-html:not(.amrita).dark header nav button { background:#1B2A3D!important; border-color:#9DB2BE!important; color:#DDE5ED!important; }
-html:not(.amrita).dark header nav button:hover { background:#334A63!important; }
-html:not(.amrita).dark header nav .btn-primary { background:#9DB2BE!important; color:#263850!important; border-color:#263850!important; }
-html:not(.amrita).dark header nav .btn-secondary { background:#334A63!important; border-color:#9DB2BE!important; color:#DDE5ED!important; }
-html:not(.amrita).dark header nav ul a:hover { background:#536B80!important; color:#263850!important; }
-html:not(.amrita).dark .comic-page { background:#111D2C!important; color:#DDE5ED!important; }
-html:not(.amrita).dark .comic-page .heading-xl,html:not(.amrita).dark .comic-page .heading-lg,html:not(.amrita).dark .comic-page h1,html:not(.amrita).dark .comic-page h2,html:not(.amrita).dark .comic-page h3 { color:#DDE5ED!important; }
-html:not(.amrita).dark .card,html:not(.amrita).dark .glass,html:not(.amrita).dark .glass-strong { background:#263850!important; border-color:#9DB2BE!important; box-shadow:5px 5px 0 #536B80!important; }
-html:not(.amrita).dark .btn-primary { background:#9DB2BE!important; color:#263850!important; }
-html:not(.amrita).dark .btn-secondary,html:not(.amrita).dark .btn-ghost { background:#263850!important; border-color:#9DB2BE!important; color:#DDE5ED!important; }
-html:not(.amrita).dark .input-base { background:#1B2A3D!important; border-color:#9DB2BE!important; color:#DDE5ED!important; }
-html:not(.amrita).dark .chip { background:#334A63!important; border-color:#9DB2BE!important; color:#DDE5ED!important; }
-html:not(.amrita).dark .comic-map-page { background:#111D2C!important; color:#DDE5ED!important; }
-html:not(.amrita).dark .comic-map-page aside { background:#334A63!important; }
-html:not(.amrita).dark .comic-map-page .text-slate-900,html.dark .comic-map-page .text-slate-800,html.dark .comic-map-page .text-slate-700 { color:#DDE5ED!important; }
-html:not(.amrita).dark .comic-map-page .text-slate-500,html.dark .comic-map-page .text-slate-400 { color:#9DB2BE!important; }
-html:not(.amrita).dark .comic-map-page .bg-\[\#DDE5ED\],html.dark .comic-map-page .bg-\[\#F5F8FA\] { background:#263850!important; }
+/* ------------------------------------------------------------------ */
+/* CivicEye dark mode — same professional system, midnight navy.      */
+/* ------------------------------------------------------------------ */
+html:not(.amrita).dark body { background: #111D2C; color: #DDE5ED; }
+html:not(.amrita).dark header.site-header { background: rgba(17, 29, 44, 0.94); border-bottom-color: #263850; }
+html:not(.amrita).dark header nav ul a { color: #9DB2BE; }
+html:not(.amrita).dark header nav ul a:hover,
+html:not(.amrita).dark header nav ul a:focus-visible { background: #1B2A3D; color: #DDE5ED; }
+html:not(.amrita).dark .heading-xl,
+html:not(.amrita).dark .heading-lg { color: #DDE5ED; }
+html:not(.amrita).dark .card,
+html:not(.amrita).dark .glass,
+html:not(.amrita).dark .glass-strong { background: #1B2A3D; border-color: #263850; }
+html:not(.amrita).dark .btn-primary { background: #9DB2BE; border-color: #9DB2BE; color: #263850; }
+html:not(.amrita).dark .btn-primary:hover { background: #DDE5ED; border-color: #DDE5ED; }
+html:not(.amrita).dark .btn-secondary { background: #1B2A3D; border-color: #334A63; color: #DDE5ED; }
+html:not(.amrita).dark .btn-secondary:hover { background: #263850; }
+html:not(.amrita).dark .btn-ghost { color: #9DB2BE; }
+html:not(.amrita).dark .chip { background: #263850; color: #DDE5ED; }
+html:not(.amrita).dark .input-base { background: #111D2C; border-color: #334A63; color: #DDE5ED; }
 
-/* Certificate controls remain readable in Night Issue mode. */
-html.dark [aria-label="Civic Hero certificate"] a,html.dark [aria-label="Civic Hero certificate"] button { color:#263850!important; }
-html.dark [aria-label="Civic Hero certificate"] a.bg-\[\#DDE5ED\],html.dark [aria-label="Civic Hero certificate"] button.bg-\[\#DDE5ED\] { background:#9DB2BE!important; }
-html.dark [aria-label="Civic Hero certificate"] a.bg-\[\#9DB2BE\],html.dark [aria-label="Civic Hero certificate"] button.bg-\[\#9DB2BE\] { background:#9DB2BE!important; }
+/* Light surface utilities used on CivicEye pages, remapped for dark mode. */
+html:not(.amrita).dark .bg-white,
+html:not(.amrita).dark .bg-\[\#F5F8FA\] { background-color: #1B2A3D !important; }
+html:not(.amrita).dark .bg-\[\#DDE5ED\] { background-color: #263850 !important; }
+html:not(.amrita).dark .text-\[\#263850\] { color: #DDE5ED !important; }
+html:not(.amrita).dark .text-\[\#536B80\] { color: #9DB2BE !important; }
+html:not(.amrita).dark .border-\[\#DDE5ED\] { border-color: #263850 !important; }
+html:not(.amrita).dark .bg-\[\#9DB2BE\] { color: #263850 !important; }
+html:not(.amrita).dark .bg-\[\#263850\] { color: #FFFFFF; }
 
-/* ---- ABOUT US spotlight (home page) ---- */
-/* The unmissable hook: a boxed comic button pinned under the header that
-   appears as soon as the reader leaves the hero and follows them down. */
-@keyframes about-us-ping {
-  0% { transform: scale(1); opacity: 1; }
-  70% { transform: scale(1.75); opacity: 0; }
-  100% { transform: scale(1); opacity: 0; }
-}
-.about-us-ping { animation: about-us-ping 1.4s ease-out infinite; }
-.about-us-pill { animation: about-us-pop .28s cubic-bezier(.34,1.56,.64,1) both; text-decoration: none; }
-@keyframes about-us-pop {
-  from { opacity: 0; transform: translateY(-10px) rotate(-3deg); }
-  to { opacity: 1; transform: translateY(0) rotate(0deg); }
-}
-/* Big CTA inside the ABOUT US splash panel — yellow ink on navy. */
-.about-us-cta, .about-us-cta:hover { color: #9DB2BE !important; box-shadow: 5px 5px 0 #9DB2BE !important; }
-.about-us-cta:hover { transform: translate(-2px,-2px) rotate(-1deg); }
-
-/* Night Issue mode keeps the spotlight readable on midnight panels. */
-html.dark #about-us { background: #263850 !important; border-color: #9DB2BE !important; }
-html.dark #about-us h2 { color: #DDE5ED !important; text-shadow: 3px 3px 0 #536B80 !important; }
-html.dark #about-us > div > div > p { color: #eaf5f0 !important; }
-html.dark #about-us .bg-\[\#F5F8FA\] { background: #334A63 !important; }
-html.dark #about-us .bg-\[\#F5F8FA\] span { color: #eaf5f0 !important; }
-/* Creator badge keeps navy numerals even on midnight mode. */
-html.dark #about-us .bg-\[\#F5F8FA\] > span:first-child { color: #263850 !important; }
-/* SOS chip stays yellow-on-navy. */
-html.dark #about-us .bg-\[\#263850\] { background: #263850 !important; }
-html.dark #about-us .bg-\[\#263850\], html.dark #about-us .bg-\[\#263850\] * { color: #9DB2BE !important; }
-html.dark #about-us .about-us-cta { color: #9DB2BE !important; }
-html.dark #creators .comic-button { color: #263850 !important; }
-html.dark .about-us-pill { background: #9DB2BE !important; color: #263850 !important; }
-html.dark #creators { border-color: #9DB2BE !important; }
-/* Keep the safety slogan legible when the ABOUT US panel turns midnight. */
-html.dark #about-us .text-\[\#9DB2BE\] { color: #9DB2BE !important; }
-/* Double drop-shadow only on the big serif headline — on the small stickers it smeared the text. */
-html.dark #about-us .text-\[\#9DB2BE\].font-serif { text-shadow: 3px 3px 0 #536B80, 7px 7px 0 #111D2C !important; }
 
 /* ===================================================================
-   AMRITA EYE — neutralise the comic CivicEye skin on shared pages.
-   When html.amrita is active (Amrita Eye), any leftover comic navy/
+   AMRITA EYE — neutralise any CivicEye skin on shared pages.
+   When html.amrita is active (Amrita Eye), any leftover CivicEye navy/
    yellow/cream inline classes render in the Amrita maroon palette so
-   NO CivicEye comic elements ever appear in the Amrita experience.
+   NO CivicEye elements ever appear in the Amrita experience.
    =================================================================== */
 html.amrita .bg-\[\#263850\] { background-color: rgb(var(--c-primary-800)); }
 html.amrita .text-\[\#263850\] { color: rgb(var(--c-primary-800)); }
@@ -730,42 +694,10 @@ html.amrita.dark :focus-visible {
   box-shadow: 0 0 0 3px rgba(229, 43, 80, 0.4);
 }
 
-/* ---- Night mode: remap light comic SURFACES (inline hex utilities) ----
-   Cream/mint "paper" buttons/chips flip to midnight navy so light text stays
-   readable; the yellow comic accent keeps its navy-ink look (yellow bg + navy
-   text reads fine on dark too). Only in the CivicEye comic scope. */
-html:not(.amrita).dark .bg-\[\#DDE5ED\],
-html:not(.amrita).dark .bg-\[\#F5F8FA\] {
-  background-color: #1B2A3D !important;
-}
-html:not(.amrita).dark .bg-\[\#9DB2BE\] {
-  background-color: #334A63 !important;
-}
-/* Text that sat on cream/mint surfaces must become cream so it reads on the
-   navy surface. Applies to the .comic-button defaults and paired utilities. */
-html:not(.amrita).dark .comic-button.bg-\[\#DDE5ED\],
-html:not(.amrita).dark .comic-button.bg-\[\#F5F8FA\],
-html:not(.amrita).dark .comic-button.bg-\[\#9DB2BE\],
-html:not(.amrita).dark .bg-\[\#DDE5ED\] .text-\[\#263850\],
-html:not(.amrita).dark .bg-\[\#F5F8FA\] .text-\[\#263850\],
-html:not(.amrita).dark .bg-\[\#9DB2BE\] .text-\[\#263850\] {
-  color: #DDE5ED !important;
-}
-/* Keep navy-on-yellow (the classic comic pop) intact in the dark theme. */
-html:not(.amrita).dark .comic-button.bg-\[\#9DB2BE\] {
-  color: #263850 !important;
-}
-/* The floating "about us" pill on the comic home: mint chip → navy. */
-html:not(.amrita).dark [class*="about-us-pill"],
-html:not(.amrita).dark .fixed.right-5 .comic-button {
-  background-color: #334A63 !important;
-  color: #DDE5ED !important;
-}
-
 
 /* ---- Interior-page clearance under the fixed top bar ----
-   CivicEye comic street-sign header: push interior content below it.
-   (Uses --nav-height which the comic theme already varies per breakpoint.) */
+   CivicEye header: push interior content below it.
+   (Uses --nav-height, which varies per breakpoint.) */
 html:not(.amrita) main.has-top-nav {
   padding-top: var(--nav-height);
 }
@@ -777,12 +709,6 @@ html.amrita main.has-top-nav {
   html.amrita main.has-top-nav {
     padding-top: 6.25rem;
   }
-}
-
-/* CivicEye comic map: --nav-height now equals the real header height, so the
-   yellow map bar sits flush under the header at every breakpoint. */
-html:not(.amrita) .comic-map-page {
-  padding-top: var(--nav-height) !important;
 }
 
 /* ---- Amrita Eye floating nav — compact + never overflows on phones ----
@@ -899,152 +825,3 @@ html.low-data .low-data-hide {
   }
 }
 
-/* =====================================================================
-   Night Issue contrast repair (CivicEye comic scope only)
-   ---------------------------------------------------------------------
-   Dark mode paints the cream "paper" surfaces (#DDE5ED / #F5F8FA) navy, so
-   anything inked in navy (#263850) must flip to cream — including the
-   opacity variants (text-[#263850]/75 etc.), which are separate classes and
-   were previously missed (AI toast subtitle, PWA prompt copy, FAQ answers).
-   Yellow (#9DB2BE) stays yellow, so ink on/inside it must stay navy.
-   tests/dark-contrast.test.mjs fails the build if a new ink/hover variant is
-   used in src/ without being covered here.
-   ===================================================================== */
-
-/* 1. Page titles: the comic light rule forces navy with !important; it only
-      had a dark counterpart inside .comic-page, so every PageHeader page
-      (Helplines, Contact, Community, …) rendered navy-on-navy. */
-html:not(.amrita).dark .heading-xl,
-html:not(.amrita).dark .heading-lg {
-  color: #DDE5ED !important;
-}
-
-/* 2. Default text colour per surface (zero specificity: explicit utilities
-      still win, but children that inherit get a readable colour). */
-:where(html:not(.amrita).dark) :where(.bg-\[\#DDE5ED\], .bg-\[\#F5F8FA\], .bg-\[\#9DB2BE\]) {
-  color: #DDE5ED;
-}
-:where(html:not(.amrita).dark) :where(.bg-\[\#9DB2BE\]) {
-  color: #263850;
-}
-
-/* 3. Navy ink → cream on (or inside) navy-remapped paper surfaces. Covers the
-      element itself carrying both classes (e.g. chatbot bubble, map page). */
-html:not(.amrita).dark :is(.bg-\[\#DDE5ED\], .bg-\[\#F5F8FA\], .bg-\[\#9DB2BE\], .comic-page, .comic-map-page, .comic-drawer):is(.text-\[\#263850\], .text-\[\#263850\]\/85, .text-\[\#263850\]\/80, .text-\[\#263850\]\/75, .text-\[\#263850\]\/70),
-html:not(.amrita).dark :is(.bg-\[\#DDE5ED\], .bg-\[\#F5F8FA\], .bg-\[\#9DB2BE\], .comic-page, .comic-map-page, .comic-drawer) :is(.text-\[\#263850\], .text-\[\#263850\]\/85, .text-\[\#263850\]\/80, .text-\[\#263850\]\/75, .text-\[\#263850\]\/70) {
-  color: #DDE5ED !important;
-}
-/* Muted ink (/60, /40) → soft mint-grey, still ≥ 7:1 on #1B2A3D. */
-html:not(.amrita).dark :is(.bg-\[\#DDE5ED\], .bg-\[\#F5F8FA\], .bg-\[\#9DB2BE\], .comic-page, .comic-map-page, .comic-drawer):is(.text-\[\#263850\]\/60, .text-\[\#263850\]\/40),
-html:not(.amrita).dark :is(.bg-\[\#DDE5ED\], .bg-\[\#F5F8FA\], .bg-\[\#9DB2BE\], .comic-page, .comic-map-page, .comic-drawer) :is(.text-\[\#263850\]\/60, .text-\[\#263850\]\/40) {
-  color: #9DB2BE !important;
-}
-html:not(.amrita).dark .placeholder\:text-\[\#263850\]\/40::placeholder {
-  color: #8fb3a8 !important;
-}
-
-/* 4. Comic "white" controls (white fill + navy border) — e.g. PWA "Maybe
-      later", Food-hygiene inputs, Landing progress bars. Their text turned
-      cream via (3) while the fill stayed white → invisible. Make them teal. */
-html:not(.amrita).dark [class~="bg-white"].border-\[\#263850\] {
-  background-color: #334A63 !important;
-  color: #DDE5ED !important;
-}
-
-/* 5. Navy borders vanish on navy; lift them to the mint used by dark .card. */
-html:not(.amrita).dark .border-\[\#263850\] {
-  border-color: #9DB2BE !important;
-}
-
-/* 6. Interactive state fills. Hover/focus to cream or mint must stay dark so
-      the cream text remains readable; hover to yellow must re-ink navy. */
-html:not(.amrita).dark .focus\:bg-\[\#F5F8FA\]:focus {
-  background-color: #1B2A3D !important;
-}
-html:not(.amrita).dark .hover\:bg-\[\#9DB2BE\]:hover,
-html:not(.amrita).dark .active\:bg-\[\#9DB2BE\]:active {
-  background-color: #1f5a6e !important;
-  color: #DDE5ED !important;
-}
-html:not(.amrita).dark .hover\:bg-\[\#9DB2BE\]:hover,
-html:not(.amrita).dark .hover\:bg-\[\#9DB2BE\]:hover :is(.text-\[\#263850\], .text-\[\#263850\]\/80) {
-  color: #263850 !important;
-}
-
-/* 7. Yellow keeps navy ink (must come after 3 — same specificity, later wins).
-      Fixes the cream-on-yellow close (X) buttons in the toast and PWA prompt,
-      the "Install CivicEye" button and yellow headline stickers. */
-html:not(.amrita).dark .bg-\[\#9DB2BE\]:is(.text-\[\#263850\], .text-\[\#263850\]\/85, .text-\[\#263850\]\/80, .text-\[\#263850\]\/75, .text-\[\#263850\]\/70, .text-\[\#263850\]\/60, .text-\[\#263850\]\/40),
-html:not(.amrita).dark .bg-\[\#9DB2BE\] :is(.text-\[\#263850\], .text-\[\#263850\]\/85, .text-\[\#263850\]\/80, .text-\[\#263850\]\/75, .text-\[\#263850\]\/70, .text-\[\#263850\]\/60, .text-\[\#263850\]\/40),
-html:not(.amrita).dark .comic-page :is(h1, h2, h3).bg-\[\#9DB2BE\],
-html:not(.amrita).dark .comic-page .bg-\[\#9DB2BE\] :is(h1, h2, h3) {
-  color: #263850 !important;
-}
-/* Coral hover keeps its white label. */
-html:not(.amrita).dark .hover\:bg-\[\#536B80\][class~="hover:text-white"]:hover {
-  color: #fff !important;
-}
-
-/* 8. Issued Civic Hero certificate sits on a light mint gradient that is not
-      remapped — keep it navy-inked (the .comic-page h2 rule made it cream). */
-html:not(.amrita).dark .comic-page [class*="repeating-linear-gradient(135deg,#9DB2BE"],
-html:not(.amrita).dark .comic-page [class*="repeating-linear-gradient(135deg,#9DB2BE"] :is(h1, h2, h3, p, span, strong) {
-  color: #263850 !important;
-}
-
-/* 9. Mobile slide-in drawer (menu + filters) in dark mode. The light rules
-      above force a cream panel; give it the night palette instead. */
-@media (max-width: 767px) {
-  html:not(.amrita).dark .comic-drawer { background:#1B2A3D!important; border-color:#9DB2BE!important; }
-  html:not(.amrita).dark .comic-drawer > div:first-child { background:#9DB2BE!important; border-bottom-color:#9DB2BE!important; }
-  html:not(.amrita).dark .comic-drawer > div:first-child h2,
-  html:not(.amrita).dark .comic-drawer > div:first-child button { color:#263850!important; }
-  html:not(.amrita).dark .comic-drawer h2 { color:#DDE5ED!important; }
-  html:not(.amrita).dark .comic-drawer > div:first-child h2 { color:#263850!important; }
-  html:not(.amrita).dark .comic-drawer button { background:#263850!important; border-color:#9DB2BE!important; color:#eaf5f0!important; }
-  html:not(.amrita).dark .comic-drawer > div:first-child button { background:transparent!important; border-color:#263850!important; color:#263850!important; }
-}
-/* Selected toggles in the drawer must look selected in both themes. */
-@media (max-width: 767px) {
-  html:not(.amrita) .comic-drawer button[aria-pressed="true"] { background:#9DB2BE!important; color:#263850!important; }
-}
-
-/* =====================================================================
-   Night Issue audit, round 2
-   ===================================================================== */
-
-/* 10. Paper surfaces NESTED inside a yellow bar (map toolbar "On map" /
-       "Heatmap", modal close buttons). They flip to navy, but inherited the
-       yellow parent's navy ink → navy on navy. Must beat rule 7. */
-html:not(.amrita).dark .bg-\[\#9DB2BE\] :is(.bg-\[\#F5F8FA\], .bg-\[\#DDE5ED\], .bg-\[\#9DB2BE\]),
-html:not(.amrita).dark .bg-\[\#9DB2BE\] :is(.bg-\[\#F5F8FA\], .bg-\[\#DDE5ED\], .bg-\[\#9DB2BE\]) :is(.text-\[\#263850\], .text-\[\#263850\]\/80, .text-\[\#263850\]\/70) {
-  color: #DDE5ED !important;
-}
-
-/* 11. Map page: slate-600 legend/labels weren't remapped; a SELECTED list
-       item turns yellow, so its slate text must go back to navy ink. */
-html:not(.amrita).dark .comic-map-page .text-slate-600 { color: #d6e9e2 !important; }
-html:not(.amrita).dark .comic-map-page .bg-\[\#9DB2BE\] :is(.text-slate-800, .text-slate-700, .text-slate-500) { color: #263850 !important; }
-
-/* 12. Modal title bar stays the comic yellow in dark mode (navy ink); the old
-       dark:bg-slate-800 + rule 7 rendered the title navy-on-navy. */
-html:not(.amrita).dark [role="dialog"] .bg-\[\#9DB2BE\] h2 { color: #263850 !important; }
-
-/* 13. Scrolled header. Window scrolling works again, so the Navbar's
-       "scrolled" state (py-2 + .glass-strong + mx-3) now actually applies.
-       The comic street-sign header must stay flat and keep ONE height —
-       --nav-height (and every fixed control under it) assumes it. */
-html:not(.amrita) header.site-header { padding-block: .75rem !important; }
-@media (min-width: 640px) { html:not(.amrita) header.site-header { padding-block: 1rem !important; } }
-html:not(.amrita) header nav.glass-strong,
-html:not(.amrita).dark header nav.glass-strong {
-  margin-inline: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-}
-html:not(.amrita).dark header nav.glass-strong { background: #1B2A3D !important; }
-
-/* Night audit 14 — a disabled yellow CTA renders as a dashed outline on the
-   dark panel; rule 977's navy-on-yellow ink must not apply to it. */
-html:not(.amrita).dark button.bg-\[\#9DB2BE\]:disabled { background:#263850!important; color:#d6e8e1!important; border-color:#9DB2BE!important; }
