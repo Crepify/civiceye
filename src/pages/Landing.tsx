@@ -37,13 +37,20 @@ const MUTED = '#3B5030';
 const SOFT = '#6E8C57';
 const PALE = '#FBF6DC';
 
-const sectionTitle = 'text-3xl font-bold tracking-tight text-[#3B5030] sm:text-4xl';
-const eyebrow = 'text-xs font-semibold uppercase tracking-[.14em] text-[#3B5030]';
-const card = 'rounded-2xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm';
+const sectionTitle = 'text-3xl font-bold tracking-tight text-[#1F2A19] sm:text-4xl';
+const eyebrow = 'text-xs font-bold uppercase tracking-[.14em] text-[#D92F3E]';
+const card = 'ce-lift rounded-2xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm';
 const primaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#3B5030] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#3B5030] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E8C57]';
+  'ce-btn inline-flex items-center justify-center gap-2 rounded-xl bg-[#D92F3E] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(217,47,62,0.7)] hover:bg-[#B52232] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A]';
 const secondaryBtn =
-  'inline-flex items-center justify-center gap-2 rounded-xl border border-[#6E8C57] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#3B5030] transition hover:bg-[#FFFFFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6E8C57]';
+  'ce-btn inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#FF7A1A] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#1F2A19] hover:bg-[#FFF2A0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A]';
+
+/** Staggered word reveal for the hero headline (CSS-driven; reduced-motion safe). */
+function heroWords(words: string[], start: number) {
+  return words.map((word, i) => (
+    <span key={word} className="ce-word mr-[0.25em]" style={{ animationDelay: `${(start + i) * 90}ms` }}>{word}</span>
+  ));
+}
 
 /** CivicEye landing page — clean, professional civic-reporting homepage. Keeps routes and live report data intact. */
 export function Landing() {
@@ -150,14 +157,14 @@ export function Landing() {
       ) : null}
 
       {/* Hero */}
-      <section className="section-pad pb-16 pt-28 sm:pt-32">
+      <section className="ce-hero section-pad pb-16 pt-28 sm:pt-32">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className={eyebrow}>Civic reporting for Bengaluru</p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-[#3B5030] sm:text-5xl lg:text-6xl">
-              Your street.<br />
-              <span className="text-[#3B5030]">Your report.</span><br />
-              Resolved together.
+            <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-[#1F2A19] sm:text-5xl lg:text-6xl">
+              <span className="block">{heroWords(['Your', 'street.'], 0)}</span>
+              <span className="block text-[#FF7A1A]">{heroWords(['Your', 'report.'], 2)}</span>
+              <span className="block">{heroWords(['Resolved', 'together.'], 4)}</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-[#3B5030] sm:text-lg">
               CivicEye turns everyday city problems into clear, trackable reports. Citizens report, neighbours verify, and authorities respond.
