@@ -898,3 +898,48 @@ html:not(.amrita) .ce-btn:active { transform: scale(0.97); }
   html:not(.amrita) .ce-lift:hover,
   html:not(.amrita) .ce-btn:active { transform: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* CivicEye dark mode: remap the light-theme palette classes used on   */
+/* landing and interior pages so text and buttons stay readable.       */
+/* ------------------------------------------------------------------ */
+html:not(.amrita).dark .ce-hero {
+  background:
+    radial-gradient(60rem 32rem at 88% -10%, rgba(255, 122, 26, 0.16), transparent 60%),
+    radial-gradient(44rem 28rem at -6% 12%, rgba(217, 47, 62, 0.14), transparent 60%),
+    linear-gradient(180deg, #243020 0%, #1F2A19 100%);
+}
+html:not(.amrita).dark .text-\[\#D92F3E\] { color: #FF6B78 !important; }
+html:not(.amrita).dark .text-\[\#3B5030\] { color: #E3E8D0 !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/40 { color: rgba(227, 232, 208, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/60 { color: rgba(227, 232, 208, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/70 { color: rgba(227, 232, 208, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/75 { color: rgba(227, 232, 208, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/80 { color: rgba(227, 232, 208, 0.80) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\] { color: #F3EFD6 !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/40 { color: rgba(243, 239, 214, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/60 { color: rgba(243, 239, 214, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/70 { color: rgba(243, 239, 214, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/75 { color: rgba(243, 239, 214, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/80 { color: rgba(243, 239, 214, 0.80) !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\] { color: #B5CC96 !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\]\/40 { color: rgba(181, 204, 150, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\]\/60 { color: rgba(181, 204, 150, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\]\/70 { color: rgba(181, 204, 150, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\]\/75 { color: rgba(181, 204, 150, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#6E8C57\]\/80 { color: rgba(181, 204, 150, 0.80) !important; }
+html:not(.amrita).dark .text-\[\#E8773A\] { color: #FF9C4C !important; }
+html:not(.amrita).dark .text-\[\#E8773A\]\/40 { color: rgba(255, 156, 76, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#E8773A\]\/60 { color: rgba(255, 156, 76, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#E8773A\]\/70 { color: rgba(255, 156, 76, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#E8773A\]\/75 { color: rgba(255, 156, 76, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#E8773A\]\/80 { color: rgba(255, 156, 76, 0.80) !important; }
+html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #2A3A24 !important; }
+html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #1F2A19 !important; }
+html:not(.amrita).dark .bg-\[\#FFF2A0\] { background-color: #3A4A2A !important; }
+html:not(.amrita).dark .bg-\[\#6E8C57\] { background-color: #3B5030 !important; }
+html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #5E7D48 !important; }
+html:not(.amrita).dark .border-\[\#3B5030\] { border-color: #6E8C57 !important; }
+html:not(.amrita).dark .border-\[\#3B5030\]\/30, html:not(.amrita).dark .border-\[\#3B5030\]\/50 { border-color: rgba(142, 173, 111, 0.35) !important; }
+html:not(.amrita).dark .border-\[\#6E8C57\] { border-color: #4E6A3E !important; }
+html:not(.amrita).dark .border-\[\#6E8C57\]\/30, html:not(.amrita).dark .border-\[\#6E8C57\]\/50 { border-color: rgba(142, 173, 111, 0.35) !important; }
