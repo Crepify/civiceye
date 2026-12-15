@@ -506,34 +506,34 @@ html:not(.amrita) main.has-top-nav {
 /* ------------------------------------------------------------------ */
 /* CivicEye dark mode — deep slate base with teal and pink accents.    */
 /* ------------------------------------------------------------------ */
-html:not(.amrita).dark body { background: #1F2A19; color: #FBF6DC; }
-html:not(.amrita).dark header.site-header { background: rgba(31, 42, 25, 0.94); border-bottom-color: rgba(110, 140, 87, 0.2); }
-html:not(.amrita).dark header nav ul a { color: #DDE6CF; }
+html:not(.amrita).dark body { background: #15140F; color: #F5F1E4; }
+html:not(.amrita).dark header.site-header { background: rgba(20, 19, 15, 0.94); border-bottom-color: rgba(255, 245, 220, 0.2); }
+html:not(.amrita).dark header nav ul a { color: #E4E0D2; }
 html:not(.amrita).dark header nav ul a:hover,
-html:not(.amrita).dark header nav ul a:focus-visible { background: #3B5030; color: #FBF6DC; }
+html:not(.amrita).dark header nav ul a:focus-visible { background: #2C2A25; color: #F5F1E4; }
 html:not(.amrita).dark .heading-xl,
-html:not(.amrita).dark .heading-lg { color: #FBF6DC; }
+html:not(.amrita).dark .heading-lg { color: #F5F1E4; }
 html:not(.amrita).dark .card,
 html:not(.amrita).dark .glass,
-html:not(.amrita).dark .glass-strong { background: #2A3A24; border-color: rgba(110, 140, 87, 0.2); box-shadow: none; }
-html:not(.amrita).dark .btn-primary { background: #6E8C57; border-color: #6E8C57; color: #1A2516; }
-html:not(.amrita).dark .btn-primary:hover { background: #A9C18A; border-color: #A9C18A; }
-html:not(.amrita).dark .btn-secondary { background: #2A3A24; border-color: rgba(110, 140, 87, 0.5); color: #FBF6DC; }
-html:not(.amrita).dark .btn-secondary:hover { background: #3B5030; }
+html:not(.amrita).dark .glass-strong { background: #1E1D1A; border-color: rgba(255, 245, 220, 0.2); box-shadow: none; }
+html:not(.amrita).dark .btn-primary { background: #D92F3E; border-color: #D92F3E; color: #FFFFFF; }
+html:not(.amrita).dark .btn-primary:hover { background: #FF4D5E; border-color: #FF4D5E; }
+html:not(.amrita).dark .btn-secondary { background: #1E1D1A; border-color: rgba(255, 245, 220, 0.5); color: #F5F1E4; }
+html:not(.amrita).dark .btn-secondary:hover { background: #2C2A25; }
 html:not(.amrita).dark .btn-ghost { color: #6E8C57; }
-html:not(.amrita).dark .btn-ghost:hover { background: #2A3A24; color: #FBF6DC; }
-html:not(.amrita).dark .chip { background: #3B5030; color: #FBF6DC; }
-html:not(.amrita).dark .input-base { background: #1F2A19; border-color: rgba(110, 140, 87, 0.5); color: #FBF6DC; }
+html:not(.amrita).dark .btn-ghost:hover { background: #1E1D1A; color: #F5F1E4; }
+html:not(.amrita).dark .chip { background: #2C2A25; color: #F5F1E4; }
+html:not(.amrita).dark .input-base { background: #15140F; border-color: rgba(255, 245, 220, 0.5); color: #F5F1E4; }
 
 /* Light surface utilities used on CivicEye pages, remapped for dark mode. */
 html:not(.amrita).dark .bg-white,
-html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #2A3A24 !important; }
-html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #3B5030 !important; }
-html:not(.amrita).dark .text-\[\#3B5030\] { color: #FBF6DC !important; }
-html:not(.amrita).dark .border-\[\#3B5030\]\/30 { border-color: rgba(110, 140, 87, 0.25) !important; }
-html:not(.amrita).dark .bg-\[\#6E8C57\]\/60 { background-color: rgba(110, 140, 87, 0.22) !important; }
+html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #1E1D1A !important; }
+html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #2C2A25 !important; }
+html:not(.amrita).dark .text-\[\#3B5030\] { color: #F5F1E4 !important; }
+html:not(.amrita).dark .border-\[\#3B5030\]\/30 { border-color: rgba(255, 245, 220, 0.25) !important; }
+html:not(.amrita).dark .bg-\[\#6E8C57\]\/60 { background-color: rgba(255, 245, 220, 0.22) !important; }
 html:not(.amrita).dark .bg-\[\#6E8C57\] { color: #1A2516 !important; }
-html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #3B5030 !important; color: #FFFFFF; }
+html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #2C2A25 !important; color: #FFFFFF; }
 
 /* ===================================================================
    AMRITA EYE — neutralise any CivicEye skin on shared pages.
@@ -907,21 +907,21 @@ html:not(.amrita).dark .ce-hero {
   background:
     radial-gradient(60rem 32rem at 88% -10%, rgba(255, 122, 26, 0.16), transparent 60%),
     radial-gradient(44rem 28rem at -6% 12%, rgba(217, 47, 62, 0.14), transparent 60%),
-    linear-gradient(180deg, #243020 0%, #1F2A19 100%);
+    linear-gradient(180deg, #1C1B17 0%, #15140F 100%);
 }
 html:not(.amrita).dark .text-\[\#D92F3E\] { color: #FF6B78 !important; }
-html:not(.amrita).dark .text-\[\#3B5030\] { color: #E3E8D0 !important; }
-html:not(.amrita).dark .text-\[\#3B5030\]\/40 { color: rgba(227, 232, 208, 0.40) !important; }
-html:not(.amrita).dark .text-\[\#3B5030\]\/60 { color: rgba(227, 232, 208, 0.60) !important; }
-html:not(.amrita).dark .text-\[\#3B5030\]\/70 { color: rgba(227, 232, 208, 0.70) !important; }
-html:not(.amrita).dark .text-\[\#3B5030\]\/75 { color: rgba(227, 232, 208, 0.75) !important; }
-html:not(.amrita).dark .text-\[\#3B5030\]\/80 { color: rgba(227, 232, 208, 0.80) !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\] { color: #F3EFD6 !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\]\/40 { color: rgba(243, 239, 214, 0.40) !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\]\/60 { color: rgba(243, 239, 214, 0.60) !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\]\/70 { color: rgba(243, 239, 214, 0.70) !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\]\/75 { color: rgba(243, 239, 214, 0.75) !important; }
-html:not(.amrita).dark .text-\[\#1F2A19\]\/80 { color: rgba(243, 239, 214, 0.80) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\] { color: #ECE8DA !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/40 { color: rgba(236, 232, 218, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/60 { color: rgba(236, 232, 218, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/70 { color: rgba(236, 232, 218, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/75 { color: rgba(236, 232, 218, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#3B5030\]\/80 { color: rgba(236, 232, 218, 0.80) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\] { color: #F5F1E4 !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/40 { color: rgba(245, 241, 228, 0.40) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/60 { color: rgba(245, 241, 228, 0.60) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/70 { color: rgba(245, 241, 228, 0.70) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/75 { color: rgba(245, 241, 228, 0.75) !important; }
+html:not(.amrita).dark .text-\[\#1F2A19\]\/80 { color: rgba(245, 241, 228, 0.80) !important; }
 html:not(.amrita).dark .text-\[\#6E8C57\] { color: #B5CC96 !important; }
 html:not(.amrita).dark .text-\[\#6E8C57\]\/40 { color: rgba(181, 204, 150, 0.40) !important; }
 html:not(.amrita).dark .text-\[\#6E8C57\]\/60 { color: rgba(181, 204, 150, 0.60) !important; }
@@ -934,12 +934,12 @@ html:not(.amrita).dark .text-\[\#E8773A\]\/60 { color: rgba(255, 156, 76, 0.60) 
 html:not(.amrita).dark .text-\[\#E8773A\]\/70 { color: rgba(255, 156, 76, 0.70) !important; }
 html:not(.amrita).dark .text-\[\#E8773A\]\/75 { color: rgba(255, 156, 76, 0.75) !important; }
 html:not(.amrita).dark .text-\[\#E8773A\]\/80 { color: rgba(255, 156, 76, 0.80) !important; }
-html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #2A3A24 !important; }
-html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #1F2A19 !important; }
-html:not(.amrita).dark .bg-\[\#FFF2A0\] { background-color: #3A4A2A !important; }
-html:not(.amrita).dark .bg-\[\#6E8C57\] { background-color: #3B5030 !important; }
-html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #5E7D48 !important; }
+html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #1E1D1A !important; }
+html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #15140F !important; }
+html:not(.amrita).dark .bg-\[\#FFF2A0\] { background-color: #2A2823 !important; }
+html:not(.amrita).dark .bg-\[\#6E8C57\] { background-color: #2C2A25 !important; }
+html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #3A3832 !important; }
 html:not(.amrita).dark .border-\[\#3B5030\] { border-color: #6E8C57 !important; }
-html:not(.amrita).dark .border-\[\#3B5030\]\/30, html:not(.amrita).dark .border-\[\#3B5030\]\/50 { border-color: rgba(142, 173, 111, 0.35) !important; }
-html:not(.amrita).dark .border-\[\#6E8C57\] { border-color: #4E6A3E !important; }
-html:not(.amrita).dark .border-\[\#6E8C57\]\/30, html:not(.amrita).dark .border-\[\#6E8C57\]\/50 { border-color: rgba(142, 173, 111, 0.35) !important; }
+html:not(.amrita).dark .border-\[\#3B5030\]\/30, html:not(.amrita).dark .border-\[\#3B5030\]\/50 { border-color: rgba(255, 245, 220, 0.35) !important; }
+html:not(.amrita).dark .border-\[\#6E8C57\] { border-color: #3A3832 !important; }
+html:not(.amrita).dark .border-\[\#6E8C57\]\/30, html:not(.amrita).dark .border-\[\#6E8C57\]\/50 { border-color: rgba(255, 245, 220, 0.35) !important; }
