@@ -120,7 +120,8 @@ export function logAudit(action: string, details: { userId?: string; reportId?: 
   if (auditLogs.length > MAX_AUDIT_LOGS) {
     auditLogs.splice(0, auditLogs.length - MAX_AUDIT_LOGS);
   }
-  console.log(`[AUDIT] ${action}`, details);
+  // Audit details can contain user and report identifiers: only echo them in development.
+  if (import.meta.env.DEV) console.log(`[AUDIT] ${action}`, details);
 }
 
 export function getAuditLogs(): AuditLog[] {

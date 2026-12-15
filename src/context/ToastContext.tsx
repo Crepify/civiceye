@@ -125,7 +125,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 className={
                   isAmrita
                     ? `pointer-events-auto relative flex w-full max-w-sm overflow-hidden border-[3px] border-[#A51636] bg-[#fff5f7] shadow-[5px_5px_0_#1a030a]`
-                    : `pointer-events-auto relative flex w-full max-w-sm overflow-hidden rounded-xl border border-[#DDE5ED] bg-white shadow-lg dark:border-[#263850] dark:bg-[#1B2A3D]`
+                    : `pointer-events-auto relative flex w-full max-w-sm overflow-hidden rounded-xl border border-[#FBF6DC] bg-white shadow-lg dark:border-[#3B5030] dark:bg-[#2A3A24]`
                 }
                 style={isAmrita ? { borderRadius: 0 } : undefined}
               >
@@ -145,20 +145,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className={`flex items-center gap-1.5 text-[13px] leading-tight ${isAmrita ? 'font-black uppercase tracking-wide text-[#172b44]' : 'font-semibold text-[#263850] dark:text-[#DDE5ED]'}`}>
+                    <p className={`flex items-center gap-1.5 text-[13px] leading-tight ${isAmrita ? 'font-black uppercase tracking-wide text-[#172b44]' : 'font-semibold text-[#3B5030] dark:text-[#FBF6DC]'}`}>
                       {toast.title}
                       {toast.type === 'success' ? <span>✓</span> : null}
-                      {toast.type === 'info' ? <Sparkles className={isAmrita ? 'h-3 w-3 text-[#172b44]/60' : 'h-3 w-3 text-[#536B80]'} /> : null}
+                      {toast.type === 'info' ? <Sparkles className={isAmrita ? 'h-3 w-3 text-[#172b44]/60' : 'h-3 w-3 text-[#3B5030]'} /> : null}
                     </p>
                     {toast.message ? (
-                      <p className={isAmrita ? 'mt-1 text-[12.5px] font-semibold leading-[1.4] text-[#172b44]/75' : 'mt-1 text-[12.5px] leading-[1.4] text-[#536B80] dark:text-[#9DB2BE]'}>{toast.message}</p>
+                      <p className={isAmrita ? 'mt-1 text-[12.5px] font-semibold leading-[1.4] text-[#172b44]/75' : 'mt-1 text-[12.5px] leading-[1.4] text-[#3B5030] dark:text-[#6E8C57]'}>{toast.message}</p>
                     ) : null}
                   </div>
                 </div>
 
                 <button
                   onClick={() => dismiss(toast.id)}
-                  className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center transition ${isAmrita ? 'border-[2px] border-[#172b44] bg-[#ffd630] text-[#172b44] hover:bg-[#ef6b59] hover:text-white' : 'rounded-lg text-[#536B80] hover:bg-[#F5F8FA] hover:text-[#263850] dark:hover:bg-[#263850] dark:hover:text-[#DDE5ED]'}`}
+                  className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center transition ${isAmrita ? 'border-[2px] border-[#172b44] bg-[#ffd630] text-[#172b44] hover:bg-[#ef6b59] hover:text-white' : 'rounded-lg text-[#3B5030] hover:bg-[#FFFFFF] hover:text-[#3B5030] dark:hover:bg-[#3B5030] dark:hover:text-[#FBF6DC]'}`}
                   style={isAmrita ? { borderRadius: 0 } : undefined}
                   aria-label="Dismiss notification"
                 >

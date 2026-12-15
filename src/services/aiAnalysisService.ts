@@ -1,6 +1,6 @@
 import type { AnalysisResult, CategoryId, Coordinates, Severity } from '@/types';
 import { CATEGORIES, categoryById } from '@/data/categories';
-import { compressImageForAI } from '@/utils/image';
+import { compressImageForAI, generateAnnotatedFromPredictions } from '@/utils/image';
 import { analyzePhotoWithRoboflow, hasRoboflowKey, roboflowStatus } from './roboflowService';
 import { analyzeOnDevice, onDeviceEnabled } from './onDeviceService';
 import { analyzeWithHuggingFace, hasHuggingFaceKey } from './huggingfaceService';
@@ -183,7 +183,6 @@ export async function runImageAnalysis(
       // Only draw boxes from REAL predictions. Never invent outlines.
       if (!annotatedImage && predictions.length > 0) {
         try {
-          const { generateAnnotatedFromPredictions } = await import('@/utils/image');
           // Predictions are in the coordinates of the image Roboflow analysed
           // (aiPhoto), so draw on that same image, not the full-size original.
           annotatedImage = await generateAnnotatedFromPredictions(aiPhoto, predictions, real.category, real.confidence);

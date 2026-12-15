@@ -368,20 +368,20 @@
 /* CivicEye professional theme — clean civic-services look.           */
 /* Scoped to CivicEye only (html:not(.amrita)); Amrita Eye keeps its   */
 /* own maroon campus styling and never inherits these rules.           */
-/* Palette: deep navy #263850 · slate #536B80 · blue-grey #9DB2BE ·    */
-/* pale #DDE5ED · surface #F5F8FA.                                     */
+/* Palette: deep navy #3B5030 · slate #3B5030 · blue-grey #6E8C57 ·    */
+/* pale #FBF6DC · surface #FFFFFF.                                     */
 /* ------------------------------------------------------------------ */
 @layer base {
   html:not(.amrita) {
-    --c-primary-50: 245 248 250; --c-primary-100: 221 229 237; --c-primary-200: 197 210 220;
-    --c-primary-300: 157 178 190; --c-primary-400: 127 151 168; --c-primary-500: 83 107 128;
-    --c-primary-600: 70 89 108; --c-primary-700: 55 74 93; --c-primary-800: 38 56 80;
-    --c-primary-900: 27 42 61; --c-primary-950: 17 29 44;
-    --c-accent-300: 185 201 212; --c-accent-400: 157 178 190; --c-accent-500: 111 134 153; --c-accent-600: 83 107 128;
+    --c-primary-50: 244 247 239; --c-primary-100: 230 237 219; --c-primary-200: 203 218 180;
+    --c-primary-300: 169 193 138; --c-primary-400: 143 173 111; --c-primary-500: 125 156 101;
+    --c-primary-600: 90 122 70; --c-primary-700: 78 106 62; --c-primary-800: 59 80 48;
+    --c-primary-900: 42 58 36; --c-primary-950: 26 37 22;
+    --c-accent-300: 255 200 150; --c-accent-400: 255 156 76; --c-accent-500: 232 119 58; --c-accent-600: 200 96 40;
   }
   html:not(.amrita) body {
-    background: #DDE5ED;
-    color: #263850;
+    background: #FBF6DC;
+    color: #3B5030;
     font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
@@ -391,37 +391,37 @@
     text-transform: none;
     letter-spacing: -0.02em;
     font-weight: 700;
-    color: #263850;
+    color: #3B5030;
   }
 }
 
 @layer components {
   /* Header: quiet white bar with a hairline border. */
   html:not(.amrita) header.site-header {
-    background: rgba(221, 229, 237, 0.94);
-    border-bottom: 1px solid rgba(157, 178, 190, 0.5);
-    box-shadow: 0 1px 2px rgba(38, 56, 80, 0.06);
+    background: rgba(245, 245, 245, 0.94);
+    border-bottom: 1px solid rgba(110, 140, 87, 0.5);
+    box-shadow: 0 1px 2px rgba(59, 80, 48, 0.06);
     backdrop-filter: blur(8px);
   }
   html:not(.amrita) header nav ul a {
-    color: #536B80;
+    color: #3B5030;
     font-weight: 600;
     border-radius: 0.5rem;
   }
   html:not(.amrita) header nav ul a:hover,
   html:not(.amrita) header nav ul a:focus-visible {
-    background: #F5F8FA;
-    color: #263850;
+    background: #FFFFFF;
+    color: #3B5030;
   }
 
   /* Surfaces */
   html:not(.amrita) .card,
   html:not(.amrita) .glass,
   html:not(.amrita) .glass-strong {
-    background-color: #F5F8FA;
-    border: 1px solid rgba(157, 178, 190, 0.5);
+    background-color: #FFFFFF;
+    border: 1px solid rgba(110, 140, 87, 0.5);
     border-radius: 1rem;
-    box-shadow: 0 1px 2px rgba(38, 56, 80, 0.06);
+    box-shadow: 0 1px 2px rgba(59, 80, 48, 0.06);
     backdrop-filter: none;
   }
 
@@ -436,56 +436,66 @@
     transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   }
   html:not(.amrita) .btn-primary {
-    background: #263850;
+    background: #3B5030;
     color: #FFFFFF;
-    border: 1px solid #263850;
+    border: 1px solid #3B5030;
   }
-  html:not(.amrita) .btn-primary:hover { background: #334A63; border-color: #334A63; }
+  html:not(.amrita) .btn-primary:hover { background: #3B5030; border-color: #3B5030; }
   html:not(.amrita) .btn-secondary {
-    background: #F5F8FA;
-    color: #263850;
-    border: 1px solid #9DB2BE;
+    background: #FFFFFF;
+    color: #3B5030;
+    border: 1px solid #6E8C57;
   }
   html:not(.amrita) .btn-secondary:hover { background: #FFFFFF; }
-  html:not(.amrita) .btn-ghost { color: #536B80; }
-  html:not(.amrita) .btn-ghost:hover { background: #F5F8FA; color: #263850; }
+  html:not(.amrita) .btn-ghost { color: #3B5030; }
+  html:not(.amrita) .btn-ghost:hover { background: #FFFFFF; color: #3B5030; }
 
   /* Chips and inputs */
   html:not(.amrita) .chip {
-    background: #DDE5ED;
-    color: #263850;
+    background: #FBF6DC;
+    color: #3B5030;
     border: none;
     border-radius: 999px;
     font-weight: 600;
   }
   html:not(.amrita) .input-base {
-    background: #F5F8FA;
-    color: #263850;
-    border: 1px solid #9DB2BE;
+    background: #FFFFFF;
+    color: #3B5030;
+    border: 1px solid #6E8C57;
     border-radius: 0.75rem;
     box-shadow: none;
   }
   html:not(.amrita) .input-base:focus {
     outline: none;
-    border-color: #536B80;
-    box-shadow: 0 0 0 3px rgba(157, 178, 190, 0.35);
+    border-color: #3B5030;
+    box-shadow: 0 0 0 3px rgba(110, 140, 87, 0.35);
   }
 }
 
-/* Brand gradients (stat icon tiles, brand CTA panels) keep a navy→slate fill on CivicEye. */
-html:not(.amrita) [class*="brand-grad-"] {
-  background-image: linear-gradient(135deg, #263850 0%, #536B80 100%) !important;
-}
+/* Multi-colour CivicEye accents: each stat tile / icon tile gets its own hue. */
+html:not(.amrita) .brand-grad-1 { background-image: linear-gradient(135deg, #8DC26A 0%, #5E9E3E 100%) !important; }
+html:not(.amrita) .brand-grad-2 { background-image: linear-gradient(135deg, #FF4D5E 0%, #D92F3E 100%) !important; }
+html:not(.amrita) .brand-grad-3 { background-image: linear-gradient(135deg, #FFA43D 0%, #FF6B1A 100%) !important; }
+html:not(.amrita) .brand-grad-4 { background-image: linear-gradient(135deg, #FFD23F 0%, #F5A800 100%) !important; }
+html:not(.amrita) .brand-grad-5 { background-image: linear-gradient(135deg, #4FA8FF 0%, #2F7BE0 100%) !important; }
 html:not(.amrita) .brand-cta {
-  background-color: #263850 !important;
-  background-image: linear-gradient(135deg, #263850 0%, #536B80 100%) !important;
+  background-color: #B93636 !important;
+  background-image: linear-gradient(135deg, #E9283E 0%, #FF7A1A 100%) !important;
   color: #FFFFFF;
   border-color: transparent;
 }
+/* Multi-colour primary actions: red CTA, orange focus, olive secondary. */
+html:not(.amrita) .btn-primary { background: #D92F3E; border-color: #D92F3E; color: #FFFFFF; }
+html:not(.amrita) .btn-primary:hover { background: #B52232; border-color: #B52232; }
+html:not(.amrita) .btn-secondary { border-color: #7D9C65; color: #3B5030; }
+html:not(.amrita) .btn-secondary:hover { background: #FBF6DC; }
+html:not(.amrita) header nav ul a[aria-current="page"] { box-shadow: inset 0 -3px 0 #FF7A1A; }
+html:not(.amrita) :focus-visible { outline-color: #FF7A1A; }
+html:not(.amrita) .chip { background: #FFE46B; color: #3B5030; }
 
 /* Header sits on the same blue-grey as the page, so give it a clear edge. */
 html:not(.amrita) header.site-header {
-  box-shadow: 0 1px 3px rgba(38, 56, 80, 0.2);
+  box-shadow: 0 1px 3px rgba(59, 80, 48, 0.2);
 }
 
 /* Interior pages clear the fixed header. */
@@ -494,36 +504,36 @@ html:not(.amrita) main.has-top-nav {
 }
 
 /* ------------------------------------------------------------------ */
-/* CivicEye dark mode — same professional system, midnight navy.      */
+/* CivicEye dark mode — deep slate base with teal and pink accents.    */
 /* ------------------------------------------------------------------ */
-html:not(.amrita).dark body { background: #111D2C; color: #DDE5ED; }
-html:not(.amrita).dark header.site-header { background: rgba(17, 29, 44, 0.94); border-bottom-color: #263850; }
-html:not(.amrita).dark header nav ul a { color: #9DB2BE; }
+html:not(.amrita).dark body { background: #1F2A19; color: #FBF6DC; }
+html:not(.amrita).dark header.site-header { background: rgba(31, 42, 25, 0.94); border-bottom-color: rgba(110, 140, 87, 0.2); }
+html:not(.amrita).dark header nav ul a { color: #DDE6CF; }
 html:not(.amrita).dark header nav ul a:hover,
-html:not(.amrita).dark header nav ul a:focus-visible { background: #1B2A3D; color: #DDE5ED; }
+html:not(.amrita).dark header nav ul a:focus-visible { background: #3B5030; color: #FBF6DC; }
 html:not(.amrita).dark .heading-xl,
-html:not(.amrita).dark .heading-lg { color: #DDE5ED; }
+html:not(.amrita).dark .heading-lg { color: #FBF6DC; }
 html:not(.amrita).dark .card,
 html:not(.amrita).dark .glass,
-html:not(.amrita).dark .glass-strong { background: #1B2A3D; border-color: #263850; }
-html:not(.amrita).dark .btn-primary { background: #9DB2BE; border-color: #9DB2BE; color: #263850; }
-html:not(.amrita).dark .btn-primary:hover { background: #DDE5ED; border-color: #DDE5ED; }
-html:not(.amrita).dark .btn-secondary { background: #1B2A3D; border-color: #334A63; color: #DDE5ED; }
-html:not(.amrita).dark .btn-secondary:hover { background: #263850; }
-html:not(.amrita).dark .btn-ghost { color: #9DB2BE; }
-html:not(.amrita).dark .chip { background: #263850; color: #DDE5ED; }
-html:not(.amrita).dark .input-base { background: #111D2C; border-color: #334A63; color: #DDE5ED; }
+html:not(.amrita).dark .glass-strong { background: #2A3A24; border-color: rgba(110, 140, 87, 0.2); box-shadow: none; }
+html:not(.amrita).dark .btn-primary { background: #6E8C57; border-color: #6E8C57; color: #1A2516; }
+html:not(.amrita).dark .btn-primary:hover { background: #A9C18A; border-color: #A9C18A; }
+html:not(.amrita).dark .btn-secondary { background: #2A3A24; border-color: rgba(110, 140, 87, 0.5); color: #FBF6DC; }
+html:not(.amrita).dark .btn-secondary:hover { background: #3B5030; }
+html:not(.amrita).dark .btn-ghost { color: #6E8C57; }
+html:not(.amrita).dark .btn-ghost:hover { background: #2A3A24; color: #FBF6DC; }
+html:not(.amrita).dark .chip { background: #3B5030; color: #FBF6DC; }
+html:not(.amrita).dark .input-base { background: #1F2A19; border-color: rgba(110, 140, 87, 0.5); color: #FBF6DC; }
 
 /* Light surface utilities used on CivicEye pages, remapped for dark mode. */
 html:not(.amrita).dark .bg-white,
-html:not(.amrita).dark .bg-\[\#F5F8FA\] { background-color: #1B2A3D !important; }
-html:not(.amrita).dark .bg-\[\#DDE5ED\] { background-color: #263850 !important; }
-html:not(.amrita).dark .text-\[\#263850\] { color: #DDE5ED !important; }
-html:not(.amrita).dark .text-\[\#536B80\] { color: #9DB2BE !important; }
-html:not(.amrita).dark .border-\[\#DDE5ED\] { border-color: #263850 !important; }
-html:not(.amrita).dark .bg-\[\#9DB2BE\] { color: #263850 !important; }
-html:not(.amrita).dark .bg-\[\#263850\] { color: #FFFFFF; }
-
+html:not(.amrita).dark .bg-\[\#FFFFFF\] { background-color: #2A3A24 !important; }
+html:not(.amrita).dark .bg-\[\#FBF6DC\] { background-color: #3B5030 !important; }
+html:not(.amrita).dark .text-\[\#3B5030\] { color: #FBF6DC !important; }
+html:not(.amrita).dark .border-\[\#3B5030\]\/30 { border-color: rgba(110, 140, 87, 0.25) !important; }
+html:not(.amrita).dark .bg-\[\#6E8C57\]\/60 { background-color: rgba(110, 140, 87, 0.22) !important; }
+html:not(.amrita).dark .bg-\[\#6E8C57\] { color: #1A2516 !important; }
+html:not(.amrita).dark .bg-\[\#3B5030\] { background-color: #3B5030 !important; color: #FFFFFF; }
 
 /* ===================================================================
    AMRITA EYE — neutralise any CivicEye skin on shared pages.

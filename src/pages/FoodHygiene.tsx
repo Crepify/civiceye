@@ -60,10 +60,10 @@ const ISSUES = [
 ] as const;
 
 const SEVERITIES = [
-  { id: 'low',      label: 'Minor',           color: 'bg-[#9DB2BE]' },
-  { id: 'medium',   label: 'Same day',        color: 'bg-[#9DB2BE]' },
+  { id: 'low',      label: 'Minor',           color: 'bg-[#6E8C57]' },
+  { id: 'medium',   label: 'Same day',        color: 'bg-[#6E8C57]' },
   { id: 'high',     label: 'Urgent',          color: 'bg-[#ffa94d]' },
-  { id: 'critical', label: 'Health risk',     color: 'bg-[#536B80] text-white' },
+  { id: 'critical', label: 'Health risk',     color: 'bg-[#3B5030] text-white' },
 ] as const;
 
 type Phase = 'idle' | 'sending' | 'done' | 'error';
@@ -192,32 +192,32 @@ export function FoodHygienePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#DDE5ED] px-3 pb-24 pt-24 sm:px-6">
+    <div className="min-h-screen bg-[#FBF6DC] px-3 pb-24 pt-24 sm:px-6">
       <div className="mx-auto w-full max-w-2xl">
 
         {/* Hero banner */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="relative mb-5 border border-[#263850] bg-[#F5F8FA] p-5 shadow-sm sm:p-7"
+          className="relative mb-5 border border-[#3B5030] bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
         >
-          <span className="absolute -right-3 -top-3  border border-[#263850] bg-[#536B80] px-2 py-1 text-[10px] font-bold  tracking-widest text-white shadow-sm">
+          <span className="absolute -right-3 -top-3  border border-[#3B5030] bg-[#3B5030] px-2 py-1 text-[10px] font-bold  tracking-widest text-white shadow-sm">
             100% Anonymous
           </span>
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#263850] bg-[#9DB2BE] shadow-sm">
-              <UtensilsCrossed className="h-7 w-7 text-[#263850]" strokeWidth={2.5} />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#3B5030] bg-[#6E8C57] shadow-sm">
+              <UtensilsCrossed className="h-7 w-7 text-[#3B5030]" strokeWidth={2.5} />
             </div>
             <div className="min-w-0">
-              <h1 className=" text-2xl font-bold  leading-tight text-[#263850] sm:text-3xl">
+              <h1 className=" text-2xl font-bold  leading-tight text-[#3B5030] sm:text-3xl">
                 Food Hygiene Complaints
               </h1>
-              <p className="mt-1.5 text-sm font-semibold leading-snug text-[#263850]/80">
+              <p className="mt-1.5 text-sm font-semibold leading-snug text-[#3B5030]/80">
                 Saw something off in the mess or canteen? Send it straight to
                 the campus food-safety helplines. No login, no name, no roll
                 number, no email — this box doesn't know who you are.
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold  tracking-wider text-[#263850]">
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold  tracking-wider text-[#3B5030]">
                 <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" /> No account needed</span>
                 <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> No IP / device tracked</span>
                 <span className="inline-flex items-center gap-1"><Send className="h-3 w-3" /> Goes direct to wardens</span>
@@ -230,20 +230,20 @@ export function FoodHygienePage() {
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="border border-[#263850] bg-[#F5F8FA] p-6 shadow-sm"
+            className="border border-[#3B5030] bg-[#FFFFFF] p-6 shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center border border-[#263850] bg-[#9DB2BE] shadow-sm">
-                <CheckCircle2 className="h-6 w-6 text-[#263850]" strokeWidth={3} />
+              <div className="flex h-12 w-12 items-center justify-center border border-[#3B5030] bg-[#6E8C57] shadow-sm">
+                <CheckCircle2 className="h-6 w-6 text-[#3B5030]" strokeWidth={3} />
               </div>
               <div>
-                <p className=" text-xl font-bold  text-[#263850]">Sent. Thank you.</p>
-                <p className="text-sm font-bold text-[#263850]/80">
+                <p className=" text-xl font-bold  text-[#3B5030]">Sent. Thank you.</p>
+                <p className="text-sm font-bold text-[#3B5030]/80">
                   Reference: <span className="font-mono">{ref}</span>
                 </p>
               </div>
             </div>
-            <p className="mt-4 text-sm font-semibold leading-snug text-[#263850]/85">
+            <p className="mt-4 text-sm font-semibold leading-snug text-[#3B5030]/85">
               Your anonymous report has been emailed to the campus info desk
               (<span className="font-mono">info@blr.amrita.edu</span>), the
               Chief Warden, Hostel Office, DSW / Student Welfare, Mess
@@ -256,11 +256,11 @@ export function FoodHygienePage() {
                 pre-filled so the student gets a ticket number they can
                 track. Clicking this is entirely optional. */}
             {(grievancePortal || grievanceMailto) && (
-              <div className="mt-5 border border-dashed border-[#263850] bg-[#DDE5ED] p-3 shadow-sm">
-                <p className="text-[11px] font-bold  tracking-wider text-[#263850]">
+              <div className="mt-5 border border-dashed border-[#3B5030] bg-[#FBF6DC] p-3 shadow-sm">
+                <p className="text-[11px] font-bold  tracking-wider text-[#3B5030]">
                   File on Amrita grievance portal (optional)
                 </p>
-                <p className="mt-1 text-[11px] font-bold leading-snug text-[#263850]/75">
+                <p className="mt-1 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                   Tap to open the official Amrita contact / grievance page
                   or a pre-filled email to info@blr.amrita.edu — useful if
                   you want a personal ticket number. <em>This one is NOT
@@ -269,10 +269,10 @@ export function FoodHygienePage() {
 
                 {images.length > 0 && (
                   <>
-                    <p className="mt-3 text-[11px] font-bold  tracking-wider text-[#263850]">
+                    <p className="mt-3 text-[11px] font-bold  tracking-wider text-[#3B5030]">
                       📸 Save your photo evidence first
                     </p>
-                    <p className="mt-1 text-[11px] font-bold leading-snug text-[#263850]/75">
+                    <p className="mt-1 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                       Browsers can't attach files automatically to a
                       mailto link, so tap <strong>Save</strong> on each
                       photo below (they're already stripped of GPS/EXIF)
@@ -284,17 +284,17 @@ export function FoodHygienePage() {
                       {images.map((img, i) => (
                         <div
                           key={i}
-                          className="relative aspect-square overflow-hidden border border-[#263850] bg-black shadow-sm"
+                          className="relative aspect-square overflow-hidden border border-[#3B5030] bg-black shadow-sm"
                         >
                           <img src={img.dataUrl} alt="" className="h-full w-full object-cover" />
                           <button
                             type="button"
                             onClick={() => downloadPhoto(img, i)}
-                            className="absolute bottom-1 right-1 flex items-center gap-1 border-[2px] border-[#263850] bg-[#9DB2BE] px-1.5 py-0.5 text-[9px] font-bold  text-[#263850] shadow-sm transition hover:bg-[#9DB2BE]"
+                            className="absolute bottom-1 right-1 flex items-center gap-1 border-[2px] border-[#3B5030] bg-[#6E8C57] px-1.5 py-0.5 text-[9px] font-bold  text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"
                           >
                             <Download className="h-3 w-3" strokeWidth={3} /> Save
                           </button>
-                          <span className="absolute bottom-1 left-1 border-[2px] border-[#263850] bg-[#F5F8FA] px-1 py-0.5 text-[9px] font-bold  text-[#263850]">
+                          <span className="absolute bottom-1 left-1 border-[2px] border-[#3B5030] bg-[#FFFFFF] px-1 py-0.5 text-[9px] font-bold  text-[#3B5030]">
                             {i + 1}
                           </span>
                         </div>
@@ -303,7 +303,7 @@ export function FoodHygienePage() {
                     <button
                       type="button"
                       onClick={downloadAllPhotos}
-                      className="mt-2 inline-flex items-center gap-1.5 border border-[#263850] bg-[#F5F8FA] px-3 py-1.5 text-[10px] font-bold  tracking-wide text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                      className="mt-2 inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <Download className="h-3 w-3" strokeWidth={3} /> Save all photos ({images.length})
                     </button>
@@ -316,7 +316,7 @@ export function FoodHygienePage() {
                       href={grievancePortal}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#263850] bg-[#9DB2BE] px-3 py-2 text-[11px] font-bold  tracking-wide text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                      className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#6E8C57] px-3 py-2 text-[11px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> Open grievance portal
                     </a>
@@ -324,7 +324,7 @@ export function FoodHygienePage() {
                   {grievanceMailto && (
                     <a
                       href={grievanceMailto}
-                      className="inline-flex items-center gap-1.5 border border-[#263850] bg-white px-3 py-2 text-[11px] font-bold  tracking-wide text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                      className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-white px-3 py-2 text-[11px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <Mail className="h-3.5 w-3.5" /> Pre-filled email to info@blr.amrita.edu
                     </a>
@@ -336,14 +336,14 @@ export function FoodHygienePage() {
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 onClick={reset}
-                className="border border-[#263850] bg-[#9DB2BE] px-4 py-2.5 text-xs font-bold  tracking-wide text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                className="border border-[#3B5030] bg-[#6E8C57] px-4 py-2.5 text-xs font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
               >
                 Submit another
               </button>
               {mailto && (
                 <a
                   href={mailto}
-                  className="border border-[#263850] bg-white px-4 py-2.5 text-xs font-bold  tracking-wide text-[#263850] shadow-sm transition hover:bg-[#9DB2BE]"
+                  className="border border-[#3B5030] bg-white px-4 py-2.5 text-xs font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"
                 >
                   Re-open mail app
                 </a>
@@ -393,10 +393,10 @@ export function FoodHygienePage() {
                     key={S.id}
                     onClick={() => setSeverity(S.id)}
                     className={cn(
-                      'flex items-center justify-center border border-[#263850] px-2 py-2.5 text-xs font-bold  tracking-wide shadow-sm transition',
+                      'flex items-center justify-center border border-[#3B5030] px-2 py-2.5 text-xs font-bold  tracking-wide shadow-sm transition',
                       severity === S.id
                         ? `${S.color} shadow-sm translate-x-[2px] translate-y-[2px]`
-                        : 'bg-white text-[#263850] hover:-translate-y-0.5',
+                        : 'bg-white text-[#3B5030] hover:-translate-y-0.5',
                     )}
                   >
                     {S.label}
@@ -413,7 +413,7 @@ export function FoodHygienePage() {
                 onChange={(e) => setWhenHappened(e.target.value)}
                 placeholder="e.g. Breakfast today, Dinner 12th Oct, Just now"
                 maxLength={120}
-                className="w-full border border-[#263850] bg-white px-3 py-2.5 text-sm font-semibold text-[#263850] shadow-sm outline-none placeholder:text-[#263850]/40 focus:bg-[#F5F8FA]"
+                className="w-full border border-[#3B5030] bg-white px-3 py-2.5 text-sm font-semibold text-[#3B5030] shadow-sm outline-none placeholder:text-[#3B5030]/40 focus:bg-[#FFFFFF]"
               />
             </Section>
 
@@ -425,7 +425,7 @@ export function FoodHygienePage() {
                 onChange={(e) => setDietary(e.target.value)}
                 placeholder="e.g. Jain / vegan / gluten allergy / found egg in veg"
                 maxLength={200}
-                className="w-full border border-[#263850] bg-white px-3 py-2.5 text-sm font-semibold text-[#263850] shadow-sm outline-none placeholder:text-[#263850]/40 focus:bg-[#F5F8FA]"
+                className="w-full border border-[#3B5030] bg-white px-3 py-2.5 text-sm font-semibold text-[#3B5030] shadow-sm outline-none placeholder:text-[#3B5030]/40 focus:bg-[#FFFFFF]"
               />
             </Section>
 
@@ -437,9 +437,9 @@ export function FoodHygienePage() {
                 rows={4}
                 maxLength={1800}
                 placeholder="What did you see/taste? One or two lines is enough."
-                className="w-full resize-none border border-[#263850] bg-white px-3 py-2.5 text-sm font-semibold text-[#263850] shadow-sm outline-none placeholder:text-[#263850]/40 focus:bg-[#F5F8FA]"
+                className="w-full resize-none border border-[#3B5030] bg-white px-3 py-2.5 text-sm font-semibold text-[#3B5030] shadow-sm outline-none placeholder:text-[#3B5030]/40 focus:bg-[#FFFFFF]"
               />
-              <div className="mt-1 text-right text-[10px] font-bold text-[#263850]/60">
+              <div className="mt-1 text-right text-[10px] font-bold text-[#3B5030]/60">
                 {description.length}/1800
               </div>
             </Section>
@@ -473,18 +473,18 @@ export function FoodHygienePage() {
                 {images.map((img, i) => (
                   <div
                     key={i}
-                    className="relative aspect-square overflow-hidden border border-[#263850] bg-black shadow-sm"
+                    className="relative aspect-square overflow-hidden border border-[#3B5030] bg-black shadow-sm"
                   >
                     <img src={img.dataUrl} alt="" className="h-full w-full object-cover" />
                     <button
                       type="button"
                       aria-label="Remove photo"
                       onClick={() => removeImage(i)}
-                      className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center border-[2px] border-[#263850] bg-[#536B80] text-white shadow-sm transition hover:bg-[#b91c1c]"
+                      className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center border-[2px] border-[#3B5030] bg-[#3B5030] text-white shadow-sm transition hover:bg-[#b91c1c]"
                     >
                       <X className="h-3 w-3" strokeWidth={3} />
                     </button>
-                    <span className="absolute bottom-1 left-1 border-[2px] border-[#263850] bg-[#F5F8FA] px-1 py-0.5 text-[9px] font-bold  text-[#263850]">
+                    <span className="absolute bottom-1 left-1 border-[2px] border-[#3B5030] bg-[#FFFFFF] px-1 py-0.5 text-[9px] font-bold  text-[#3B5030]">
                       {img.sizeKb}KB
                     </span>
                   </div>
@@ -494,7 +494,7 @@ export function FoodHygienePage() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#263850] bg-[#DDE5ED] text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                      className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#3B5030] bg-[#FBF6DC] text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <Camera className="h-5 w-5" strokeWidth={2.5} />
                       <span className="text-[10px] font-bold  leading-tight">Take photo</span>
@@ -502,7 +502,7 @@ export function FoodHygienePage() {
                     <button
                       type="button"
                       onClick={() => document.getElementById('fh-gallery-input')?.click()}
-                      className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#263850] bg-[#DDE5ED] text-[#263850] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#9DB2BE]"
+                      className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#3B5030] bg-[#FBF6DC] text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <ImagePlus className="h-5 w-5" strokeWidth={2.5} />
                       <span className="text-[10px] font-bold  leading-tight">Upload from gallery</span>
@@ -510,13 +510,13 @@ export function FoodHygienePage() {
                   </>
                 )}
                 {imageProcessing && (
-                  <div className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#263850] bg-[#DDE5ED] text-[#263850] shadow-sm">
+                  <div className="flex aspect-square flex-col items-center justify-center gap-1 border border-dashed border-[#3B5030] bg-[#FBF6DC] text-[#3B5030] shadow-sm">
                     <Loader2 className="h-5 w-5 animate-spin" />
                     <span className="text-[10px] font-bold  leading-tight">Scrubbing…</span>
                   </div>
                 )}
               </div>
-              <p className="mt-2 flex items-start gap-1.5 text-[11px] font-bold leading-snug text-[#263850]/75">
+              <p className="mt-2 flex items-start gap-1.5 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f766e]" />
                 Photos are re-encoded in your browser before upload — EXIF
                 metadata (GPS location, camera serial, time, phone model) is
@@ -531,7 +531,7 @@ export function FoodHygienePage() {
             </Section>
 
             {error && (
-              <div className="border border-[#263850] bg-[#536B80]/10 px-3 py-2 text-xs font-bold text-[#b91c1c] shadow-sm">
+              <div className="border border-[#3B5030] bg-[#3B5030]/10 px-3 py-2 text-xs font-bold text-[#b91c1c] shadow-sm">
                 {error}
               </div>
             )}
@@ -542,9 +542,9 @@ export function FoodHygienePage() {
                 type="submit"
                 disabled={!canSubmit}
                 className={cn(
-                  'group flex w-full items-center justify-center gap-2 border border-[#263850] px-5 py-4 text-sm font-bold  tracking-wider shadow-sm transition',
+                  'group flex w-full items-center justify-center gap-2 border border-[#3B5030] px-5 py-4 text-sm font-bold  tracking-wider shadow-sm transition',
                   canSubmit
-                    ? 'bg-[#9DB2BE] text-[#263850] hover:-translate-y-0.5 hover:bg-[#9DB2BE] shadow-sm'
+                    ? 'bg-[#6E8C57] text-[#3B5030] hover:-translate-y-0.5 hover:bg-[#6E8C57] shadow-sm'
                     : 'cursor-not-allowed bg-[#e2e8f0] text-[#94a3b8] shadow-sm',
                 )}
               >
@@ -558,7 +558,7 @@ export function FoodHygienePage() {
                   </>
                 )}
               </button>
-              <p className="mt-3 text-center text-[11px] font-bold text-[#263850]/60">
+              <p className="mt-3 text-center text-[11px] font-bold text-[#3B5030]/60">
                 By sending you confirm this is a genuine food-safety concern.
                 Abuse (spam / hoaxes) is rate-limited per network but never
                 traced back to you.
@@ -573,8 +573,8 @@ export function FoodHygienePage() {
 
 function Section({ title, icon: Icon, children }: { title: string; icon: any; children: React.ReactNode }) {
   return (
-    <fieldset className="border border-[#263850] bg-[#F5F8FA] p-4 shadow-sm">
-      <legend className="flex items-center gap-2 bg-[#9DB2BE] px-2 py-1 text-xs font-bold  tracking-wider text-[#263850] shadow-sm">
+    <fieldset className="border border-[#3B5030] bg-[#FFFFFF] p-4 shadow-sm">
+      <legend className="flex items-center gap-2 bg-[#6E8C57] px-2 py-1 text-xs font-bold  tracking-wider text-[#3B5030] shadow-sm">
         <Icon className="h-3.5 w-3.5" strokeWidth={3} /> {title}
       </legend>
       <div className="mt-2">{children}</div>
@@ -588,10 +588,10 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       onClick={onClick}
       className={cn(
-        'flex items-center gap-2 border border-[#263850] px-2.5 py-2 text-[11px] font-bold  tracking-wide shadow-sm transition',
+        'flex items-center gap-2 border border-[#3B5030] px-2.5 py-2 text-[11px] font-bold  tracking-wide shadow-sm transition',
         active
-          ? 'bg-[#9DB2BE] text-[#263850] shadow-sm translate-x-[2px] translate-y-[2px]'
-          : 'bg-white text-[#263850] hover:-translate-y-0.5 hover:bg-[#9DB2BE]',
+          ? 'bg-[#6E8C57] text-[#3B5030] shadow-sm translate-x-[2px] translate-y-[2px]'
+          : 'bg-white text-[#3B5030] hover:-translate-y-0.5 hover:bg-[#6E8C57]',
       )}
     >
       {children}

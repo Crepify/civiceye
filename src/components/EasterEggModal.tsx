@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useBrand } from '@/hooks/useBrand';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Monitor, Sparkles, DoorOpen, ArrowLeftRight, Code2, Heart, Rocket, Zap, Star } from 'lucide-react';
 
@@ -18,6 +19,14 @@ interface TeamMember {
   placeholder: string;
   funFact: string;
 }
+
+// CivicEye-only accent mapping (Amrita Eye keeps the original colors).
+const CIVIC_TONE: Record<string, string> = {
+  '#ffd630': '#6E8C57',
+  '#91dcc4': '#E8773A',
+  '#ef6b59': '#3B5030',
+  '#a78bfa': '#6E8C57',
+};
 
 const TEAM: TeamMember[] = [
   {
@@ -68,6 +77,7 @@ const TEAM: TeamMember[] = [
 ];
 
 export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
+  const { isAmrita } = useBrand();
   const [hovered, setHovered] = useState<string | null>(null);
 
   return (
@@ -85,7 +95,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-            className="relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-[24px] border border-white/10 bg-white p-6 shadow-[0_24px_64px_rgba(0,0,0,0.3)] dark:bg-[#111] sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-5xl overflow-auto rounded-[24px] border border-white/10 bg-white p-6 shadow-[0_24px_64px_rgba(0, 0, 0,0.3)] dark:bg-[#111] sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -127,13 +137,13 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                   className="group relative overflow-hidden rounded-[20px] border border-slate-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md dark:border-white/10 dark:bg-white/[0.04]"
                 >
                   <div className="absolute right-3 top-3 text-xl opacity-60">{member.emoji}</div>
-                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ background: member.color }}>
+                  <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-sm" style={{ background: isAmrita ? member.color : (CIVIC_TONE[member.color] ?? member.color) }}>
                     {member.animation === 'computer' ? <Monitor className="h-5 w-5 text-slate-900" /> : member.animation === 'swirl' ? <Sparkles className="h-5 w-5 text-slate-900" /> : member.animation === 'door' ? <DoorOpen className="h-5 w-5 text-slate-900" /> : <ArrowLeftRight className="h-5 w-5 text-slate-900" />}
                   </div>
                   <h3 className="text-[15px] font-bold tracking-tight text-slate-900 dark:text-white">{member.name}</h3>
-                  <p className="mt-0.5 text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">{member.role}</p>
+                  <p className={isAmrita ? "mt-0.5 text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400" : "mt-0.5 text-[11px] font-semibold tracking-widest text-slate-500 dark:text-slate-400"}>{member.role}</p>
                   {member.id === 'archit' ? (
-                    <p className="mt-1.5 rounded-full bg-[#ffd630]/20 px-2.5 py-1 text-[11px] font-bold text-[#8a6d00] dark:bg-[#ffd630]/10 dark:text-[#ffd630]">
+                    <p className={isAmrita ? "mt-1.5 rounded-full bg-[#ffd630]/20 px-2.5 py-1 text-[11px] font-bold text-[#8a6d00] dark:bg-[#ffd630]/10 dark:text-[#ffd630]" : "mt-1.5 rounded-full bg-[#6E8C57]/20 px-2.5 py-1 text-[11px] font-bold text-[#3B5030] dark:bg-[#6E8C57]/10 dark:text-[#6E8C57]"}>
                       {member.portfolio}
                     </p>
                   ) : null}
@@ -181,7 +191,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                         <motion.div
                           animate={hovered === member.id ? { rotate: 360 } : { rotate: 0 }}
                           transition={{ duration: 2, ease: 'linear', repeat: hovered === member.id ? Infinity : 0 }}
-                          className="absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#91dcc4]/60"
+                          className={isAmrita ? "absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#91dcc4]/60" : "absolute left-1/2 top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-[#E8773A]/60"}
                         />
                         <motion.div
                           initial={{ opacity: 0, scale: 0.8 }}
@@ -218,11 +228,11 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                           initial={{ x: 0 }}
                           animate={{ x: hovered === member.id ? '-92%' : '0%' }}
                           transition={{ type: 'spring', stiffness: 320, damping: 26 }}
-                          className="absolute inset-y-0 left-0 w-[55%] bg-[#ffd630] border-r border-slate-900/10 flex items-center justify-center shadow-[4px_0_12px_rgba(0,0,0,0.15)]"
+                          className={isAmrita ? "absolute inset-y-0 left-0 w-[55%] bg-[#ffd630] border-r border-slate-900/10 flex items-center justify-center shadow-[4px_0_12px_rgba(0, 0, 0,0.15)]" : "absolute inset-y-0 left-0 w-[55%] bg-[#6E8C57] border-r border-slate-900/10 flex items-center justify-center shadow-sm"}
                         >
                           <div className="flex flex-col items-center gap-1.5">
                             <DoorOpen className="h-6 w-6 text-slate-900" />
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-900">Door</span>
+                            <span className={isAmrita ? "text-[10px] font-bold uppercase tracking-widest text-slate-900" : "text-[10px] font-bold tracking-widest text-slate-900"}>Door</span>
                           </div>
                         </motion.div>
                         <AnimatePresence>
@@ -287,7 +297,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
               </h3>
               <div className="mt-3 space-y-3 text-[13px] leading-relaxed text-slate-300">
                 <p>
-                  Huge thanks to <a href="https://arena.ai" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#91dcc4] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white">arena.ai</a> — Agent Mode helped bring CivicEye to life. It’s a fun, powerful way to build with AI, handling code, builds, and deploys while we focused on the fun parts.
+                  Huge thanks to <a href="https://arena.ai" target="_blank" rel="noopener noreferrer" className={isAmrita ? "font-semibold text-[#91dcc4] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white" : "font-semibold text-[#E8773A] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white"}>arena.ai</a> — Agent Mode helped bring CivicEye to life. It’s a fun, powerful way to build with AI, handling code, builds, and deploys while we focused on the fun parts.
                 </p>
                 <p className="text-slate-400">
                   Also thanks to OpenStreetMap contributors and Amrita faculty for the public data that makes the campus map possible.
@@ -295,8 +305,8 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-slate-900">Built with passion</span>
-                <span className="rounded-full bg-[#ffd630] px-3 py-1 text-xs font-bold text-slate-900">No corners cut</span>
-                <span className="rounded-full bg-[#91dcc4] px-3 py-1 text-xs font-bold text-slate-900">Startup quality</span>
+                <span className={isAmrita ? "rounded-full bg-[#ffd630] px-3 py-1 text-xs font-bold text-slate-900" : "rounded-full bg-[#6E8C57] px-3 py-1 text-xs font-bold text-slate-900"}>No corners cut</span>
+                <span className={isAmrita ? "rounded-full bg-[#91dcc4] px-3 py-1 text-xs font-bold text-slate-900" : "rounded-full bg-[#E8773A] px-3 py-1 text-xs font-bold text-slate-900"}>Startup quality</span>
                 <span className="rounded-full bg-[#A51636] px-3 py-1 text-xs font-bold text-white">arena.ai ❤️</span>
               </div>
             </div>

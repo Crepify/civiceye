@@ -9,6 +9,7 @@ import { clamp, cn } from '@/utils/cn';
 import { GoogleMapView } from './GoogleMapView';
 import { FallbackMapView } from './FallbackMapView';
 import { Loader } from '../Loader';
+import { useBrand } from '@/hooks/useBrand';
 
 export interface MapViewHandle {
   /** Fly to a place query and draw a blackout dim around it. */
@@ -56,6 +57,7 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
   },
   ref,
 ) {
+  const { isAmrita } = useBrand();
   const status = useGoogleMapsStatus();
   const toast = useToast();
   const controlled = centerProp !== undefined && zoomProp !== undefined;
@@ -168,7 +170,7 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
           visible after a place search. Lets users clear the blackout
           without leaving the map area. */}
       {status === 'ready' && searchLabel ? (
-        <div className="pointer-events-none absolute left-3 top-3 z-30 flex items-center gap-2 rounded-lg border-2 border-[#172b44] bg-[#ffd630] px-3 py-1.5 text-xs font-black shadow-[3px_3px_0_#172b44]">
+        <div className={isAmrita ? "pointer-events-none absolute left-3 top-3 z-30 flex items-center gap-2 rounded-lg border-2 border-[#172b44] bg-[#ffd630] px-3 py-1.5 text-xs font-black shadow-[3px_3px_0_#172b44]" : "pointer-events-none absolute left-3 top-3 z-30 flex items-center gap-2 rounded-lg border-2 border-[#3B5030] bg-[#6E8C57] px-3 py-1.5 text-xs font-bold shadow-sm"}>
           <Navigation className="h-3.5 w-3.5" /> Focus: {searchLabel}
           <button
             onClick={clearFocus}
