@@ -851,3 +851,50 @@ html.low-data .low-data-hide {
   }
 }
 
+
+/* ------------------------------------------------------------------ */
+/* CivicEye motion & emphasis. Animates only transform and opacity,    */
+/* uses custom ease-out curves, and is disabled for reduced motion.    */
+/* Scoped to CivicEye (html:not(.amrita)); Amrita Eye is unaffected.   */
+/* ------------------------------------------------------------------ */
+@keyframes ce-word { from { opacity: 0; transform: translateY(0.4em); } to { opacity: 1; transform: none; } }
+@keyframes ce-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+html:not(.amrita) .ce-word {
+  display: inline-block;
+  opacity: 0;
+  animation: ce-word 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+html:not(.amrita) .ce-hero {
+  background:
+    radial-gradient(60rem 32rem at 88% -10%, rgba(255, 122, 26, 0.22), transparent 60%),
+    radial-gradient(44rem 28rem at -6% 12%, rgba(217, 47, 62, 0.12), transparent 60%),
+    linear-gradient(180deg, #FFF6E0 0%, #FBF6DC 100%);
+}
+html:not(.amrita) .ce-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+html:not(.amrita) .ce-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -16px rgba(31, 42, 25, 0.45);
+}
+html:not(.amrita) .ce-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, box-shadow 160ms ease;
+}
+html:not(.amrita) .ce-btn:active { transform: scale(0.97); }
+
+/* Scroll-linked reveal for sections (progressive: browsers without scroll timelines show content as-is). */
+@supports (animation-timeline: view()) {
+  html:not(.amrita) section:not(.ce-hero) {
+    animation: ce-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 30%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.amrita) .ce-word { animation: none; opacity: 1; }
+  html:not(.amrita) section { animation: none !important; }
+  html:not(.amrita) .ce-lift:hover,
+  html:not(.amrita) .ce-btn:active { transform: none; }
+}
