@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera, MapPin, ShieldAlert, Sparkles, Users } from 'lucide-react';
+import { Camera, Check, MapPin, ShieldAlert, Sparkles, Users } from 'lucide-react';
 import { useReports } from '@/hooks/useReports';
 import { useBrand } from '@/hooks/useBrand';
 import { useAuth } from '@/hooks/useAuth';
@@ -166,10 +166,13 @@ export function Landing() {
               <Link to="/report" className={primaryBtn}>Report an issue</Link>
               <Link to="/map" className={secondaryBtn}><MapPin className="h-4 w-4" /> Explore the map</Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#536B80]">
-              <li>Free for citizens</li>
-              <li>Verified by neighbours</li>
-              <li>Shared with authorities</li>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-[#536B80]">
+              {['Free for citizens', 'Verified by neighbours', 'Shared with authorities'].map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#DDE5ED] text-[#263850]"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                  {item}
+                </li>
+              ))}
             </ul>
           </div>
           <div className="relative overflow-hidden rounded-3xl border border-[#DDE5ED] bg-[#263850] shadow-xl">
@@ -186,7 +189,7 @@ export function Landing() {
       </section>
 
       {/* Founders / about */}
-      <section id="about-us" aria-labelledby="about-us-title" className="border-y border-[#DDE5ED] bg-white py-16 sm:py-20">
+      <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#DDE5ED] bg-white py-16 sm:py-20">
         <div className="section-pad">
           <p className={eyebrow}>About us</p>
           <h2 id="about-us-title" className={`mt-3 ${sectionTitle}`}>Built by four founders for one city.</h2>
@@ -271,7 +274,7 @@ export function Landing() {
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(([number, title, text]) => (
             <li key={title} className={`${card} min-h-48 p-5`}>
-              <p className="text-sm font-semibold text-[#9DB2BE]">{number}</p>
+              <span className="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full bg-[#DDE5ED] px-2 text-xs font-bold text-[#263850]">{number}</span>
               <h3 className="mt-4 text-lg font-semibold text-[#263850]">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#536B80]">{text}</p>
             </li>
@@ -359,7 +362,7 @@ export function Landing() {
       </section>
 
       {/* FAQ — mirrors the FAQPage JSON-LD for "/" */}
-      <section aria-labelledby="home-faq" className="mx-auto max-w-5xl px-5 pb-16">
+      <section aria-labelledby="home-faq" className="scroll-mt-24 mx-auto max-w-5xl px-5 pb-16">
         <h2 id="home-faq" className={sectionTitle}>Questions, answered</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {(seoConfig.publicRoutes.find((r) => r.path === '/')?.faq ?? []).map((f) => (
