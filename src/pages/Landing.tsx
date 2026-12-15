@@ -203,7 +203,7 @@ export function Landing() {
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#3B5030] sm:text-lg">{mission}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-xl bg-[#FBF6DC] px-4 py-2.5 text-xs font-semibold text-[#3B5030]">
-              <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women — alerts local law enforcement
+              <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women — one tap calls 112
             </span>
             <Link to="/about#creators" className={secondaryBtn}><Users className="h-4 w-4" /> Meet the founders</Link>
             <Link to="/contact" className={secondaryBtn}>Talk to the team</Link>
