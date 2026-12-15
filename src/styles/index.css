@@ -943,3 +943,28 @@ html:not(.amrita).dark .border-\[\#3B5030\] { border-color: #6E8C57 !important; 
 html:not(.amrita).dark .border-\[\#3B5030\]\/30, html:not(.amrita).dark .border-\[\#3B5030\]\/50 { border-color: rgba(255, 245, 220, 0.35) !important; }
 html:not(.amrita).dark .border-\[\#6E8C57\] { border-color: #3A3832 !important; }
 html:not(.amrita).dark .border-\[\#6E8C57\]\/30, html:not(.amrita).dark .border-\[\#6E8C57\]\/50 { border-color: rgba(255, 245, 220, 0.35) !important; }
+
+/* ------------------------------------------------------------------ */
+/* CivicEye page background: one continuous warm gradient behind the   */
+/* whole page (no hard edge under the hero), and a full-width hero     */
+/* that uses the side margins. CivicEye only.                          */
+/* ------------------------------------------------------------------ */
+html:not(.amrita) body {
+  background:
+    radial-gradient(70rem 40rem at 90% -5%, rgba(255, 122, 26, 0.16), transparent 60%),
+    radial-gradient(60rem 36rem at -5% 35%, rgba(217, 47, 62, 0.08), transparent 60%),
+    linear-gradient(180deg, #FFF6E0 0%, #FBF6DC 50%, #F6EDD2 100%) fixed;
+}
+html:not(.amrita).dark body {
+  background:
+    radial-gradient(70rem 40rem at 90% -5%, rgba(255, 122, 26, 0.10), transparent 60%),
+    radial-gradient(60rem 36rem at -5% 35%, rgba(217, 47, 62, 0.06), transparent 60%),
+    linear-gradient(180deg, #1C1B17 0%, #15140F 50%, #121110 100%) fixed;
+}
+html:not(.amrita) .ce-hero,
+html:not(.amrita).dark .ce-hero {
+  background: none;
+  max-width: none;
+  padding-left: clamp(1.25rem, 4vw, 4rem);
+  padding-right: clamp(1.25rem, 4vw, 4rem);
+}
