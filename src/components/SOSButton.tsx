@@ -16,17 +16,18 @@ import { cn } from '@/utils/cn';
  * a location. It uses the existing `security` category to avoid a database
  * migration while clearly labelling the report as an SOS emergency.
  */
-export function SOSButton() {
+function useSendSos(onSent?: () => void) {
   const { user, profile } = useAuth();
   const { isAmrita } = useBrand();
   const { addReport } = useReports();
   const toast = useToast();
-  const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
 
-  if (!user) return null;
-
   const sendSOS = async () => {
+    if (!user) {
+      toast.error('Sign in to alert CivicEye', 'Your location is only shared with CivicEye when you are signed in. Call 112 for immediate help.');
+      return;
+    }
     if (sending) return;
     setSending(true);
     try {
@@ -66,7 +67,7 @@ export function SOSButton() {
         },
       });
 
-      setOpen(false);
+      onSent?.();
       toast.success(
         'SOS report sent',
         `${report.code ?? 'Emergency report'} was created at ${locationName}.`,
@@ -80,6 +81,16 @@ export function SOSButton() {
       setSending(false);
     }
   };
+
+  return { sendSOS, sending, isAmrita, user };
+}
+
+/** Amrita Eye: unchanged confirmation flow. */
+function AmritaSOSButton() {
+  const [open, setOpen] = useState(false);
+  const { sendSOS, sending, user } = useSendSos(() => setOpen(false));
+
+  if (!user) return null;
 
   return (
     <>
@@ -181,4 +192,53 @@ export function SOSButton() {
       </AnimatePresence>
     </>
   );
+}
+
+/**
+ * CivicEye SOS: one tap. The button is a real "tel:112" link, so it dials the
+ * emergency number immediately (phones ask for the usual call confirmation).
+ * Signed-in users also send their GPS location as a critical report in the same tap.
+ * Shown to everyone, including signed-out visitors.
+ */
+function CivicSOSButton() {
+  const { sendSOS, sending, user } = useSendSos();
+  const toast = useToast();
+  const shareLocation = async () => {
+    const location = await requestLocation(10000);
+    if (location.status !== 'success' || !location.coords) {
+      toast.error('Location unavailable', location.error ?? 'Turn on location access, or call 112 now.');
+      return;
+    }
+    const { lat, lng } = location.coords;
+    const link = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
+    const text = `SOS - I need help. My location: ${link}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success('Location copied', 'Share it with someone you trust. Call 112 if you are in danger.');
+    } catch {
+      toast.success('Location ready', link);
+    }
+  };
+  return (
+    <a
+      href="tel:112"
+      onClick={() => {
+        if (sending) return;
+        if (user) void sendSOS();
+        else void shareLocation();
+      }}
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-white bg-rose-600 px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_14px_40px_-10px_rgba(225,29,72,0.75)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:bottom-7 sm:right-7"
+      aria-label="SOS: call 112 now"
+      title="Call 112 now"
+    >
+      <Siren className="h-5 w-5" />
+      SOS · 112
+    </a>
+  );
+}
+
+/** Global SOS: one tap on CivicEye, the original confirmation flow on Amrita Eye. */
+export function SOSButton() {
+  const { isAmrita } = useBrand();
+  return isAmrita ? <AmritaSOSButton /> : <CivicSOSButton />;
 }
