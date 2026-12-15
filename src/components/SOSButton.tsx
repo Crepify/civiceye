@@ -227,11 +227,12 @@ function CivicSOSButton() {
         if (user) void sendSOS();
         else void shareLocation();
       }}
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-white bg-rose-600 px-5 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_14px_40px_-10px_rgba(225,29,72,0.75)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 sm:bottom-7 sm:right-7"
+      style={{ top: 'calc(var(--nav-height) + 0.75rem)' }}
+      className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border-2 border-white bg-rose-600 px-9 py-4 text-lg font-extrabold uppercase tracking-wider text-white shadow-[0_14px_40px_-10px_rgba(225,29,72,0.8)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose-300"
       aria-label="SOS: call 112 now"
       title="Call 112 now"
     >
-      <Siren className="h-5 w-5" />
+      <Siren className="h-6 w-6" />
       SOS · 112
     </a>
   );
