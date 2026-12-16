@@ -968,3 +968,11 @@ html:not(.amrita).dark .ce-hero {
   padding-left: clamp(1.25rem, 4vw, 4rem);
   padding-right: clamp(1.25rem, 4vw, 4rem);
 }
+
+/* CivicEye: every section uses the full width (same side padding as the hero). */
+html:not(.amrita) .section-pad,
+html:not(.amrita) section[aria-labelledby="home-faq"] {
+  max-width: none;
+  padding-left: clamp(1.25rem, 4vw, 4rem);
+  padding-right: clamp(1.25rem, 4vw, 4rem);
+}
