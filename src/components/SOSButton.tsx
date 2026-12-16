@@ -227,7 +227,7 @@ function CivicSOSButton() {
         if (user) void sendSOS();
         else void shareLocation();
       }}
-      style={{ top: 'calc(var(--nav-height) + 0.5rem)' }}
+      style={{ top: 'calc(var(--nav-height) + 1.5rem)' }}
       className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white bg-rose-600 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_-10px_rgba(225,29,72,0.8)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
       aria-label="SOS: call 112 now"
       title="Call 112 now"
