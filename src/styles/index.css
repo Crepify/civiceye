@@ -981,3 +981,17 @@ html:not(.amrita) section[aria-labelledby="home-faq"] {
 html:not(.amrita) {
   --nav-height: 5.5rem;
 }
+
+/* CivicEye logo: palette gradient tile, calm (no pulse), red→orange accent word, tidy tagline. */
+html:not(.amrita) .logo-mark {
+  background-image: linear-gradient(135deg, #FF4D5E 0%, #D92F3E 55%, #FF7A1A 100%);
+  box-shadow: 0 8px 18px -8px rgba(217, 47, 62, 0.6);
+  animation: none;
+}
+html:not(.amrita) .text-gradient {
+  background-image: linear-gradient(to right, #D92F3E, #FF7A1A);
+}
+html:not(.amrita) .logo-tagline {
+  max-width: 13rem;
+  line-height: 1.25;
+}
