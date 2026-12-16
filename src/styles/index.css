@@ -992,14 +992,5 @@ html:not(.amrita) .text-gradient {
   background-image: linear-gradient(to right, #D92F3E, #FF7A1A);
 }
 html:not(.amrita) .logo-tagline {
-  max-width: 8.5rem;
   line-height: 1.25;
-  overflow: hidden;
-}
-@media (min-width: 640px) {
-  html:not(.amrita) .logo-tagline {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
 }
