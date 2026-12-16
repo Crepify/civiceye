@@ -994,3 +994,8 @@ html:not(.amrita) .text-gradient {
 html:not(.amrita) .logo-tagline {
   line-height: 1.25;
 }
+
+/* CivicEye: when the navbar shrinks into the scrolled pill, hide the tagline so the logo stays on one clean line. */
+html:not(.amrita) header nav.glass-strong .logo-tagline {
+  display: none !important;
+}
