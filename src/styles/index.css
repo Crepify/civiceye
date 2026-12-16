@@ -976,3 +976,8 @@ html:not(.amrita) section[aria-labelledby="home-faq"] {
   padding-left: clamp(1.25rem, 4vw, 4rem);
   padding-right: clamp(1.25rem, 4vw, 4rem);
 }
+
+/* CivicEye navbar is 88px tall (56px bar + top/bottom padding). Pages clear it with this value. */
+html:not(.amrita) {
+  --nav-height: 5.5rem;
+}
