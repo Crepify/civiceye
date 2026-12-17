@@ -166,7 +166,7 @@ export const MapView = forwardRef<MapViewHandle, MapViewProps>(function MapView(
         />
       )}
 
-      {/* "Focus: <place>" pill on the map — small, dismissable, only
+      {/* "Focus: <place>" pill on the map, small, dismissable, only
           visible after a place search. Lets users clear the blackout
           without leaving the map area. */}
       {status === 'ready' && searchLabel ? (

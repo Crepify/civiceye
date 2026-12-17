@@ -34,7 +34,7 @@ export function CommunityReviews() {
       <SectionHeading
         eyebrow="Community reviews"
         title="What users say about reported issues"
-        description="Real reviews from citizens — every report page has its own review thread where neighbours agree or disagree."
+        description="Real reviews from citizens, every report page has its own review thread where neighbours agree or disagree."
       />
 
       {reviews === null ? (
@@ -67,7 +67,7 @@ export function CommunityReviews() {
           {reviews.map((review, i) => (
             <Reveal key={review.id} delay={(i % 3) * 0.1}>
               <figure className="card flex h-full flex-col p-6">
-                <div className="mb-3 flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wide text-slate-400">
+ <div className="mb-3 flex items-center justify-between gap-2 text-xs font-bold text-slate-400">
                   <span>{review.authorName}</span>
                   <span className="font-medium normal-case">{timeAgo(review.date)}</span>
                 </div>

@@ -42,7 +42,7 @@ export default function HeroProfilePage() {
         ].map(([l, n]) => (
           <div key={l as string} className="card p-4 text-center">
             <p className="text-3xl font-extrabold tabular-nums text-slate-900 dark:text-white">{n}</p>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{l}</p>
+ <p className="text-xs font-bold text-slate-400">{l}</p>
           </div>
         ))}
       </div>
@@ -57,10 +57,10 @@ export default function HeroProfilePage() {
               <span className="min-w-0">
                 <span className="block truncate font-bold">{r.title}</span>
                 <span className="text-xs text-slate-500">
-                  {categoryById(r.category as CategoryId)?.label ?? r.category} · {new Date(r.created_at).toLocaleDateString('en-IN')}
+                  {categoryById(r.category as CategoryId)?.label ?? r.category}, {new Date(r.created_at).toLocaleDateString('en-IN')}
                 </span>
               </span>
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold uppercase dark:bg-white/10">{r.status}</span>
+ <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold dark:bg-white/10">{r.status}</span>
             </Link>
           </li>
         ))}

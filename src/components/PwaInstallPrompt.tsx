@@ -123,7 +123,7 @@ export function PwaInstallPrompt() {
                 <Download className={isAmrita ? "h-6 w-6 text-[#172b44]" : "h-6 w-6 text-[#3B5030]"} strokeWidth={2.5} />
               </div>
               <div className="min-w-0">
-                <p className={isAmrita ? "font-serif text-lg font-black uppercase leading-none text-[#172b44]" : "text-lg font-bold leading-none text-[#3B5030]"}>
+ <p className={isAmrita ? "font-serif text-lg font-black leading-none text-[#172b44]" : "text-lg font-bold leading-none text-[#3B5030]"}>
                   Install the app
                 </p>
                 <p className={isAmrita ? "mt-1.5 text-[12px] font-bold leading-snug text-[#172b44]/80" : "mt-1.5 text-[12px] font-bold leading-snug text-[#3B5030]/80"}>
@@ -137,7 +137,7 @@ export function PwaInstallPrompt() {
               {canNative ? (
                 <button
                   onClick={triggerInstall}
-                  className={isAmrita ? "flex w-full items-center justify-center gap-2 border-[3px] border-[#172b44] bg-[#ffd630] px-4 py-3 text-sm font-black uppercase tracking-wide text-[#172b44] shadow-[4px_4px_0_#172b44] transition hover:-translate-y-0.5 hover:bg-[#91dcc4]" : "flex w-full items-center justify-center gap-2 border border-[#3B5030] bg-[#6E8C57] px-4 py-3 text-sm font-bold tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"}
+ className={isAmrita ? "flex w-full items-center justify-center gap-2 border-[3px] border-[#172b44] bg-[#ffd630] px-4 py-3 text-sm font-black text-[#172b44] shadow-[4px_4px_0_#172b44] transition hover:-translate-y-0.5 hover:bg-[#91dcc4]" : "flex w-full items-center justify-center gap-2 border border-[#3B5030] bg-[#6E8C57] px-4 py-3 text-sm font-bold text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"}
                 >
                   <Download className="h-4 w-4" strokeWidth={3} /> Install CivicEye
                 </button>
@@ -164,20 +164,20 @@ export function PwaInstallPrompt() {
               <div className="flex items-stretch gap-2">
                 <button
                   onClick={dismissLater}
-                  className={isAmrita ? "flex-1 border-[3px] border-[#172b44] bg-white px-3 py-2 text-[11px] font-black uppercase tracking-wide text-[#172b44] shadow-[3px_3px_0_#172b44] transition hover:bg-[#91dcc4]" : "flex-1 border border-[#3B5030] bg-white px-3 py-2 text-[11px] font-bold tracking-wide text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"}
+ className={isAmrita ? "flex-1 border-[3px] border-[#172b44] bg-white px-3 py-2 text-[11px] font-black text-[#172b44] shadow-[3px_3px_0_#172b44] transition hover:bg-[#91dcc4]" : "flex-1 border border-[#3B5030] bg-white px-3 py-2 text-[11px] font-bold text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"}
                 >
                   Maybe later
                 </button>
                 <button
                   onClick={dismissForever}
-                  className={isAmrita ? "flex flex-1 items-center justify-center gap-1.5 border-[3px] border-[#172b44] bg-[#fff8e7] px-3 py-2 text-[11px] font-black uppercase tracking-wide text-[#172b44] shadow-[3px_3px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white" : "flex flex-1 items-center justify-center gap-1.5 border border-[#3B5030] bg-[#FBF6DC] px-3 py-2 text-[11px] font-bold tracking-wide text-[#3B5030] shadow-sm transition hover:bg-[#E8773A] hover:text-white"}
+ className={isAmrita ? "flex flex-1 items-center justify-center gap-1.5 border-[3px] border-[#172b44] bg-[#fff8e7] px-3 py-2 text-[11px] font-black text-[#172b44] shadow-[3px_3px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white" : "flex flex-1 items-center justify-center gap-1.5 border border-[#3B5030] bg-[#FBF6DC] px-3 py-2 text-[11px] font-bold text-[#3B5030] shadow-sm transition hover:bg-[#E8773A] hover:text-white"}
                 >
                   <BellOff className="h-3.5 w-3.5" /> Don't show again
                 </button>
               </div>
             </div>
 
-            <span className={isAmrita ? "absolute -right-3 -top-3 rotate-6 border-[3px] border-[#172b44] bg-[#ef6b59] px-2 py-1 text-[9px] font-black uppercase tracking-wider text-white shadow-[2px_2px_0_#172b44]" : "absolute -right-3 -top-3 border border-[#3B5030] bg-[#E8773A] px-2 py-1 text-[9px] font-bold tracking-wider text-white shadow-sm"}>
+ <span className={isAmrita ? "absolute -right-3 -top-3 rotate-6 border-[3px] border-[#172b44] bg-[#ef6b59] px-2 py-1 text-[9px] font-black text-white shadow-[2px_2px_0_#172b44]" : "absolute -right-3 -top-3 border border-[#3B5030] bg-[#E8773A] px-2 py-1 text-[9px] font-bold text-white shadow-sm"}>
               Free
             </span>
           </div>

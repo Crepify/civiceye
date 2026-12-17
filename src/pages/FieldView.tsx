@@ -76,7 +76,7 @@ export default function FieldView() {
           </button>
         ))}
       </div>
-      {list.length === 0 ? <p className="card p-6 text-center text-sm text-slate-500">Nothing open here. 🎉</p> : null}
+      {list.length === 0 ? <p className="card p-6 text-center text-sm text-slate-500">Nothing open here. </p> : null}
       <ul className="space-y-3">
         {list.map(({ r, d }) => (
           <li key={r.id} className="card overflow-hidden">

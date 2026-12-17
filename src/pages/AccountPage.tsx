@@ -228,7 +228,7 @@ export default function AccountPage() {
           </Field>
           <Check
             label="WhatsApp / SMS updates when my report changes status"
-            hint={flags.isOn('whatsapp_updates') ? undefined : 'Coming soon — we will start sending once the WhatsApp service is live.'}
+            hint={flags.isOn('whatsapp_updates') ? undefined : 'Coming soon, we will start sending once the WhatsApp service is live.'}
             checked={form.whatsapp_opt_in}
             onChange={(v) => setForm({ ...form, whatsapp_opt_in: v })}
           />
@@ -292,7 +292,7 @@ export default function AccountPage() {
                     {s.label}
                   </span>
                   <span className="text-xs text-slate-500">
-                    {s.radius_m >= 1000 ? `${s.radius_m / 1000} km` : `${s.radius_m} m`} radius · {s.categories?.length ? s.categories.join(', ') : 'all categories'} · {s.channels.join(', ')}
+                    {s.radius_m >= 1000 ? `${s.radius_m / 1000} km` : `${s.radius_m} m`} radius, {s.categories?.length ? s.categories.join(', ') : 'all categories'}, {s.channels.join(', ')}
                   </span>
                 </span>
                 <button
@@ -354,8 +354,8 @@ export default function AccountPage() {
                 <Link to={`/report/${r.id}`} className="min-w-0 flex-1">
                   <span className="block truncate font-bold text-slate-800 dark:text-slate-100">{r.title}</span>
                   <span className="text-xs text-slate-500">
-                    {r.code} · {prefs.t(`status.${r.status}` as 'status.pending')} {r.isAnonymous ? '· anonymous' : ''}
-                    {r.rejectionReason ? ` · reason: ${r.rejectionReason}` : ''}
+                    {r.code}, {prefs.t(`status.${r.status}` as 'status.pending')} {r.isAnonymous ? '· anonymous' : ''}
+                    {r.rejectionReason ? `, reason: ${r.rejectionReason}` : ''}
                   </span>
                 </Link>
                 <span className="flex gap-1">

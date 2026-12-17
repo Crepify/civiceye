@@ -97,7 +97,7 @@ function AmritaSOSButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-white bg-rose-600 px-4 py-3 text-sm font-extrabold uppercase tracking-wide text-white shadow-[0_14px_40px_-10px_rgba(225,29,72,0.75)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:ring-rose-500 sm:bottom-7 sm:right-7"
+ className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-white bg-rose-600 px-4 py-3 text-sm font-extrabold text-white shadow-[0_14px_40px_-10px_rgba(225,29,72,0.75)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:ring-rose-500 sm:bottom-7 sm:right-7"
         aria-label="Open SOS emergency report"
       >
         <Siren className="h-5 w-5" />
@@ -228,12 +228,12 @@ function CivicSOSButton() {
         else void shareLocation();
       }}
       style={{ top: 'calc(var(--nav-height) + 1.5rem)' }}
-      className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white bg-rose-600 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_8px_20px_-10px_rgba(225,29,72,0.8)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+ className="fixed left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white bg-rose-600 px-4 py-1.5 text-xs font-extrabold text-white shadow-[0_8px_20px_-10px_rgba(225,29,72,0.8)] transition hover:-translate-y-0.5 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
       aria-label="SOS: call 112 now"
       title="Call 112 now"
     >
       <Siren className="h-3.5 w-3.5" />
-      SOS · 112
+      SOS, 112
     </a>
   );
 }

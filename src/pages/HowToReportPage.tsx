@@ -15,7 +15,7 @@ const route = (seo.publicRoutes as Route[]).find((r) => r.path === '/how-to-repo
 export default function HowToReportPage() {
   return (
     <article className="section-pad pb-20 pt-10">
-      <PageHeader eyebrow="Guide · updated 2026" title={route.h1} icon={<ListOrdered className="h-4 w-4" />}>
+      <PageHeader eyebrow="Guide, updated 2026" title={route.h1} icon={<ListOrdered className="h-4 w-4" />}>
         <p data-speakable className="text-base leading-relaxed text-slate-600 dark:text-slate-300">
           {route.body}
         </p>
@@ -63,7 +63,7 @@ export default function HowToReportPage() {
             <ul className="mt-4 space-y-2 text-sm text-slate-600 dark:text-slate-300">
               {[
                 'Runs on independent cloud infrastructure, not on BBMP / GBA servers.',
-                'Works in any mobile browser — no app store download, no OTP to start.',
+                'Works in any mobile browser, no app store download, no OTP to start.',
                 'Drafts are saved on your phone; reports made offline are sent automatically later.',
                 'Low-data mode lets you report without a photo on a weak 2G/3G signal.',
                 'Every report gets a public link you can share with your ward councillor, RWA or on social media.',

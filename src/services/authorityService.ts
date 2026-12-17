@@ -236,7 +236,7 @@ export function escalationEmailText(
 
   const bodyLines = [
     opts.slaBreach
-      ? `⚠️ SLA BREACH ESCALATION (Level ${opts.level ?? 1}): This report has exceeded its response deadline and is being escalated to your office. Please review and act.`
+? ` SLA BREACH ESCALATION (Level ${opts.level ?? 1}): This report has exceeded its response deadline and is being escalated to your office. Please review and act.`
       : '',
     `${appName} — ${severityUpper} — ${report.code ?? report.id} — ${report.title}`,
     `Category: ${report.category} · Severity: ${severityUpper}`,
@@ -263,7 +263,7 @@ export function escalationWhatsAppTargets(
   const reportUrlValue = reportUrl(report);
   const ai = report.ai;
   const header = opts.slaBreach
-    ? `⚠️ SLA BREACH (L${opts.level ?? 1}) — `
+? ` SLA BREACH (L${opts.level ?? 1}) — `
     : '';
   const text = [
     `${header}${appName} — ${report.severity.toUpperCase()} — ${report.title}`,

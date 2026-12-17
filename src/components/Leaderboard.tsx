@@ -41,7 +41,7 @@ export function Leaderboard({ compact = false }: LeaderboardProps) {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="truncate text-xs font-bold text-slate-900 dark:text-white">{leader.author}</div>
-                <div className="truncate text-[10px] text-slate-500 dark:text-slate-400">{leader.verified} verified · {leader.votes} votes</div>
+                <div className="truncate text-[10px] text-slate-500 dark:text-slate-400">{leader.verified} verified, {leader.votes} votes</div>
               </div>
             </div>
           ))}
@@ -53,7 +53,7 @@ export function Leaderboard({ compact = false }: LeaderboardProps) {
   return (
     <div className="card h-full p-5">
       <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
-        <Trophy className="h-4 w-4 text-amber-500" /> Top Reporters — Leaderboard
+        <Trophy className="h-4 w-4 text-amber-500" /> Top Reporters: Leaderboard
       </h3>
       {!leaders.length ? (
         <p className="mt-4 rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500 dark:border-white/20 dark:text-slate-400">
@@ -68,13 +68,13 @@ export function Leaderboard({ compact = false }: LeaderboardProps) {
             </div>
             <div className="flex-1 min-w-0">
               <div className="truncate text-sm font-bold text-slate-900 dark:text-white">{leader.author}</div>
-              <div className="text-xs text-slate-500">{leader.count} reports · {leader.verified} verified · {leader.votes} votes</div>
+              <div className="text-xs text-slate-500">{leader.count} reports, {leader.verified} verified, {leader.votes} votes</div>
             </div>
             <div className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">{leader.verified} verified</div>
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-slate-500">Gamification: points for verified reports, badges, streaks — makes reporting fun and competitive.</p>
+      <p className="mt-3 text-xs text-slate-500">Gamification: points for verified reports, badges, streaks, makes reporting fun and competitive.</p>
     </div>
   );
 }

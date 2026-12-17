@@ -107,7 +107,7 @@ export function Community() {
         title={isAmrita ? 'Campus reports from your community' : 'Reports from your neighbours'}
         description={isAmrita
           ? 'Search verified campus reports, follow progress, and help the responsible team prioritize what needs attention.'
-          : 'Every report below is citizen-submitted and community-validated. Search, filter and vote — the numbers decide what gets fixed first. View AI annotation on each card.'}
+          : 'Every report below is citizen-submitted and community-validated. Search, filter and vote, the numbers decide what gets fixed first. View AI annotation on each card.'}
       />
 
       <section className="section-pad py-6 sm:py-8">
@@ -215,9 +215,9 @@ export function Community() {
               </div>
             ) : (
               <p className="mt-10 text-center text-xs font-medium text-slate-400">
-                Showing all {sorted.length} matching report{sorted.length === 1 ? '' : 's'} — the
+                Showing all {sorted.length} matching report{sorted.length === 1 ? '' : 's'}, the
                 end of the road
-                <span className="ml-1 inline-block">🛣️</span>
+                <span className="ml-1 inline-block"></span>
               </p>
             )}
           </>

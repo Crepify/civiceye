@@ -103,7 +103,7 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
         'logo-mark relative flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl shadow-glow transition-transform hover:scale-105 active:scale-95',
         brand === 'civiceye' ? 'animate-pulse' : '',
       )}
-      title={brand === 'civiceye' ? 'Triple-click for secret lab! 🎉' : undefined}
+      title={brand === 'civiceye' ? 'Triple-click for secret lab! ' : undefined}
     >
       {brand === 'civiceye' ? (
         <CivicEyeMark className="h-9 w-9" />
@@ -119,7 +119,7 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
         {meta.wordmarkPrefix}
         <span className="text-gradient">Eye</span>
       </span>
-      <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:block">
+ <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium text-slate-500 dark:text-slate-400 sm:block">
         {brand === 'civiceye' && meta.tagline.includes('better, ') ? (
           <>
             {meta.tagline.slice(0, meta.tagline.indexOf('better,') + 'better,'.length)}

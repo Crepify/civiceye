@@ -104,7 +104,7 @@ export function FoodHygienePage() {
     const remaining = ANON_IMAGE_LIMITS.maxFiles - images.length;
     const toProcess = Array.from(files).slice(0, remaining);
     if (files.length > remaining) {
-      setImageError(`You can attach at most ${ANON_IMAGE_LIMITS.maxFiles} photos — extra ones were skipped.`);
+      setImageError(`You can attach at most ${ANON_IMAGE_LIMITS.maxFiles} photos, extra ones were skipped.`);
     }
     setImageProcessing(true);
     const added: AnonImage[] = [];
@@ -174,7 +174,7 @@ export function FoodHygienePage() {
         setMailto(data.mailto);
         setRef(data.ref);
         setPhase('done');
-        toast.success('Opening your mail app…', 'Tap Send in your mail app — the message has no name or account attached.');
+        toast.success('Opening your mail app…', 'Tap Send in your mail app, the message has no name or account attached.');
         // Small delay so the toast paints before mailto: hijacks the tab.
         window.setTimeout(() => { window.location.href = data.mailto; }, 600);
         return;
@@ -201,7 +201,7 @@ export function FoodHygienePage() {
           animate={{ opacity: 1, y: 0 }}
           className="relative mb-5 border border-[#3B5030] bg-[#FFFFFF] p-5 shadow-sm sm:p-7"
         >
-          <span className="absolute -right-3 -top-3  border border-[#3B5030] bg-[#3B5030] px-2 py-1 text-[10px] font-bold  tracking-widest text-white shadow-sm">
+ <span className="absolute -right-3 -top-3 border border-[#3B5030] bg-[#3B5030] px-2 py-1 text-[10px] font-bold text-white shadow-sm">
             100% Anonymous
           </span>
           <div className="flex items-start gap-4">
@@ -215,9 +215,9 @@ export function FoodHygienePage() {
               <p className="mt-1.5 text-sm font-semibold leading-snug text-[#3B5030]/80">
                 Saw something off in the mess or canteen? Send it straight to
                 the campus food-safety helplines. No login, no name, no roll
-                number, no email — this box doesn't know who you are.
+                number, no email, this box doesn't know who you are.
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold  tracking-wider text-[#3B5030]">
+ <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold text-[#3B5030]">
                 <span className="inline-flex items-center gap-1"><Lock className="h-3 w-3" /> No account needed</span>
                 <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3 w-3" /> No IP / device tracked</span>
                 <span className="inline-flex items-center gap-1"><Send className="h-3 w-3" /> Goes direct to wardens</span>
@@ -257,20 +257,20 @@ export function FoodHygienePage() {
                 track. Clicking this is entirely optional. */}
             {(grievancePortal || grievanceMailto) && (
               <div className="mt-5 border border-dashed border-[#3B5030] bg-[#FBF6DC] p-3 shadow-sm">
-                <p className="text-[11px] font-bold  tracking-wider text-[#3B5030]">
+ <p className="text-[11px] font-bold text-[#3B5030]">
                   File on Amrita grievance portal (optional)
                 </p>
                 <p className="mt-1 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                   Tap to open the official Amrita contact / grievance page
-                  or a pre-filled email to info@blr.amrita.edu — useful if
+                  or a pre-filled email to info@blr.amrita.edu, useful if
                   you want a personal ticket number. <em>This one is NOT
                   anonymous</em> (it uses your mail app).
                 </p>
 
                 {images.length > 0 && (
                   <>
-                    <p className="mt-3 text-[11px] font-bold  tracking-wider text-[#3B5030]">
-                      📸 Save your photo evidence first
+ <p className="mt-3 text-[11px] font-bold text-[#3B5030]">
+                       Save your photo evidence first
                     </p>
                     <p className="mt-1 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                       Browsers can't attach files automatically to a
@@ -303,7 +303,7 @@ export function FoodHygienePage() {
                     <button
                       type="button"
                       onClick={downloadAllPhotos}
-                      className="mt-2 inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
+ className="mt-2 inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#FFFFFF] px-3 py-1.5 text-[10px] font-bold text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <Download className="h-3 w-3" strokeWidth={3} /> Save all photos ({images.length})
                     </button>
@@ -316,7 +316,7 @@ export function FoodHygienePage() {
                       href={grievancePortal}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#6E8C57] px-3 py-2 text-[11px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
+ className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-[#6E8C57] px-3 py-2 text-[11px] font-bold text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" /> Open grievance portal
                     </a>
@@ -324,7 +324,7 @@ export function FoodHygienePage() {
                   {grievanceMailto && (
                     <a
                       href={grievanceMailto}
-                      className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-white px-3 py-2 text-[11px] font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
+ className="inline-flex items-center gap-1.5 border border-[#3B5030] bg-white px-3 py-2 text-[11px] font-bold text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
                     >
                       <Mail className="h-3.5 w-3.5" /> Pre-filled email to info@blr.amrita.edu
                     </a>
@@ -336,14 +336,14 @@ export function FoodHygienePage() {
             <div className="mt-5 flex flex-wrap gap-2">
               <button
                 onClick={reset}
-                className="border border-[#3B5030] bg-[#6E8C57] px-4 py-2.5 text-xs font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
+ className="border border-[#3B5030] bg-[#6E8C57] px-4 py-2.5 text-xs font-bold text-[#3B5030] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#6E8C57]"
               >
                 Submit another
               </button>
               {mailto && (
                 <a
                   href={mailto}
-                  className="border border-[#3B5030] bg-white px-4 py-2.5 text-xs font-bold  tracking-wide text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"
+ className="border border-[#3B5030] bg-white px-4 py-2.5 text-xs font-bold text-[#3B5030] shadow-sm transition hover:bg-[#6E8C57]"
                 >
                   Re-open mail app
                 </a>
@@ -353,7 +353,7 @@ export function FoodHygienePage() {
         ) : (
           <form onSubmit={onSubmit} className="space-y-4">
             {/* Where */}
-            <Section title="1 · Where was it?" icon={MapPin}>
+            <Section title="1, Where was it?" icon={MapPin}>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {LOCATIONS.map((L) => (
                   <Chip
@@ -369,7 +369,7 @@ export function FoodHygienePage() {
             </Section>
 
             {/* What */}
-            <Section title="2 · What happened?" icon={AlertTriangle}>
+            <Section title="2, What happened?" icon={AlertTriangle}>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {ISSUES.map((I) => (
                   <Chip
@@ -385,7 +385,7 @@ export function FoodHygienePage() {
             </Section>
 
             {/* How bad */}
-            <Section title="3 · How bad?" icon={ShieldCheck}>
+            <Section title="3, How bad?" icon={ShieldCheck}>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {SEVERITIES.map((S) => (
                   <button
@@ -406,7 +406,7 @@ export function FoodHygienePage() {
             </Section>
 
             {/* When */}
-            <Section title="4 · When? (optional)" icon={Clock}>
+            <Section title="4, When? (optional)" icon={Clock}>
               <input
                 type="text"
                 value={whenHappened}
@@ -418,7 +418,7 @@ export function FoodHygienePage() {
             </Section>
 
             {/* Dietary note */}
-            <Section title="5 · Dietary note (if relevant, optional)" icon={Leaf}>
+            <Section title="5, Dietary note (if relevant, optional)" icon={Leaf}>
               <input
                 type="text"
                 value={dietary}
@@ -430,7 +430,7 @@ export function FoodHygienePage() {
             </Section>
 
             {/* Details */}
-            <Section title="6 · Short description" icon={UtensilsCrossed}>
+            <Section title="6, Short description" icon={UtensilsCrossed}>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -444,8 +444,8 @@ export function FoodHygienePage() {
               </div>
             </Section>
 
-            {/* Photos (optional — AI doesn't detect food hygiene) */}
-            <Section title="7 · Photo evidence (optional)" icon={Camera}>
+            {/* Photos (optional: AI doesn't detect food hygiene) */}
+            <Section title="7, Photo evidence (optional)" icon={Camera}>
               {/* Camera input: capture="environment" opens the rear camera
                   directly on phones for quick snaps. */}
               <input
@@ -457,7 +457,7 @@ export function FoodHygienePage() {
                 onChange={(e) => handleFiles(e.target.files)}
                 className="hidden"
               />
-              {/* Gallery input: NO capture attribute — on phones this
+              {/* Gallery input: NO capture attribute, on phones this
                   opens the photo library / Files / gallery picker so
                   users can attach screenshots, photos they took
                   earlier, or images from WhatsApp/DCIM. */}
@@ -518,7 +518,7 @@ export function FoodHygienePage() {
               </div>
               <p className="mt-2 flex items-start gap-1.5 text-[11px] font-bold leading-snug text-[#3B5030]/75">
                 <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0f766e]" />
-                Photos are re-encoded in your browser before upload — EXIF
+                Photos are re-encoded in your browser before upload: EXIF
                 metadata (GPS location, camera serial, time, phone model) is
                 wiped automatically. Max {ANON_IMAGE_LIMITS.maxFiles} photos.
                 Tap <strong>Take photo</strong> to snap one now, or <strong>Upload
@@ -574,7 +574,7 @@ export function FoodHygienePage() {
 function Section({ title, icon: Icon, children }: { title: string; icon: any; children: React.ReactNode }) {
   return (
     <fieldset className="border border-[#3B5030] bg-[#FFFFFF] p-4 shadow-sm">
-      <legend className="flex items-center gap-2 bg-[#6E8C57] px-2 py-1 text-xs font-bold  tracking-wider text-[#3B5030] shadow-sm">
+ <legend className="flex items-center gap-2 bg-[#6E8C57] px-2 py-1 text-xs font-bold text-[#3B5030] shadow-sm">
         <Icon className="h-3.5 w-3.5" strokeWidth={3} /> {title}
       </legend>
       <div className="mt-2">{children}</div>

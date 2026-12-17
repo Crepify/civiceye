@@ -10,7 +10,7 @@ import { useT } from '@/context/PreferencesContext';
 export function ShareButtons({ url, title, compact = false }: { url: string; title: string; compact?: boolean }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
-  const text = `${title} — please upvote so it gets fixed faster: ${url}`;
+  const text = `${title}, please upvote so it gets fixed faster: ${url}`;
   const canNative = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const copy = async () => {
@@ -32,7 +32,7 @@ export function ShareButtons({ url, title, compact = false }: { url: string; tit
         <button
           type="button"
           className={btn}
-          onClick={() => void navigator.share({ title, text: `${title} — please upvote so it gets fixed faster`, url }).catch(() => undefined)}
+          onClick={() => void navigator.share({ title, text: `${title}, please upvote so it gets fixed faster`, url }).catch(() => undefined)}
         >
           <Share2 className="h-3.5 w-3.5" />
           {t('share.title')}

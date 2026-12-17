@@ -32,7 +32,7 @@ export function RequireAuth({ children }: React.PropsWithChildren<RequireAuthPro
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3">
         <Loader2 className="h-7 w-7 animate-spin text-primary-600" />
-        <p className="text-xs font-semibold tracking-wide text-slate-400">Checking your session…</p>
+ <p className="text-xs font-semibold text-slate-400">Checking your session…</p>
       </div>
     );
   }

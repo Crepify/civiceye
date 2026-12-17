@@ -56,7 +56,7 @@ export function RatingWidget({ reportId, avg, count, onRated }: { reportId: stri
           </button>
         ))}
         <span className="ml-2 text-xs text-slate-500">
-          {avg != null && count ? `${avg} / 5 · ${count} rating${count > 1 ? 's' : ''}` : 'No ratings yet'}
+          {avg != null && count ? `${avg} / 5, ${count} rating${count > 1 ? 's' : ''}` : 'No ratings yet'}
         </span>
       </div>
     </div>

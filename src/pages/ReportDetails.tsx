@@ -169,20 +169,20 @@ export function ReportDetails() {
               {report.ai ? (
                 <div className="grid gap-3 border-t border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-white/[0.03] sm:grid-cols-2">
                   <div className="space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-widest text-slate-500">Original</div>
+ <div className="text-xs font-bold text-slate-500">Original</div>
                     <img src={report.image} alt="Original" className="h-32 w-full rounded-xl object-cover" />
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs font-bold uppercase tracking-widest text-emerald-600">AI Annotated with exact outline</div>
+ <div className="text-xs font-bold text-emerald-600">AI Annotated with exact outline</div>
                     <img src={report.ai.annotatedImage || report.image} alt="AI Annotated" className="h-32 w-full rounded-xl object-cover border border-emerald-300" />
-                    <div className="text-xs text-slate-500 dark:text-slate-400">{[report.ai.model ? `Model: ${report.ai.model}` : null, `Confidence: ${report.ai.confidence ? Math.round(report.ai.confidence * 100) + '%' : '—'}`, report.ai.objects?.length ? `Detected: ${report.ai.objects.join(', ')}` : null].filter(Boolean).join(' · ')}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">{[report.ai.model ? `Model: ${report.ai.model}` : null, `Confidence: ${report.ai.confidence ? Math.round(report.ai.confidence * 100) + '%' : ', '}`, report.ai.objects?.length ? `Detected: ${report.ai.objects.join(', ')}` : null].filter(Boolean).join(', ')}</div>
                   </div>
                 </div>
               ) : null}
 
               <div className="p-6 sm:p-8">
-                <p className="break-all text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
-                  {report.id} · {timeAgo(report.date)}
+ <p className="break-all text-xs font-bold text-primary-600 dark:text-primary-400">
+                  {report.id}, {timeAgo(report.date)}
                 </p>
                 <h1 className="mt-2 text-2xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-3xl">
                   {report.title}
@@ -323,7 +323,7 @@ export function ReportDetails() {
                 {report.proof ? (
                   <div className="mt-7">
                     <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Proof of Fix — Before / After Verified
+                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Proof of Fix: Before / After Verified
                     </h2>
                     <BeforeAfterSlider 
                       beforeImage={report.proof.beforeImage} 
@@ -332,13 +332,13 @@ export function ReportDetails() {
                       aiConfidence={report.proof.aiConfidence}
                     />
                     <div className="mt-3 rounded-xl bg-emerald-50 p-3 text-sm dark:bg-emerald-500/10">
-                      <p className="font-medium text-emerald-800 dark:text-emerald-200">Fixed on {new Date(report.proof.fixedDate).toLocaleDateString()} — {report.proof.description || 'Issue has been resolved and verified'}</p>
+                      <p className="font-medium text-emerald-800 dark:text-emerald-200">Fixed on {new Date(report.proof.fixedDate).toLocaleDateString()}: {report.proof.description || 'Issue has been resolved and verified'}</p>
                     </div>
                   </div>
                 ) : report.afterPhotoUrl ? (
                   <div className="mt-7">
                     <h2 className="mb-3 flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
-                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Proof of Fix — Before / After
+                      <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Proof of Fix: Before / After
                     </h2>
                     <BeforeAfterSlider beforeImage={report.image} afterImage={report.afterPhotoUrl} />
                     {report.resolvedAt ? (
@@ -376,7 +376,7 @@ export function ReportDetails() {
                     );
                   })()}
 
-                  {/* Escalate-to-higher button — only when SLA is breached AND report not resolved/rejected */}
+                  {/* Escalate-to-higher button, only when SLA is breached AND report not resolved/rejected */}
                   {(() => {
                     const s = getSLAStatus(report);
                     const canEscalate = s.status === 'breached' && report.status !== 'resolved' && report.status !== 'rejected';
@@ -500,7 +500,7 @@ export function ReportDetails() {
               </Link>
             </div>
 
-            {/* Fixed Status Dashboard — nearby Report to Authority */}
+            {/* Fixed Status Dashboard, nearby Report to Authority */}
             <div className="card p-5">
               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">✓</span> Fix Status Dashboard
@@ -509,7 +509,7 @@ export function ReportDetails() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-slate-500">Current Status</span>
                   <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${report.status === 'resolved' ? 'bg-emerald-100 text-emerald-700' : report.status === 'in-progress' ? 'bg-amber-100 text-amber-700' : report.status === 'verified' ? 'bg-blue-100 text-blue-700' : 'bg-slate-100 text-slate-600'}`}>
-                    {report.status === 'resolved' ? '✓ Fixed' : report.status === 'in-progress' ? '🔧 Fix in Progress' : report.status === 'verified' ? '✓ Verified' : '⏳ Pending'}
+                    {report.status === 'resolved' ? '✓ Fixed' : report.status === 'in-progress' ? ' Fix in Progress' : report.status === 'verified' ? '✓ Verified' : ' Pending'}
                   </span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
@@ -522,7 +522,7 @@ export function ReportDetails() {
                   </div>
                   <div className="rounded-lg bg-slate-50 p-2 dark:bg-white/5">
                     <div className="text-[11px] text-slate-500">{report.proof ? 'Fixed' : 'Est. Fix'}</div>
-                    <div className="font-bold">{report.proof ? new Date(report.proof.fixedDate).toLocaleDateString() : report.sla ? new Date(report.sla.deadline).toLocaleDateString() : '—'}</div>
+                    <div className="font-bold">{report.proof ? new Date(report.proof.fixedDate).toLocaleDateString() : report.sla ? new Date(report.sla.deadline).toLocaleDateString() : ', '}</div>
                   </div>
                 </div>
                 {report.proof ? (
@@ -532,18 +532,18 @@ export function ReportDetails() {
                   </div>
                 ) : (
                   <div className="rounded-lg bg-amber-50 p-2 text-xs dark:bg-amber-500/10">
-                    <div className="font-medium text-amber-800 dark:text-amber-200">No fix proof yet — authorities can upload after photo to show before/after verification</div>
+                    <div className="font-medium text-amber-800 dark:text-amber-200">No fix proof yet, authorities can upload after photo to show before/after verification</div>
                   </div>
                 )}
               </div>
             </div>
 
-            {/* Responsible authority — public contact channels */}
+            {/* Responsible authority, public contact channels */}
             <AuthorityContactCard
               authority={responsibleAuthority(report)}
               heading={
                 assigned
-                  ? `Escalate further — ${responsibleAuthority(report).name}`
+                  ? `Escalate further: ${responsibleAuthority(report).name}`
                   : 'Report this to'
               }
               className="card"
@@ -558,7 +558,7 @@ export function ReportDetails() {
                   <Wrench className="h-4 w-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
+ <p className="text-xs font-bold text-slate-400">
                     Handled by
                   </p>
                   <p className="mt-0.5 text-sm font-bold text-slate-800 dark:text-slate-200">

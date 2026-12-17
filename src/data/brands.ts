@@ -22,7 +22,7 @@ export const BRAND_META: Record<BrandId, BrandMeta> = {
     appName: 'CivicEye',
     emoji: '🏙️',
     description:
-      'CivicEye — Making cities better, one report at a time. Report potholes, broken street lights, garbage dumps and more, then track them on a live community map.',
+      'CivicEye: Making cities better, one report at a time. Report potholes, broken street lights, garbage dumps and more, then track them on a live community map.',
     themeColor: '#3B5030',
   },
   amrita: {
@@ -32,7 +32,7 @@ export const BRAND_META: Record<BrandId, BrandMeta> = {
     appName: 'Amrita Eye',
     emoji: '🎓',
     description:
-      'Amrita Eye — Keeping our campus safe, one report at a time. Report broken lights, garbage, hazards and more on campus, then track them on a live map.',
+      'Amrita Eye: Keeping our campus safe, one report at a time. Report broken lights, garbage, hazards and more on campus, then track them on a live map.',
     themeColor: '#9e1b32',
   },
 };

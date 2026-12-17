@@ -24,7 +24,7 @@ type ContactForm = z.infer<typeof contactSchema>;
 
 const INFO: Array<{ icon: typeof Mail; label: string; value: string; href?: string }> = [
   { icon: Mail, label: 'Email', value: CIVICEYE_CONTACT_EMAIL, href: `mailto:${CIVICEYE_CONTACT_EMAIL}` },
-  { icon: Phone, label: 'Helpline', value: '1533 · 1912 · 19145 (govt helplines)' },
+  { icon: Phone, label: 'Helpline', value: '1533, 1912, 19145 (govt helplines)' },
   { icon: MapPin, label: 'Serving', value: 'Bengaluru, Karnataka, India' },
   { icon: Clock, label: 'Response time', value: 'Within 1–2 working days' },
 ];
@@ -45,7 +45,7 @@ export function Contact() {
     // Open the user's mail app with everything pre-filled to the official inbox.
     const subject = encodeURIComponent(data.subject);
     const body = encodeURIComponent(
-      `Hi CivicEye team,\n\n${data.message}\n\n— ${data.name}${data.email ? ` (${data.email})` : ''}${data.ward ? `\nArea/Ward: ${data.ward}` : ''}`,
+      `Hi CivicEye team,\n\n${data.message}\n\n,  ${data.name}${data.email ? ` (${data.email})` : ''}${data.ward ? `\nArea/Ward: ${data.ward}` : ''}`,
     );
     window.location.href = `mailto:${CIVICEYE_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     await new Promise((r) => setTimeout(r, 600));
@@ -82,7 +82,7 @@ export function Contact() {
                       <item.icon className="h-4 w-4" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+ <p className="text-xs font-semibold text-slate-400">
                         {item.label}
                       </p>
                       {'href' in item && item.href ? (
@@ -107,7 +107,7 @@ export function Contact() {
               <h3 className="text-base font-bold">Official reporting inbox</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-white/85">
                 Escalated citizen reports and official correspondence land here. Prefer the
-                department portals below — they go straight to the responsible civic body.
+                department portals below, they go straight to the responsible civic body.
               </p>
               <a
                 href={`mailto:${CIVICEYE_CONTACT_EMAIL}`}
@@ -134,11 +134,11 @@ export function Contact() {
                 >
                   <CheckCircle2 className="mb-4 h-14 w-14 text-emerald-500" />
                   <h3 className="text-xl font-bold text-slate-900 dark:text-white">
-                    Message sent! 🎉
+                    Message sent!
                   </h3>
                   <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
                     Thanks for reaching out! Your email app just opened with your message
-                    addressed to {CIVICEYE_CONTACT_EMAIL} — hit send and our team will get back to
+                    addressed to {CIVICEYE_CONTACT_EMAIL}, hit send and our team will get back to
                     you within 1–2 working days.
                   </p>
                   <button onClick={() => setSent(false)} className="btn-secondary mt-6">
@@ -258,19 +258,19 @@ export function Contact() {
         </div>
       </section>
 
-      {/* Real authority reporting — every civic body a report can be escalated to */}
+      {/* Real authority reporting, every civic body a report can be escalated to */}
       <section className="border-t border-slate-200/70 bg-white/50 py-14 dark:border-white/5 dark:bg-white/[0.02] sm:py-16">
         <div className="section-pad">
           <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="flex items-center gap-2 text-sm font-bold text-primary-600 dark:text-primary-400">
                 <ShieldCheck className="h-4 w-4" /> Report to the right authority
               </p>
               <h2 className="heading-lg mt-1">Where your civic reports go</h2>
             </div>
             <p className="max-w-xl text-sm text-slate-500 dark:text-slate-400">
               When you report an issue, it is auto-routed to the department below that owns that
-              category — and the app emails a consolidated report to our official inbox. Use the
+              category, and the app emails a consolidated report to our official inbox. Use the
               portal buttons to also file it directly with the department.
             </p>
           </div>
@@ -294,7 +294,7 @@ export function Contact() {
                 </div>
 
                 <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-                  Handles: {a.categories.map((c) => c.replace(/-/g, ' ')).join(' · ')}
+                  Handles: {a.categories.map((c) => c.replace(/-/g, ' ')).join(', ')}
                 </p>
                 {a.hours ? (
                   <p className="mt-1 text-xs text-slate-400">{a.hours}</p>
@@ -326,7 +326,7 @@ export function Contact() {
           </div>
 
           <p className="mt-6 text-center text-xs text-slate-400">
-            For emergencies call 112 · Reports are verified by the community before they reach the
+            For emergencies call 112, Reports are verified by the community before they reach the
             department.
           </p>
         </div>

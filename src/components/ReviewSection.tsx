@@ -67,7 +67,7 @@ export function ReviewSection({ reportId }: { reportId: string }) {
             Reviews
           </h2>
           <p className="mt-0.5 text-xs text-slate-400">
-            {reviews.length} review{reviews.length === 1 ? '' : 's'} · agree or disagree with each one
+            {reviews.length} review{reviews.length === 1 ? '' : 's'}, agree or disagree with each one
           </p>
         </div>
       </div>
@@ -181,7 +181,7 @@ export function ReviewSection({ reportId }: { reportId: string }) {
                     )}
                   >
                     <ThumbsUp className="h-3.5 w-3.5" />
-                    Agree · {review.agrees}
+                    Agree, {review.agrees}
                   </button>
                   <button
                     onClick={() => handleVote(review.id, 'disagree')}
@@ -194,7 +194,7 @@ export function ReviewSection({ reportId }: { reportId: string }) {
                     )}
                   >
                     <ThumbsDown className="h-3.5 w-3.5" />
-                    Disagree · {review.disagrees}
+                    Disagree, {review.disagrees}
                   </button>
                 </div>
               </motion.article>

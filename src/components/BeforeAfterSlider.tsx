@@ -14,8 +14,8 @@ interface BeforeAfterSliderProps {
 export function BeforeAfterSlider({ 
   beforeImage, 
   afterImage, 
-  beforeLabel = 'Before — Issue Reported',
-  afterLabel = 'After — Fixed & Verified',
+  beforeLabel = 'Before: Issue Reported',
+  afterLabel = 'After: Fixed & Verified',
   aiVerified = false,
   aiConfidence,
   className = ''
@@ -128,11 +128,11 @@ export function ProofOfFixUploader({ beforeImage, onUploadAfter, onVerify }: Pro
     <div className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
-          <div className="mb-1.5 text-xs font-bold uppercase tracking-widest text-slate-500">Before</div>
+ <div className="mb-1.5 text-xs font-bold text-slate-500">Before</div>
           <img src={beforeImage} alt="Before" className="h-32 w-full rounded-xl object-cover border" />
         </div>
         <div>
-          <div className="mb-1.5 text-xs font-bold uppercase tracking-widest text-emerald-600">After — Upload Fix Proof</div>
+ <div className="mb-1.5 text-xs font-bold text-emerald-600">After: Upload Fix Proof</div>
           {afterImage ? (
             <img src={afterImage} alt="After" className="h-32 w-full rounded-xl object-cover border border-emerald-300" />
           ) : (
@@ -152,7 +152,7 @@ export function ProofOfFixUploader({ beforeImage, onUploadAfter, onVerify }: Pro
       {afterImage ? (
         <div className="flex gap-2">
           <button onClick={() => { setAfterImage(null); }} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold">Remove</button>
-          <button onClick={() => onVerify?.()} className="rounded-xl bg-[#A51636] px-4 py-2 text-xs font-bold text-white">Verify Fix with AI ✨</button>
+          <button onClick={() => onVerify?.()} className="rounded-xl bg-[#A51636] px-4 py-2 text-xs font-bold text-white">Verify Fix with AI </button>
         </div>
       ) : null}
       {afterImage ? (

@@ -87,7 +87,7 @@ export function QRPopup({ open, onClose, onPhoto }: QRPopupProps) {
             </button>
           </div>
           <p className="text-[11px] text-slate-400 dark:text-slate-500">
-            Or scan the QR code with any phone camera — it opens the same link.
+            Or scan the QR code with any phone camera, it opens the same link.
           </p>
         </div>
 
@@ -108,7 +108,7 @@ export function QRPopup({ open, onClose, onPhoto }: QRPopupProps) {
               className="flex items-center gap-2 text-sm font-medium text-primary-600 dark:text-primary-400"
             >
               <Smartphone className="h-4 w-4" />
-              Phone connected — waiting for photo…
+              Phone connected, waiting for photo…
             </motion.div>
           ) : (
             <div className="flex items-center gap-2 text-sm text-slate-400">

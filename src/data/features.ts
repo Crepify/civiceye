@@ -13,7 +13,7 @@ export const FEATURES: FeatureItem[] = [
     icon: Camera,
     title: 'Snap & Report',
     description:
-      'Take a photo on your phone — even from a QR link — and our AI pre-fills the category, severity and description in seconds.',
+      'Take a photo on your phone, even from a QR link, and our AI pre-fills the category, severity and description in seconds.',
     gradient: 'brand-grad-1',
   },
   {
@@ -27,7 +27,7 @@ export const FEATURES: FeatureItem[] = [
     icon: Radar,
     title: 'AI Photo Analysis',
     description:
-      'Computer vision detects objects, estimates severity and extracts GPS coordinates — so reporting takes seconds, not minutes.',
+      'Computer vision detects objects, estimates severity and extracts GPS coordinates, so reporting takes seconds, not minutes.',
     gradient: 'brand-grad-3',
   },
   {
@@ -64,7 +64,7 @@ export const HOW_IT_WORKS: { step: number; title: string; description: string }[
     step: 2,
     title: 'Snap a photo',
     description:
-      'Capture evidence on your phone — our AI analyses it and fills in the details automatically.',
+      'Capture evidence on your phone, our AI analyses it and fills in the details automatically.',
   },
   {
     step: 3,

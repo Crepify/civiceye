@@ -40,7 +40,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
   /* Effective brand:
      - setPreviewBrand() override (login page pre-switch).
      - ?brand=amrita|civiceye in the URL explicitly forces a brand (demo/dev
-       preview tool — lets you preview the Amrita Eye experience without an
+       preview tool, lets you preview the Amrita Eye experience without an
        Amrita login, and vice-versa).
      - The /amrita route ALWAYS forces the Amrita brand (so it never shows
        CivicEye branding, even for logged-out visitors).
@@ -72,7 +72,7 @@ export function BrandProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.classList.toggle('amrita', brand === 'amrita');
     const meta = BRAND_META[brand];
-    document.title = `${meta.appName} — ${meta.tagline}`;
+    document.title = `${meta.appName}: ${meta.tagline}`;
 
     // Swap the browser-tab icon: indigo pin for CivicEye, red pin for Amrita Eye.
     const favicon = document.querySelector('link[rel="icon"]');

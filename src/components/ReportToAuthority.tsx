@@ -317,7 +317,7 @@ export function ReportToAuthority({
                   </div>
                 ) : report && scope === 'city' ? (
                   <p className="mt-3 rounded-2xl bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500 dark:bg-white/[0.04] dark:text-slate-400">
-                    💡 Many new roads carry a contractor warranty — mention{' '}
+                     Many new roads carry a contractor warranty — mention{' '}
                     <strong>“please check if this road is under a defect-liability contract”</strong>{' '}
                     in your note and the office can route the fix to the builder for free.
                   </p>
@@ -327,7 +327,7 @@ export function ReportToAuthority({
                   <div className="mt-4">
                     <label
                       htmlFor="rta-note"
-                      className="text-xs font-bold uppercase tracking-widest text-slate-400"
+ className="text-xs font-bold text-slate-400"
                     >
                       Add a note (optional)
                     </label>
@@ -496,7 +496,7 @@ export function ReportToAuthority({
                   </motion.span>
                 </div>
                 <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                  Delivered! 🎉
+                  Delivered!
                 </h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                   Your report package — with the evidence photo and GPS coordinates — was emailed to{' '}

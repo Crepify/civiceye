@@ -50,7 +50,7 @@ export function Footer() {
 
           {/* Quick links */}
           <nav aria-label="Quick links">
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+ <h3 className="mb-4 text-sm font-bold text-slate-900 dark:text-white">
               Quick links
             </h3>
             <ul className="space-y-2.5">
@@ -69,7 +69,7 @@ export function Footer() {
 
           {/* Company */}
           <nav aria-label="Company">
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+ <h3 className="mb-4 text-sm font-bold text-slate-900 dark:text-white">
               Company
             </h3>
             <ul className="space-y-2.5">
@@ -95,7 +95,7 @@ export function Footer() {
 
           {/* Social */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
+ <h3 className="mb-4 text-sm font-bold text-slate-900 dark:text-white">
               Follow us
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -120,7 +120,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200/70 pt-6 sm:flex-row dark:border-white/5">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} {meta.appName}. All rights reserved. Built with ❤️ in
+            © {new Date().getFullYear()} {meta.appName}. All rights reserved. Built in
             Bengaluru.
           </p>
           <div className="flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400">

@@ -62,9 +62,9 @@ type LiveStatus = 'idle' | 'starting' | 'running' | 'processing' | 'paused' | 'c
  * only after the previous request finishes, so requests never pile up.
  */
 const INFERENCE_INTERVALS = [
-  { label: 'Fast · 2s', ms: 2000 },
-  { label: 'Balanced · 4s', ms: 4000 },
-  { label: 'Careful · 8s', ms: 8000 },
+  { label: 'Fast, 2s', ms: 2000 },
+  { label: 'Balanced, 4s', ms: 4000 },
+  { label: 'Careful, 8s', ms: 8000 },
 ];
 
 const BOX_COLORS: Record<Severity, string> = {
@@ -465,7 +465,7 @@ export function LiveDetection() {
             ? `Detected ${categoryById(category).label.toLowerCase()} across the full road frame on ${camera.name} (${Math.round(confidence * 100)}% confidence).`
             : annotatedOnly
               ? 'CivicLENS AI returned an annotated frame, but this workflow did not expose prediction boxes.'
-              : 'Full road frame analysed — no issue met the current confidence threshold.',
+              : 'Full road frame analysed, no issue met the current confidence threshold.',
         };
 
         setCurrent(result);
@@ -633,7 +633,7 @@ export function LiveDetection() {
         {/* Header */}
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="flex items-center gap-2 text-sm font-bold text-primary-600 dark:text-primary-400">
               <Radio className="h-4 w-4" />
               Live AI Detection
             </p>
@@ -778,7 +778,7 @@ export function LiveDetection() {
                 ))}
 
                 <div className="absolute left-6 top-5 text-white">
-                  <p className="flex items-center gap-1.5 text-[11px] font-bold tracking-widest">
+ <p className="flex items-center gap-1.5 text-[11px] font-bold ">
                     <span className={cn('h-2 w-2 rounded-full', statusDot)} />
                     {sourceType === 'camera'
                       ? 'CAMERA'
@@ -828,7 +828,7 @@ export function LiveDetection() {
                       height: `${box.h}%`,
                     }}
                   >
-                    <span className="absolute -top-6 left-0 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-bold tracking-wide">
+ <span className="absolute -top-6 left-0 rounded-md bg-slate-950/85 px-1.5 py-0.5 text-[10px] font-bold ">
                       {box.label} {Math.round(box.confidence * 100)}%
                     </span>
                   </motion.div>
@@ -844,12 +844,12 @@ export function LiveDetection() {
                       )}
                     >
                       <ShieldAlert className="h-3.5 w-3.5" />
-                      {categoryById(current.category).label} · {Math.round(current.confidence * 100)}%
+                      {categoryById(current.category).label}, {Math.round(current.confidence * 100)}%
                     </span>
                   ) : current?.annotatedOnly ? (
                     <span className="flex items-center gap-2 rounded-full bg-amber-500/20 px-3 py-1.5 text-xs font-bold text-amber-200 backdrop-blur">
                       <Info className="h-3.5 w-3.5" />
-                      Annotated frame · no box data
+                      Annotated frame, no box data
                     </span>
                   ) : (
                     <span className="flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300 backdrop-blur">
@@ -863,7 +863,7 @@ export function LiveDetection() {
                 </div>
               </div>
 
-              {/* YouTube tab capture — direct URL fetching needs a worker. */}
+              {/* YouTube tab capture, direct URL fetching needs a worker. */}
               <div className="border-t border-slate-100 bg-white/70 p-4 dark:border-white/10 dark:bg-white/[0.02]">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                   <label htmlFor="youtube-live-url" className="sr-only">YouTube Live URL</label>
@@ -934,7 +934,7 @@ export function LiveDetection() {
                 >
                   {LIVE_CAMERAS.map((item) => (
                     <option key={item.id} value={item.id}>
-                      📍 {item.area}
+                       {item.area}
                     </option>
                   ))}
                 </select>
@@ -1086,7 +1086,7 @@ export function LiveDetection() {
                             />
                           </div>
                           <span className="shrink-0 text-[10px] font-bold tabular-nums text-slate-500 dark:text-slate-400">
-                            {event.predictionCount ? `${event.predictionCount} · ` : ''}{Math.round(event.confidence * 100)}%
+                            {event.predictionCount ? `${event.predictionCount}, ` : ''}{Math.round(event.confidence * 100)}%
                           </span>
                         </div>
                         {event.reportId ? (

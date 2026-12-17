@@ -75,7 +75,7 @@ export function FlagButton({ reportId, className }: FlagButtonProps) {
       <Modal open={open} onClose={() => setOpen(false)} title="Report this post" size="max-w-md">
         <div className="space-y-4 px-6 py-6">
           <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            Help keep the community safe. Choose a reason — staff will review this immediately.
+            Help keep the community safe. Choose a reason, staff will review this immediately.
           </p>
 
           <div className="space-y-2">

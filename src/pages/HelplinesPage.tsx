@@ -20,7 +20,7 @@ export default function HelplinesPage() {
         <aside className="card h-fit p-5 text-sm">
           <h2 className="font-extrabold text-slate-900 dark:text-white">Phone lines busy or website down?</h2>
           <p className="mt-2 text-slate-500 dark:text-slate-400">
-            File it on CivicEye instead — it takes about 60 seconds, works in any browser, saves offline, and gives you a public tracking page with a
+            File it on CivicEye instead, it takes about 60 seconds, works in any browser, saves offline, and gives you a public tracking page with a
             service deadline and automatic escalation.
           </p>
           <Link to="/report" className="btn-primary mt-4 w-full">

@@ -58,7 +58,7 @@ export function Modal({
           role="dialog"
           aria-modal="true"
         >
-          {/* Backdrop — plain div (NOT a button) so hovering the edge
+          {/* Backdrop, plain div (NOT a button) so hovering the edge
               doesn't trigger button focus/active states that cause the
               "cursor leaves and everything flickers" glitch. */}
           <motion.div
@@ -88,7 +88,7 @@ export function Modal({
           >
             {title !== undefined ? (
               <div className={isAmrita ? "flex items-center justify-between gap-3 border-b-[3px] border-[#172b44] bg-[#ffd630] px-5 py-3" : "flex items-center justify-between gap-3 border-b border-[#3B5030] bg-[#6E8C57] px-5 py-3"}>
-                <h2 className={isAmrita ? "min-w-0 font-serif text-lg font-black uppercase leading-tight text-[#172b44]" : "min-w-0 text-lg font-bold leading-tight text-[#3B5030]"}>
+ <h2 className={isAmrita ? "min-w-0 font-serif text-lg font-black leading-tight text-[#172b44]" : "min-w-0 text-lg font-bold leading-tight text-[#3B5030]"}>
                   {title}
                 </h2>
                 {!hideClose && onClose ? (

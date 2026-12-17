@@ -26,7 +26,7 @@ export function NotFound() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400"
+ className="text-sm font-bold text-primary-600 dark:text-primary-400"
       >
         Error 404
       </motion.p>
