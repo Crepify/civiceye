@@ -112,18 +112,18 @@ export function Footer() {
                 </a>
               ))}
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-slate-400 dark:text-slate-500">
+            <p className="mt-4 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Making cities better, one report at a time.
             </p>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200/70 pt-6 sm:flex-row dark:border-white/5">
-          <p className="text-xs text-slate-400 dark:text-slate-500">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             © {new Date().getFullYear()} {meta.appName}. All rights reserved. Built with ❤️ in
             Bengaluru.
           </p>
-          <div className="flex items-center gap-5 text-xs text-slate-400 dark:text-slate-500">
+          <div className="flex items-center gap-5 text-xs text-slate-500 dark:text-slate-400">
             <Link
               to="/privacy"
               className="transition-colors hover:text-primary-600 dark:hover:text-primary-400"

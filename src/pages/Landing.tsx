@@ -256,19 +256,19 @@ export function Landing() {
             </ul>
           </div>
           <div className="rounded-2xl bg-[#3B5030] p-6 text-white shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Top reporters</p>
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#FBF6DC]">Top reporters</p>
             <ul className="mt-4 space-y-3">
               {leaders.length === 0 ? (
-                <li className="text-sm text-[#6E8C57]">No reports yet this period.</li>
+                <li className="text-sm text-[#FBF6DC]">No reports yet this period.</li>
               ) : leaders.map((leader, i) => (
                 <li key={leader.author} className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6E8C57] text-xs font-bold text-[#3B5030]">{i + 1}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FBF6DC] text-xs font-bold text-[#3B5030]">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{leader.author}</span>
                   <span className="text-xs text-[#FBF6DC]">{leader.count} reports</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-xs text-[#6E8C57]">Report 3 issues to earn a Street Guardian certificate.</p>
+            <p className="mt-5 text-xs text-[#FBF6DC]">Report 3 issues to earn a Street Guardian certificate.</p>
           </div>
         </div>
         <p className="mt-6 text-sm text-[#3B5030]">{stats.verified} reports verified so far.</p>
@@ -333,7 +333,7 @@ export function Landing() {
       {/* Civic hero missions */}
       <section className="section-pad pb-16 sm:pb-24">
         <div className="rounded-3xl bg-[#3B5030] p-6 text-white shadow-lg sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#6E8C57]">Civic hero missions</p>
+          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#FBF6DC]">Civic hero missions</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
             <div>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Your next city mission.</h2>
@@ -341,7 +341,7 @@ export function Landing() {
                 Confirm three neighbourhood reports and help a real civic issue get resolved.
               </p>
               <div className="mt-6 rounded-2xl bg-white/10 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Mission — Light up the block</p>
+                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#FBF6DC]">Mission — Light up the block</p>
                 <p className="mt-2 text-xl font-semibold">Progress: {missionProgress} / 3</p>
                 <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/20">
                   <div className="h-full rounded-full bg-[#6E8C57]" style={{ width: `${(missionProgress / 3) * 100}%` }} />

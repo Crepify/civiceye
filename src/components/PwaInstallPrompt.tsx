@@ -113,7 +113,7 @@ export function PwaInstallPrompt() {
             <button
               onClick={dismissLater}
               aria-label="Close install prompt"
-              className={isAmrita ? "absolute right-2 top-2 flex h-8 w-8 items-center justify-center border-[3px] border-[#172b44] bg-[#ffd630] text-[#172b44] shadow-[2px_2px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white" : "absolute right-2 top-2 flex h-8 w-8 items-center justify-center border border-[#3B5030] bg-[#6E8C57] text-[#3B5030] shadow-sm transition hover:bg-[#E8773A] hover:text-white"}
+              className={isAmrita ? "absolute right-2 top-2 flex h-8 w-8 items-center justify-center border-[3px] border-[#172b44] bg-[#ffd630] text-[#172b44] shadow-[2px_2px_0_#172b44] transition hover:bg-[#ef6b59] hover:text-white" : "absolute right-2 top-2 flex h-8 w-8 items-center justify-center border border-[#3B5030] bg-[#FBF6DC] text-[#3B5030] shadow-sm transition hover:bg-[#E8773A] hover:text-white"}
             >
               <X className="h-4 w-4" strokeWidth={3} />
             </button>
