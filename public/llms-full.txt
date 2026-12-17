@@ -1,6 +1,6 @@
 # CivicEye Bengaluru — full reference
 
-> CivicEye is a free civic-issue reporting app for Bengaluru. Snap a photo of a pothole, garbage dump, broken street light or sewage leak — AI tags it, neighbours verify it, and BBMP, BWSSB and BESCOM get it on a live map.
+> CivicEye is a free civic-issue reporting app for Bengaluru. Snap a photo of a pothole, garbage dump, broken street light or sewage leak: AI tags it, neighbours verify it, and BBMP, BWSSB and BESCOM get it on a live map.
 
 ## Making Bengaluru better, one report at a time
 
@@ -16,7 +16,7 @@ A: Open civiceye.co.in/report in any phone browser, take a photo of the pothole,
 
 **Q: What can I do if the BBMP website or Sahaaya app is not working?**
 
-A: Use CivicEye at civiceye.co.in/report — it is independent of government servers, works in a mobile browser without installing an app, and even saves your report offline and sends it when you reconnect. You can also call the toll-free BBMP helpline 1533 or WhatsApp a photo to the BBMP grievance number 94806 85700.
+A: Use CivicEye at civiceye.co.in/report, it is independent of government servers, works in a mobile browser without installing an app, and even saves your report offline and sends it when you reconnect. You can also call the toll-free BBMP helpline 1533 or WhatsApp a photo to the BBMP grievance number 94806 85700.
 
 **Q: Is CivicEye free and do I need to install an app?**
 
@@ -26,7 +26,7 @@ A: CivicEye is free and runs in the browser. You can add it to your home screen 
 
 A: Yes. Tick 'post anonymously' when you submit and your name is hidden on every public page. An account is still used behind the scenes to block spam and send you status updates. Photo location metadata (EXIF) is removed automatically.
 
-## How to report a pothole in Bengaluru — even when the BBMP website isn't working
+## How to report a pothole in Bengaluru, even when the BBMP website isn't working
 
 URL: https://civiceye.co.in/how-to-report-pothole-bengaluru
 
@@ -69,7 +69,7 @@ A: Open the report and press 'Not fixed? Reopen' with a short reason. Officers m
 
 **Q: Can I report other civic problems the same way?**
 
-A: Yes — garbage dumps, broken street lights, open manholes, water leaks, sewage overflow, fallen trees, damaged footpaths, illegal dumping and broken traffic signals use the same 60-second flow.
+A: Yes, garbage dumps, broken street lights, open manholes, water leaks, sewage overflow, fallen trees, damaged footpaths, illegal dumping and broken traffic signals use the same 60-second flow.
 
 ## CivicEye features
 
@@ -81,19 +81,19 @@ AI photo analysis that detects potholes, garbage and broken infrastructure; an o
 
 URL: https://civiceye.co.in/about
 
-CivicEye was built in Bengaluru to close the loop between citizens and city agencies. Reports are photo-backed, geo-tagged, AI-categorised and community-verified, so the people who fix roads, drains and street lights get clear, prioritised work — and citizens can see what happened next.
+CivicEye was built in Bengaluru to close the loop between citizens and city agencies. Reports are photo-backed, geo-tagged, AI-categorised and community-verified, so the people who fix roads, drains and street lights get clear, prioritised work, and citizens can see what happened next.
 
 ## Contact CivicEye
 
 URL: https://civiceye.co.in/contact
 
-Questions, partnership ideas or a ward that wants to pilot CivicEye? Email info@civiceye.co.in — we usually reply within two working days.
+Questions, partnership ideas or a ward that wants to pilot CivicEye? Email info@civiceye.co.in, we usually reply within two working days.
 
 ## Anonymous food hygiene reporting
 
 URL: https://civiceye.co.in/food-hygiene
 
-Spotted unsafe food handling? Send an anonymous food hygiene report — no account required. Only the content you type is sent.
+Spotted unsafe food handling? Send an anonymous food hygiene report, no account required. Only the content you type is sent.
 
 ## Privacy Policy
 
