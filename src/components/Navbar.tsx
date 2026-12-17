@@ -85,11 +85,11 @@ export function Navbar() {
             scrolled ? 'glass-strong mx-3 shadow-soft sm:mx-auto' : 'bg-transparent',
           )}
         >
-          <Logo to="/" className="flex-1" />
+          <Logo to="/" className="flex-1" showTagline={false} />
 
-          {/* Desktop links, flanked by two equal-width sides (logo & actions)
-              so they always sit dead-center, no matter what appears on the right. */}
-          <ul className="hidden items-center gap-1 lg:flex">
+          {/* Desktop links start at xl (1280px): below that the drawer is used, so the
+              nav never overflows its max-width box. */}
+          <ul className="hidden items-center gap-1 xl:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.to} className="shrink-0">
                 <NavLink
@@ -97,7 +97,7 @@ export function Navbar() {
                   end={link.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'relative block whitespace-nowrap rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors',
+                      'relative block whitespace-nowrap rounded-xl px-2.5 py-2 text-sm font-semibold transition-colors',
                       isActive
                         ? 'text-primary-600 dark:text-primary-400'
                         : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white',
@@ -110,7 +110,7 @@ export function Navbar() {
                       {isActive ? (
                         <motion.span
                           layoutId="nav-pill"
-                          className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-500 to-amber-500"
+                          className="nav-indicator absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-primary-500 to-amber-500"
                         />
                       ) : null}
                     </>
@@ -128,9 +128,8 @@ export function Navbar() {
               aria-label="Go to Home page"
               className={({ isActive }) =>
                 cn(
-                  // Hidden on lg (1024–1279px): the "Home" text link already shows there
-                  // and the space keeps the Report button inside the viewport.
-                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all lg:hidden xl:flex',
+                  // Hidden from xl up, where the "Home" text link is shown instead.
+                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all xl:hidden',
                   isActive
                     ? 'border-primary-500 bg-primary-500/10 text-primary-700 dark:border-primary-400/50 dark:text-primary-300'
                     : 'border-slate-200 bg-white/70 text-slate-600 hover:border-primary-300 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300',
@@ -216,18 +215,17 @@ export function Navbar() {
             ) : (
               <Link to="/login" title="Sign in" className="btn-secondary hidden shrink-0 whitespace-nowrap !px-4 !py-2 text-xs sm:inline-flex">
                 <User className="h-4 w-4" />
-                <span className="lg:sr-only xl:not-sr-only">Sign in</span>
+                <span>Sign in</span>
               </Link>
             )}
 
             <Link to="/report" className="btn-primary hidden shrink-0 whitespace-nowrap !px-4 sm:inline-flex">
               <Plus className="h-4 w-4" />
-              <span className="hidden md:inline lg:hidden xl:inline">Report issue</span>
-              <span className="hidden lg:inline xl:hidden">Report</span>
+              <span className="hidden md:inline">Report issue</span>
             </Link>
             <button
               onClick={() => setMenuOpen(true)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:border-primary-300 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white/70 text-slate-600 transition-colors hover:border-primary-300 hover:text-primary-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-300 xl:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
