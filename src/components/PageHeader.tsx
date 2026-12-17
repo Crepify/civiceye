@@ -22,7 +22,7 @@ export function PageHeader({ eyebrow, title, description, children }: PageHeader
           className="max-w-3xl"
         >
           {eyebrow ? (
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="mb-3 text-sm font-bold text-primary-600 dark:text-primary-400">
               {eyebrow}
             </p>
           ) : null}

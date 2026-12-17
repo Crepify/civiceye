@@ -1,0 +1,10 @@
+# Root config so Cloudflare's default "npx wrangler deploy" deploys the
+# Roboflow proxy Worker, not the Vite site (the site is hosted on Vercel).
+# Secrets are set in the Cloudflare dashboard or with `wrangler secret put`.
+name = "roboflow-proxy"
+main = "worker/roboflow-proxy.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+SUPABASE_URL = "https://vlflugqgcquwuytvgxjd.supabase.co"
+ALLOWED_ORIGINS = "https://civiceye.co.in,https://www.civiceye.co.in,http://localhost:5173,http://localhost:4173"

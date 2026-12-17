@@ -99,7 +99,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
   const reporterEmail = user?.email ?? profile?.email ?? null;
   const reporterId = user?.id ?? null;
   const phoneHref = telLink(target);
-  const breachNote = `⚠️ SLA BREACH (Level ${currentLevel + 1}): Report ${report.code || report.id} "${report.title}" (${report.category}, ${report.severity}) was submitted ${formatSLATime(-overdueHours)} ago and the responsible office (${getEscalationTarget({ ...report, escalation: { level: currentLevel, escalatedAt: report.escalation?.escalatedAt || report.date, reason: 'SLA' } as any })}) has not resolved it. Please intervene.`;
+  const breachNote = ` SLA BREACH (Level ${currentLevel + 1}): Report ${report.code || report.id} "${report.title}" (${report.category}, ${report.severity}) was submitted ${formatSLATime(-overdueHours)} ago and the responsible office (${getEscalationTarget({ ...report, escalation: { level: currentLevel, escalatedAt: report.escalation?.escalatedAt || report.date, reason: 'SLA' } as any })}) has not resolved it. Please intervene.`;
   const userNote = note.trim();
   const composedMessage = userNote ? `${breachNote}\n\nCitizen note: ${userNote}` : breachNote;
   const waTargets = escalationWhatsAppTargets(report, target);
@@ -126,7 +126,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
     try {
       await escalateReport(
         report.id,
-        `SLA breached (${Math.round(overdueHours)}h overdue) — escalated to ${target.name} via email/SMS by ${reporterEmail || 'citizen'}.`,
+        `SLA breached (${Math.round(overdueHours)}h overdue), escalated to ${target.name} via email/SMS by ${reporterEmail || 'citizen'}.`,
       );
     } catch (e) {
       console.warn('[escalate] failed to bump level in DB:', e);
@@ -171,7 +171,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
         notifications.add({
           type: 'report',
           title: `Escalated to ${target.name}`,
-          message: `${report.title} — SLA breach notice sent (ref ${result.ref || escRef}).`,
+          message: `${report.title}: SLA breach notice sent (ref ${result.ref || escRef}).`,
         });
       };
 
@@ -257,7 +257,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
         open={open}
         onClose={phase === 'sending' ? undefined : close}
         hideClose={phase === 'sending'}
-        title={`SLA breach · Escalate to L${currentLevel + 1}`}
+        title={`SLA breach, Escalate to L${currentLevel + 1}`}
       >
         <div className="px-6 py-8">
           <AnimatePresence mode="wait">
@@ -297,7 +297,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
                 ) : null}
 
                 <div className="mt-4">
-                  <label className="text-xs font-bold uppercase tracking-widest text-slate-400">
+ <label className="text-xs font-bold text-slate-400">
                     Add a personal note (optional)
                   </label>
                   <textarea
@@ -400,7 +400,7 @@ export function EscalateBreach({ report, className }: EscalateBreachProps) {
                 </span>
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">Send via your mail / SMS app</h3>
                 <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                  The direct email gateway isn't configured on this deployment — we've pre-filled an SLA-breach message to <strong>{target.email || target.name}</strong>. Send it from your mail app or use SMS/WhatsApp below; the escalation level will still be bumped.
+                  The direct email gateway isn't configured on this deployment, we've pre-filled an SLA-breach message to <strong>{target.email || target.name}</strong>. Send it from your mail app or use SMS/WhatsApp below; the escalation level will still be bumped.
                 </p>
                 <div className="mt-6 flex flex-col items-center gap-2">
                   {mailToHref ? (

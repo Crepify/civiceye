@@ -141,7 +141,7 @@ export function ReportCard({ report, index = 0 }: ReportCardProps) {
         <div className={`mt-3 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs ${sla.status === 'breached' ? 'bg-rose-50 border border-rose-200 dark:bg-rose-500/10 dark:border-rose-500/20' : sla.status === 'at-risk' ? 'bg-amber-50 border border-amber-200 dark:bg-amber-500/10 dark:border-amber-500/20' : 'bg-slate-50 dark:bg-white/5'}`}>
           <Clock className={`h-3.5 w-3.5 ${sla.status === 'breached' ? 'text-rose-500' : sla.status === 'at-risk' ? 'text-amber-500' : 'text-slate-400'}`} />
           <span className="font-medium text-slate-600 dark:text-slate-300">
-            SLA: {formatSLATime(sla.hoursLeft)} · {report.status === 'resolved' ? 'Resolved' : report.status === 'pending' ? 'Pending' : report.status}
+            SLA: {formatSLATime(sla.hoursLeft)}, {report.status === 'resolved' ? 'Resolved' : report.status === 'pending' ? 'Pending' : report.status}
           </span>
           {isEscalated ? (
             <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">

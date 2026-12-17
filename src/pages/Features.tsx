@@ -29,7 +29,7 @@ const DETAILS = [
       'Category, confidence & severity auto-detected from the photo',
       'Detected objects and a human-readable AI description',
       'GPS extracted from the browser automatically',
-      'Deterministic pipeline — the same photo gives the same result',
+      'Deterministic pipeline, the same photo gives the same result',
     ],
   },
   {
@@ -78,7 +78,7 @@ export function Features() {
         <SectionHeading
           eyebrow="Capabilities"
           title="Built like a real product, not a prototype"
-          description="Every flow a citizen or a ward officer touches — designed, tested and polished."
+          description="Every flow a citizen or a ward officer touches, designed, tested and polished."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f, i) => (
@@ -138,7 +138,7 @@ export function Features() {
                         )}
                         <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary-500 via-emerald-500 to-primary-500 opacity-60" />
                         <div className="absolute bottom-3 right-3 rounded-xl bg-white/85 px-3 py-1.5 text-[10px] font-bold text-slate-600 backdrop-blur dark:bg-slate-900/85 dark:text-slate-300">
-                          LIVE · {scoped.length} {isAmrita ? 'campus issues · custom map' : 'reports'}
+                          LIVE, {scoped.length} {isAmrita ? 'campus issues, custom map' : 'reports'}
                         </div>
                       </div>
                     ) : (

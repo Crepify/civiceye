@@ -46,7 +46,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: '6. Acceptable use',
     body: [
-      'You agree not to: (a) submit false, spam, or duplicate reports; (b) submit content that is defamatory, obscene, threatening, or hateful; (c) attempt to harm the Service or access other users\' accounts; (d) scrape the Service or use automated means to submit a high volume of reports; (e) impersonate another person or entity; (f) use the Service for emergencies — call your local emergency number (112/100/108) instead.',
+      'You agree not to: (a) submit false, spam, or duplicate reports; (b) submit content that is defamatory, obscene, threatening, or hateful; (c) attempt to harm the Service or access other users\' accounts; (d) scrape the Service or use automated means to submit a high volume of reports; (e) impersonate another person or entity; (f) use the Service for emergencies, call your local emergency number (112/100/108) instead.',
     ],
   },
   {
@@ -112,7 +112,7 @@ export function TermsOfService() {
           Terms of Service
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Effective: 21 September 2026 · Applies to {appName}
+          Effective: 21 September 2026, Applies to {appName}
         </p>
         <div className="mt-8 space-y-8 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
           {SECTIONS.map((s) => (

@@ -16,12 +16,12 @@ const VALUES = [
   {
     icon: Compass,
     title: 'City knowledge, shared',
-    text: 'Broken lights, dark streets, flooded junctions — the things locals know and newcomers don’t. We make that knowledge visible to everyone.',
+    text: 'Broken lights, dark streets, flooded junctions, the things locals know and newcomers don’t. We make that knowledge visible to everyone.',
   },
   {
     icon: ShieldCheck,
     title: 'Verified by neighbours',
-    text: 'Reports are confirmed by the people who live there. Numbers and community votes decide what gets fixed first — no one decides alone.',
+    text: 'Reports are confirmed by the people who live there. Numbers and community votes decide what gets fixed first, no one decides alone.',
   },
   {
     icon: Lightbulb,
@@ -39,17 +39,17 @@ const TIMELINE = [
   {
     date: 'August 2026',
     title: 'The first build',
-    text: 'The very first version of CivicEye — a shared map where anyone can report what’s broken, dark, flooded or unsafe, and neighbours can verify it. Real logins, real reports, live on a map.',
+    text: 'The very first version of CivicEye, a shared map where anyone can report what’s broken, dark, flooded or unsafe, and neighbours can verify it. Real logins, real reports, live on a map.',
   },
   {
     date: 'Ongoing',
     title: 'Campus & city rollout',
-    text: 'Amrita Eye brings the same idea inside campuses — water leaks, broken lights, suspicious activity — straight to the people who keep the campus safe.',
+    text: 'Amrita Eye brings the same idea inside campuses, water leaks, broken lights, suspicious activity, straight to the people who keep the campus safe.',
   },
   {
     date: 'Next',
     title: 'The mission',
-    text: 'Help anyone new to a place — students, freshers, new residents — and the people already living there, understand the neighbourhood before trouble finds them.',
+    text: 'Help anyone new to a place, students, freshers, new residents, and the people already living there, understand the neighbourhood before trouble finds them.',
   },
 ];
 
@@ -57,15 +57,15 @@ const CREATORS = [
   {
     badge: 'AR',
     name: 'Archit Renjeev',
-    role: 'Founder · Backend',
+    role: 'Founder, Backend',
     lines: [
-      'I’m a big optimist when it comes to building, and CivicEye holds a special place in my heart. What began as a small idea quickly evolved into a platform designed to serve others, driven by a simple question: with so many tools at our fingertips to create change, why not us? I’m immensely proud of our team for turning that spark into reality—and I’d build it all over again in a heartbeat.',
+      'I’m a big optimist when it comes to building, and CivicEye holds a special place in my heart. What began as a small idea quickly evolved into a platform designed to serve others, driven by a simple question: with so many tools at our fingertips to create change, why not us? I’m immensely proud of our team for turning that spark into reality, and I’d build it all over again in a heartbeat.',
     ],
   },
   {
     badge: 'AS',
     name: 'Aswathram',
-    role: 'Founder · AI & Backend',
+    role: 'Founder, AI & Backend',
     lines: [
       'Built the photo analysis and data layers so a snapped pothole becomes a classified, mapped pin in seconds.',
     ],
@@ -73,27 +73,27 @@ const CREATORS = [
   {
     badge: 'KI',
     name: 'Koushik',
-    role: 'Founder · UI Designer',
+    role: 'Founder, UI Designer',
     lines: [
-      'Designed the citizen-facing experience — reporting in seconds, with every status legible at a glance.',
+      'Designed the citizen-facing experience, reporting in seconds, with every status legible at a glance.',
     ],
   },
   {
     badge: 'SH',
     name: 'S. Himeshkara',
-    role: 'Founder · UI Designer',
+    role: 'Founder, UI Designer',
     lines: [
-      'I’m one of the UI designers behind CivicEye, part of the team building a safer Bharath — one report at a time. My goal was simple: design a page that stays with you, so you never forget that help is just a click away.',
-      'CivicEye lets citizens report everyday hazards — broken streetlights, fallen trees, potholes — before they turn into tragedies. And with our SOS button, women can alert the police directly the moment they feel unsafe.',
+      'I’m one of the UI designers behind CivicEye, part of the team building a safer Bharath, one report at a time. My goal was simple: design a page that stays with you, so you never forget that help is just a click away.',
+      'CivicEye lets citizens report everyday hazards, broken streetlights, fallen trees, potholes, before they turn into tragedies. And with our SOS button, women can alert the police directly the moment they feel unsafe.',
     ],
-    quote: 'Because safety shouldn’t be a privilege — it should be a right.',
+    quote: 'Because safety shouldn’t be a privilege, it should be a right.',
   },
   {
     badge: 'NI',
     name: 'Niranjhan',
     role: 'Brand Outreach',
     lines: [
-      'Leads brand outreach and partnerships — making sure CivicEye is known where it matters most: in campus administrations, student bodies, and the wardens who act on the reports.',
+      'Leads brand outreach and partnerships, making sure CivicEye is known where it matters most: in campus administrations, student bodies, and the wardens who act on the reports.',
       'If you’ve seen CivicEye pop up at a campus event or reach a new city rollout, that’s his work.',
     ],
   },
@@ -127,7 +127,7 @@ export function About() {
       <PageHeader
         eyebrow={`About ${appName}`}
         title="Know your place before it bites"
-        description={`${appName} is a shared, living map of what’s broken, dark, flooded or unsafe in your ${placeWord} — reported and verified by the people around you, so newcomers and locals alike know where they’re going.`}
+        description={`${appName} is a shared, living map of what’s broken, dark, flooded or unsafe in your ${placeWord}, reported and verified by the people around you, so newcomers and locals alike know where they’re going.`}
       />
 
       <section className="section-pad py-16 sm:py-20">
@@ -144,17 +144,17 @@ export function About() {
                 Every year, thousands of students move to a new city and spend four years there
                 knowing almost nothing about it. Where are the potholes that swallow bike wheels?
                 Which streets have no lights at night? Which junction floods every monsoon? The
-                answers exist — scattered across the memory of people who've lived there a long
+                answers exist, scattered across the memory of people who've lived there a long
                 time. Newcomers just don't have access to them.
               </p>
               <p>
-                {appName} started in the hostel as exactly that missing knowledge — a place where
+                {appName} started in the hostel as exactly that missing knowledge, a place where
                 anyone can report what they see and neighbours can confirm it, so the whole map of
                 "what to avoid" and "what to fix" is built together, one report at a time.
               </p>
               <p>
                 It's for students and citizens who are new to a place, and for the people who live
-                nearby — so a broken street light or a pothole costs you a scare instead of an
+                nearby, so a broken street light or a pothole costs you a scare instead of an
                 accident, and a future headache turns into a fixed report.
               </p>
             </div>
@@ -212,7 +212,7 @@ export function About() {
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                         {creator.name}
                       </h3>
-                      <p className="text-xs font-semibold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="text-xs font-semibold text-primary-600 dark:text-primary-400">
                         {creator.role}
                       </p>
                     </div>
@@ -279,7 +279,7 @@ export function About() {
                   {i + 1}
                 </span>
                 <div className="card flex-1 p-5">
-                  <p className="text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="text-xs font-bold text-primary-600 dark:text-primary-400">
                     {t.date}
                   </p>
                   <h3 className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
@@ -303,7 +303,7 @@ export function About() {
               New to the neighbourhood?
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-white/80 sm:text-base">
-              See what the people around you already know — and add what you spot. It takes under a
+              See what the people around you already know, and add what you spot. It takes under a
               minute.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">

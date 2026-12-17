@@ -55,7 +55,7 @@ const TEAM: TeamMember[] = [
   {
     id: 'himesh',
     name: 'Himesh',
-    role: 'UI/UX — CivicEye & Security Systems',
+    role: 'UI/UX: CivicEye & Security Systems',
     animation: 'door',
     color: '#ef6b59',
     emoji: '🎨',
@@ -66,7 +66,7 @@ const TEAM: TeamMember[] = [
   {
     id: 'koushik',
     name: 'Koushik',
-    role: 'Planner & Minimalistic UI/UX — Amrita Eye',
+    role: 'Planner & Minimalistic UI/UX: Amrita Eye',
     animation: 'sliding',
     color: '#a78bfa',
     emoji: '📐',
@@ -148,7 +148,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                     </p>
                   ) : null}
 
-                  {/* Interactive animation area — clean, no overlapping text */}
+                  {/* Interactive animation area, clean, no overlapping text */}
                   <div className="relative mt-4 h-[150px] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-[#0f0f12]">
                     {/* Computer top-down for Archit */}
                     {member.animation === 'computer' ? (
@@ -157,7 +157,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                           <span className="h-2 w-2 rounded-full bg-rose-400" />
                           <span className="h-2 w-2 rounded-full bg-amber-300" />
                           <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                          <span className="ml-2 font-mono text-[10px] text-white/50">civiceye — bash</span>
+                          <span className="ml-2 font-mono text-[10px] text-white/50">civiceye, bash</span>
                         </div>
                         <motion.div
                           initial={{ y: '-100%' }}
@@ -178,7 +178,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                         <AnimatePresence>
                           {hovered !== member.id ? (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 top-7 flex items-center justify-center bg-slate-900/40 backdrop-blur-[1px]">
-                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover — computer open</span>
+                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover, computer open</span>
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
@@ -208,7 +208,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                         <AnimatePresence>
                           {hovered !== member.id ? (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex items-center justify-center bg-slate-50/70 backdrop-blur-[1px] dark:bg-black/20">
-                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover — swirl</span>
+                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover, swirl</span>
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
@@ -238,7 +238,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                         <AnimatePresence>
                           {hovered !== member.id ? (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex items-center justify-center bg-slate-900/10 backdrop-blur-[1px]">
-                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover — door open</span>
+                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover, door open</span>
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
@@ -273,7 +273,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
                         <AnimatePresence>
                           {hovered !== member.id ? (
                             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="absolute inset-0 flex items-center justify-center bg-slate-900/10 backdrop-blur-[1px]">
-                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover — slide both sides</span>
+                              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">Hover, slide both sides</span>
                             </motion.div>
                           ) : null}
                         </AnimatePresence>
@@ -297,7 +297,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
               </h3>
               <div className="mt-3 space-y-3 text-[13px] leading-relaxed text-slate-300">
                 <p>
-                  Huge thanks to <a href="https://arena.ai" target="_blank" rel="noopener noreferrer" className={isAmrita ? "font-semibold text-[#91dcc4] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white" : "font-semibold text-[#E8773A] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white"}>arena.ai</a> — Agent Mode helped bring CivicEye to life. It’s a fun, powerful way to build with AI, handling code, builds, and deploys while we focused on the fun parts.
+                  Huge thanks to <a href="https://arena.ai" target="_blank" rel="noopener noreferrer" className={isAmrita ? "font-semibold text-[#91dcc4] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white" : "font-semibold text-[#E8773A] underline decoration-white/20 underline-offset-4 hover:text-white hover:decoration-white"}>arena.ai</a>: Agent Mode helped bring CivicEye to life. It’s a fun, powerful way to build with AI, handling code, builds, and deploys while we focused on the fun parts.
                 </p>
                 <p className="text-slate-400">
                   Also thanks to OpenStreetMap contributors and Amrita faculty for the public data that makes the campus map possible.
@@ -312,7 +312,7 @@ export function EasterEggModal({ open, onClose }: EasterEggModalProps) {
             </div>
 
             <div className="mt-5 text-center text-xs text-slate-500 dark:text-slate-400">
-              Triple-click the CivicEye logo to open this again. Each card has its own interaction — computer top-down, swirl, door, and sliding doors.
+              Triple-click the CivicEye logo to open this again. Each card has its own interaction, computer top-down, swirl, door, and sliding doors.
             </div>
           </motion.div>
         </motion.div>

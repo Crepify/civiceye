@@ -40,7 +40,7 @@ export default function HeroesPage() {
       </PageHeader>
       {error ? <p className="card p-6 text-sm text-rose-600">{error}</p> : null}
       {!heroes && !error ? <div className="skeleton h-40 w-full rounded-2xl" /> : null}
-      {heroes && heroes.length === 0 ? <p className="card p-6 text-sm text-slate-500">No heroes yet — be the first!</p> : null}
+      {heroes && heroes.length === 0 ? <p className="card p-6 text-sm text-slate-500">No heroes yet, be the first!</p> : null}
       {heroes && heroes.length ? (
         <ol className="space-y-2">
           {heroes.map((h, i) => (

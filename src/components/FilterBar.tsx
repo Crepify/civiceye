@@ -27,12 +27,12 @@ export function FilterBar({ filters, onChange, className }: FilterBarProps) {
 
   return (
     <div className={cn('space-y-4', className)}>
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+ <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
         <SlidersHorizontal className="h-3.5 w-3.5" />
         Filters
       </div>
 
-      {/* Scope — location. Amrita Eye toggles campus/city; CivicEye is city-only. */}
+      {/* Scope, location. Amrita Eye toggles campus/city; CivicEye is city-only. */}
       <div>
         <p className="mb-2 text-xs font-semibold text-slate-600 dark:text-slate-300">Location</p>
         <div
@@ -71,7 +71,7 @@ export function FilterBar({ filters, onChange, className }: FilterBarProps) {
         </div>
         {isAmrita ? (
           <p className="mt-1.5 text-[11px] text-slate-400 dark:text-slate-500">
-            Campus = inside the campus boundary · City = anywhere else
+            Campus = inside the campus boundary, City = anywhere else
           </p>
         ) : null}
       </div>

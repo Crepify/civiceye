@@ -8,7 +8,7 @@ const REJECT_REASONS = [
   'Duplicate of an existing report',
   'Not a civic issue / photo does not show the problem',
   'Location is outside our jurisdiction',
-  'Private property — owner is responsible',
+  'Private property, owner is responsible',
   'Already fixed when inspected',
   'Insufficient information to locate the issue',
 ];

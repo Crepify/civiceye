@@ -34,7 +34,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: '4. Sharing',
     body: [
-      'Public: the content of your reports (photo, location, description, severity) is public on the CivicEye map and feed. Your email address is NOT shown to other members of the public — only your display name (derived from your name or the first part of your email).',
+      'Public: the content of your reports (photo, location, description, severity) is public on the CivicEye map and feed. Your email address is NOT shown to other members of the public, only your display name (derived from your name or the first part of your email).',
       'Authorities: when you escalate or submit a report to an authority, that authority receives your report content and, if you chose to include it, your reporter email so they can follow up with you.',
       'Service providers: we share the minimum necessary data with our hosting (Vercel), database (Supabase), AI annotation (our CivicLENS AI vision engine), and email (Nodemailer / SMTP) providers, all of whom process data on our behalf under contractual or equivalent confidentiality obligations.',
       'Required by law: we will disclose information when required by a valid legal request from a court or government agency.',
@@ -52,7 +52,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: '6. Security',
     body: [
-      'Authentication uses Supabase Auth with encrypted cookies (PKCE flow). Passwords never touch our servers — Supabase stores them salted-and-hashed using industry-standard bcrypt. All traffic to and from the app is served over HTTPS.',
+      'Authentication uses Supabase Auth with encrypted cookies (PKCE flow). Passwords never touch our servers: Supabase stores them salted-and-hashed using industry-standard bcrypt. All traffic to and from the app is served over HTTPS.',
       'No system is perfectly secure. If you discover a vulnerability, please email us rather than disclosing it publicly; we will respond within 72 hours.',
     ],
   },
@@ -100,7 +100,7 @@ export function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          Effective: 21 September 2026 · Applies to {appName}
+          Effective: 21 September 2026, Applies to {appName}
         </p>
         <div className="mt-8 space-y-8 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
           {SECTIONS.map((s) => (

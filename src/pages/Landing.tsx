@@ -15,17 +15,17 @@ const steps = [
 ];
 
 const features = [
-  { icon: Camera, title: 'Snap & Report', text: 'Photo evidence meets AI-assisted category and severity information.' },
+  { icon: Camera, title: 'Snap & Report', text: 'Attach a photo. AI suggests a category and severity, and you can change both.' },
   { icon: MapPin, title: 'Live Community Map', text: 'Verified issues appear on a map with clusters, heatmaps, and filters.' },
-  { icon: Sparkles, title: 'AI Photo Analysis', text: 'Computer vision helps identify issue details in seconds.' },
+  { icon: Sparkles, title: 'AI Photo Analysis', text: 'AI reads the photo and suggests what it shows. You confirm before anything is submitted.' },
 ];
 
 /** The four founders of CivicEye — initials stand in until real photos are added. */
 const creators = [
-  ['AR', 'Archit Renjeev', 'Founder · Backend'],
-  ['AS', 'Aswathram', 'Founder · AI & Backend'],
-  ['KI', 'Koushik', 'Founder · UI Designer'],
-  ['SH', 'S. Himeshkara', 'Founder · UI Designer'],
+  ['AR', 'Archit Renjeev', 'Founder, Backend'],
+  ['AS', 'Aswathram', 'Founder, AI & Backend'],
+  ['KI', 'Koushik', 'Founder, UI Designer'],
+  ['SH', 'S. Himeshkara', 'Founder, UI Designer'],
 ];
 
 /** Why the team built CivicEye — written by the founders. */
@@ -38,10 +38,10 @@ const SOFT = '#6E8C57';
 const PALE = '#FBF6DC';
 
 const sectionTitle = 'text-3xl font-bold tracking-tight text-[#1F2A19] sm:text-4xl';
-const eyebrow = 'text-xs font-bold uppercase tracking-[.14em] text-[#D92F3E]';
+const eyebrow = 'text-xs font-bold text-[#D92F3E]';
 const card = 'ce-lift rounded-2xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm';
 const primaryBtn =
-  'ce-btn inline-flex items-center justify-center gap-2 rounded-xl bg-[#D92F3E] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_rgba(217,47,62,0.7)] hover:bg-[#B52232] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A]';
+  'ce-btn inline-flex items-center justify-center gap-2 rounded-xl bg-[#D92F3E] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#B52232] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A]';
 const secondaryBtn =
   'ce-btn inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#FF7A1A] bg-[#FFFFFF] px-5 py-3 text-sm font-semibold text-[#1F2A19] hover:bg-[#FFF2A0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A1A]';
 
@@ -101,7 +101,7 @@ export function Landing() {
   }, [scoped]);
 
   const missionProgress = useMemo(() => {
-    if (!user) return 2; // demo shows 2/3 for visitors
+    if (!user) return 0; // visitors start at 0 until they sign in
     const userReports = reports.filter((r) => r.isMine || r.userId === user.id);
     const verifiedCount = userReports.filter((r) => r.verified).length;
     const totalCount = userReports.length;
@@ -120,14 +120,14 @@ export function Landing() {
     ctx.fillStyle = INK; ctx.fillRect(0, 0, 1600, 16);
     ctx.strokeStyle = SOFT; ctx.lineWidth = 6; ctx.strokeRect(70, 70, 1460, 960);
     ctx.fillStyle = INK; ctx.textAlign = 'center';
-    ctx.font = '600 30px Arial'; ctx.fillText('CIVICEYE · CITY HERO CERTIFICATE', 800, 175);
+    ctx.font = '600 30px Arial'; ctx.fillText('CIVICEYE, CITY HERO CERTIFICATE', 800, 175);
     ctx.font = '700 88px Georgia'; ctx.fillText('Street Guardian', 800, 355);
     ctx.fillStyle = MUTED; ctx.font = '700 52px Georgia'; ctx.fillText(certificateName, 800, 490);
     ctx.fillStyle = INK; ctx.font = '400 30px Arial'; ctx.fillText('is recognised for verified civic action in', 800, 580);
     ctx.font = '700 40px Arial'; ctx.fillText(certificatePlace, 800, 645);
     ctx.fillStyle = PALE; ctx.fillRect(520, 730, 560, 74);
     ctx.fillStyle = INK; ctx.font = '600 24px Arial'; ctx.fillText('Community power awarded', 800, 778);
-    ctx.font = '400 24px Arial'; ctx.fillText('CivicEye · Bengaluru', 800, 905);
+    ctx.font = '400 24px Arial'; ctx.fillText('CivicEye, Bengaluru', 800, 905);
     const image = canvas.toDataURL('image/jpeg', 0.94);
     setCertificateImage(image);
     canvas.toBlob((blob) => {
@@ -160,8 +160,7 @@ export function Landing() {
       <section className="ce-hero section-pad pb-16 pt-28 sm:pt-32">
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className={eyebrow}>Civic reporting for Bengaluru</p>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-[#1F2A19] sm:text-5xl lg:text-6xl">
+                        <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-[#1F2A19] sm:text-5xl lg:text-6xl">
               <span className="block">{heroWords(['Your', 'street.'], 0)}</span>
               <span className="block text-[#FF7A1A]">{heroWords(['Your', 'report.'], 2)}</span>
               <span className="block">{heroWords(['Resolved', 'together.'], 4)}</span>
@@ -189,7 +188,7 @@ export function Landing() {
               className="aspect-video w-full object-cover"
             />
             <div className="absolute inset-x-0 bottom-0 bg-[#3B5030]/85 px-5 py-3 text-sm font-medium text-[#FBF6DC]">
-              Ravi and Meera — reporting a street issue, step by step
+              Ravi and Meera report a street issue, step by step
             </div>
           </div>
         </div>
@@ -198,17 +197,16 @@ export function Landing() {
       {/* Founders / about */}
       <section id="about-us" aria-labelledby="about-us-title" className="scroll-mt-24 border-y border-[#6E8C57]/50 py-16 sm:py-20">
         <div className="section-pad">
-          <p className={eyebrow}>About us</p>
           <h2 id="about-us-title" className={`mt-3 ${sectionTitle}`}>Built by four founders for one city.</h2>
           <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#3B5030] sm:text-lg">{mission}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2 rounded-xl bg-[#FBF6DC] px-4 py-2.5 text-xs font-semibold text-[#3B5030]">
-              <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women — one tap calls 112
+              <ShieldAlert className="h-4 w-4" strokeWidth={2.25} /> SOS for women, one tap calls 112
             </span>
             <Link to="/about#creators" className={secondaryBtn}><Users className="h-4 w-4" /> Meet the founders</Link>
             <Link to="/contact" className={secondaryBtn}>Talk to the team</Link>
           </div>
-          <p className="mt-10 text-xs font-semibold uppercase tracking-[.14em] text-[#3B5030]">The four founders of CivicEye</p>
+ <p className="mt-10 text-xs font-semibold text-[#3B5030]">The four founders of CivicEye</p>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {creators.map(([badge, name, role]) => (
               <li key={name}>
@@ -230,7 +228,7 @@ export function Landing() {
       <section className="section-pad py-14 sm:py-16">
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Fixed issues</p>
+ <p className="text-xs font-semibold text-[#3B5030]">Fixed issues</p>
             <p className="mt-3 text-4xl font-bold text-[#3B5030]">{stats.resolved}</p>
             <p className="mt-2 text-sm text-[#3B5030]">Resolved and verified with before/after proof.</p>
             <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#FBF6DC]">
@@ -238,7 +236,7 @@ export function Landing() {
             </div>
           </div>
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Pending issues</p>
+ <p className="text-xs font-semibold text-[#3B5030]">Pending issues</p>
             <p className="mt-3 text-4xl font-bold text-[#3B5030]">{pendingCount}</p>
             <p className="mt-2 text-sm text-[#3B5030]">Awaiting community verification.</p>
             <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-[#FBF6DC]">
@@ -246,7 +244,7 @@ export function Landing() {
             </div>
           </div>
           <div className={`${card} p-6`}>
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Escalated</p>
+ <p className="text-xs font-semibold text-[#3B5030]">Escalated</p>
             <p className="mt-3 text-4xl font-bold text-[#3B5030]">{escalatedCount}</p>
             <p className="mt-2 text-sm text-[#3B5030]">SLA breached and auto-escalated.</p>
             <ul className="mt-5 space-y-2 text-sm text-[#3B5030]">
@@ -256,19 +254,19 @@ export function Landing() {
             </ul>
           </div>
           <div className="rounded-2xl bg-[#3B5030] p-6 text-white shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Top reporters</p>
+ <p className="text-xs font-semibold text-[#FBF6DC]">Top reporters</p>
             <ul className="mt-4 space-y-3">
               {leaders.length === 0 ? (
-                <li className="text-sm text-[#6E8C57]">No reports yet this period.</li>
+                <li className="text-sm text-[#FBF6DC]">No reports yet this period.</li>
               ) : leaders.map((leader, i) => (
                 <li key={leader.author} className="flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#6E8C57] text-xs font-bold text-[#3B5030]">{i + 1}</span>
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FBF6DC] text-xs font-bold text-[#3B5030]">{i + 1}</span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">{leader.author}</span>
                   <span className="text-xs text-[#FBF6DC]">{leader.count} reports</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-xs text-[#6E8C57]">Report 3 issues to earn a Street Guardian certificate.</p>
+            <p className="mt-5 text-xs text-[#FBF6DC]">Report 3 issues to earn a Street Guardian certificate.</p>
           </div>
         </div>
         <p className="mt-6 text-sm text-[#3B5030]">{stats.verified} reports verified so far.</p>
@@ -276,7 +274,6 @@ export function Landing() {
 
       {/* How it works */}
       <section className="section-pad py-14 sm:py-20">
-        <p className={eyebrow}>How it works</p>
         <h2 className={`mt-3 ${sectionTitle}`}>From spotted to sorted</h2>
         <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(([number, title, text]) => (
@@ -292,7 +289,6 @@ export function Landing() {
       {/* Features */}
       <section className="border-y border-[#6E8C57]/50 py-14 sm:py-20">
         <div className="section-pad">
-          <p className={eyebrow}>Features</p>
           <h2 className={`mt-3 ${sectionTitle}`}>A complete civic toolkit</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {features.map(({ icon: Icon, title, text }) => (
@@ -312,7 +308,6 @@ export function Landing() {
       <section className="section-pad py-14 sm:py-20">
         <div className="grid overflow-hidden rounded-3xl border border-[#6E8C57]/50 bg-[#FFFFFF] shadow-sm lg:grid-cols-[1.1fr_.9fr]">
           <div className="p-8 sm:p-12">
-            <p className={eyebrow}>Live map</p>
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#3B5030] sm:text-4xl">See the danger before you hit it.</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#3B5030]">
               Heatmaps, filters, and severity pins help people choose safer routes and show authorities where action is needed first.
@@ -333,7 +328,6 @@ export function Landing() {
       {/* Civic hero missions */}
       <section className="section-pad pb-16 sm:pb-24">
         <div className="rounded-3xl bg-[#3B5030] p-6 text-white shadow-lg sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[.14em] text-[#6E8C57]">Civic hero missions</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-[1.15fr_.85fr]">
             <div>
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Your next city mission.</h2>
@@ -341,17 +335,17 @@ export function Landing() {
                 Confirm three neighbourhood reports and help a real civic issue get resolved.
               </p>
               <div className="mt-6 rounded-2xl bg-white/10 p-5">
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#6E8C57]">Mission — Light up the block</p>
+ <p className="text-xs font-semibold text-[#FBF6DC]">Mission: Light up the block</p>
                 <p className="mt-2 text-xl font-semibold">Progress: {missionProgress} / 3</p>
                 <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/20">
                   <div className="h-full rounded-full bg-[#6E8C57]" style={{ width: `${(missionProgress / 3) * 100}%` }} />
                 </div>
-                <p className="mt-3 text-xs text-[#FBF6DC]/80">{missionProgress} of 3 confirmed{missionComplete ? '. Complete!' : ' — keep going.'}</p>
+                <p className="mt-3 text-xs text-[#FBF6DC]/80">{missionComplete ? 'Mission complete.' : `${missionProgress} of 3 confirmed. Keep going.`}</p>
               </div>
             </div>
             <div className="flex flex-col justify-between rounded-2xl bg-[#FFFFFF] p-6 text-[#3B5030]">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">Reward at 3 / 3</p>
+ <p className="text-xs font-semibold text-[#3B5030]">Reward at 3 / 3</p>
                 <h3 className="mt-3 text-2xl font-bold">Street Guardian</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#3B5030]">A personalised appreciation certificate for verified civic action.</p>
               </div>
@@ -360,7 +354,7 @@ export function Landing() {
                 onClick={() => { setCertificateOpen(true); setCertificateIssued(false); }}
                 className="mt-6 w-full rounded-xl bg-[#3B5030] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#3B5030] disabled:cursor-not-allowed disabled:bg-[#FBF6DC] disabled:text-[#3B5030]"
               >
-                {missionComplete ? 'View City Hero rewards' : `Locked — complete ${3 - missionProgress} more`}
+                {missionComplete ? 'View City Hero rewards' : `Locked until ${3 - missionProgress} more ${3 - missionProgress === 1 ? 'report is' : 'reports are'} confirmed`}
               </button>
               <p className="mt-3 text-xs text-[#3B5030]">{missionComplete ? 'Ready to claim.' : 'Complete one more report to unlock.'}</p>
             </div>
@@ -368,7 +362,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* FAQ — mirrors the FAQPage JSON-LD for "/" */}
+      {/* FAQ, mirrors the FAQPage JSON-LD for "/" */}
       <section aria-labelledby="home-faq" className="scroll-mt-24 mx-auto max-w-5xl px-5 pb-16">
         <h2 id="home-faq" className={sectionTitle}>Questions, answered</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -410,11 +404,11 @@ export function Landing() {
                 <p className={eyebrow}>City Hero certificate</p>
                 <h2 className="mt-3 text-3xl font-bold text-[#3B5030]">Tell us who helped the block.</h2>
                 <p className="mt-3 text-sm text-[#3B5030]">Enter your name and neighbourhood to create your Street Guardian appreciation certificate.</p>
-                <label className="mt-6 block text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">
+ <label className="mt-6 block text-xs font-semibold text-[#3B5030]">
                   Your name
                   <input value={certificateName} onChange={(e) => setCertificateName(e.target.value)} className="input-base mt-2 w-full" placeholder="Your name" />
                 </label>
-                <label className="mt-4 block text-xs font-semibold uppercase tracking-[.12em] text-[#3B5030]">
+ <label className="mt-4 block text-xs font-semibold text-[#3B5030]">
                   Your place / ward
                   <input value={certificatePlace} onChange={(e) => setCertificatePlace(e.target.value)} className="input-base mt-2 w-full" placeholder="Example: Koramangala, Bengaluru" />
                 </label>

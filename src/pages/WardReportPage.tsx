@@ -55,7 +55,7 @@ export default function WardReportPage() {
       </div>
 
       <header className="border-b border-slate-300 pb-4">
-        <p className="text-xs font-bold uppercase tracking-widest text-slate-500">{meta.appName} · {isAmrita ? 'Estate office' : 'Ward'} report</p>
+ <p className="text-xs font-bold text-slate-500">{meta.appName} · {isAmrita ? 'Estate office' : 'Ward'} report</p>
         <h1 className="text-3xl font-extrabold">{area}</h1>
         <p className="text-sm text-slate-500">
           Last {days} days · generated {new Date().toLocaleString('en-IN')}
@@ -71,7 +71,7 @@ export default function WardReportPage() {
           ['Median time to fix', data.median == null ? '—' : data.median < 48 ? `${Math.round(data.median)} h` : `${Math.round(data.median / 24)} d`],
         ].map(([l, v]) => (
           <div key={l as string} className="rounded-xl border border-slate-200 p-3">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">{l}</p>
+ <p className="text-[10px] font-bold text-slate-500">{l}</p>
             <p className="text-2xl font-extrabold">{v}</p>
           </div>
         ))}
@@ -81,7 +81,7 @@ export default function WardReportPage() {
         <h2 className="text-lg font-extrabold">Hotspots (≈500 m cells)</h2>
         {data.hot.length === 0 ? <p className="text-sm text-slate-500">No clusters of 2+ reports.</p> : null}
         <table className="mt-2 w-full text-left text-sm">
-          <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+ <thead className="text-[10px] text-slate-500">
             <tr><th className="py-1">Area</th><th>Reports</th><th>Open</th><th>High/critical</th><th>Overdue</th><th>Main issue</th><th>Map</th></tr>
           </thead>
           <tbody>
@@ -117,7 +117,7 @@ export default function WardReportPage() {
       <section className="mt-8">
         <h2 className="text-lg font-extrabold">Open backlog</h2>
         <table className="mt-2 w-full text-left text-xs">
-          <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+ <thead className="text-[10px] text-slate-500">
             <tr><th className="py-1">Code</th><th>Issue</th><th>Area</th><th>Severity</th><th>Status</th><th>Reported</th><th>Deadline</th></tr>
           </thead>
           <tbody>

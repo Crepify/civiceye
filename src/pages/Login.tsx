@@ -188,7 +188,7 @@ export function Login() {
     setBusy(true);
     try {
       await resendConfirmation(email);
-      toast.success('Confirmation resent', 'Check your inbox — and your spam folder!');
+      toast.success('Confirmation resent', 'Check your inbox, and your spam folder!');
     } catch (err) {
       setError(prettyAuthError(err));
     } finally {
@@ -269,7 +269,7 @@ export function Login() {
             {mode === 'signin' ? 'Welcome back' : 'Create your account'}
           </h1>
           <p className="mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
-            Sign in with Google or use email — your <strong>@…amrita.edu</strong> address unlocks
+            Sign in with Google or use email, your <strong>@…amrita.edu</strong> address unlocks
             the Amrita Eye campus portal.
           </p>
         </div>
@@ -291,7 +291,7 @@ export function Login() {
                   Signing you in…
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Hang tight — taking you to CivicEye.
+                  Hang tight, taking you to CivicEye.
                 </p>
               </motion.div>
             ) : null}
@@ -313,7 +313,7 @@ export function Login() {
             </button>
           ) : null}
 
-          {/* GOOGLE BUTTON — hidden for Amrita Eye (institutional email only) */}
+          {/* GOOGLE BUTTON, hidden for Amrita Eye (institutional email only) */}
           {!isAmrita ? (
             <button
               type="button"
@@ -332,14 +332,14 @@ export function Login() {
           )}
 
           {!isAmrita ? (
-            <div className="my-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-widest text-slate-400">
+ <div className="my-4 flex items-center gap-3 text-[11px] font-bold text-slate-400">
               <div className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
               or
               <div className="h-px flex-1 bg-slate-200 dark:bg-white/10" />
             </div>
           ) : null}
 
-          {/* Mode tabs (Sign in / Sign up only — no magic link) */}
+          {/* Mode tabs (Sign in / Sign up only, no magic link) */}
           <div className="mb-5 grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-white/10">
             {([
               ['signin', 'Sign in', LogIn],
@@ -378,7 +378,7 @@ export function Login() {
                 <MailWarning className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
                 <div>
                   <p className="font-bold">
-                    Confirmation email sent to {email} — check your inbox{' '}
+                    Confirmation email sent to {email}, check your inbox{' '}
                     <span className="underline">and your spam folder</span>.
                   </p>
                   <p className="mt-1.5 text-amber-700 dark:text-amber-300">
@@ -511,7 +511,7 @@ export function Login() {
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
           <span>
             Amrita students &amp; staff: signing in with your <strong>@…amrita.edu</strong> email
-            switches the app to <strong>Amrita Eye</strong> — reports go to campus staff.
+            switches the app to <strong>Amrita Eye</strong>, reports go to campus staff.
           </span>
         </div>
 
@@ -563,7 +563,7 @@ function prettyAuthError(err: unknown): string {
 
   const text = raw.trim().toLowerCase();
   if (!text || text === '{}' || text === 'null' || text === 'undefined') {
-    return 'Sign-in could not be completed — please try again in a moment.';
+    return 'Sign-in could not be completed, please try again in a moment.';
   }
   if (text.includes('invalid login') || text.includes('invalid credential')) {
     return 'Invalid email or password. Double-check and try again, or use "Forgot password?"';
@@ -572,7 +572,7 @@ function prettyAuthError(err: unknown): string {
     return 'Please confirm your email first (check your inbox/spam), or tap Resend.';
   }
   if (text.includes('rate limit') || text.includes('too many')) {
-    return 'Too many attempts — please wait a minute and try again.';
+    return 'Too many attempts, please wait a minute and try again.';
   }
   return raw;
 }

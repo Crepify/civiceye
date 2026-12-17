@@ -74,7 +74,7 @@ export function AccessibilityMenu() {
               <X className="h-4 w-4" />
             </button>
           </div>
-          <label htmlFor="a11y-lang" className="text-xs font-bold uppercase tracking-wider text-slate-500">
+ <label htmlFor="a11y-lang" className="text-xs font-bold text-slate-500">
             {prefs.t('a11y.language')}
           </label>
           <select

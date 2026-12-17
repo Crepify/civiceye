@@ -34,11 +34,11 @@ interface ChatConfig {
 const CHAT_CONFIG: Record<'civiceye' | 'amrita', ChatConfig> = {
   civiceye: {
     assistantName: 'CivicEye Assistant',
-    subtitle: 'City reporting · BBMP · maps · AI',
+    subtitle: 'City reporting, BBMP, maps, AI',
     intro:
       'Hi! I’m the CivicEye Assistant. I can help with city reports, BBMP routing, AI photo analysis, maps, community verification, and report status.',
     placeholder: 'Ask about reporting, BBMP, maps, or AI…',
-    footer: '112 emergency · BBMP 1533 · CivicEye support',
+    footer: '112 emergency, BBMP 1533, CivicEye support',
     accent: 'bg-[#3B5030]',
     accentHover: 'active:bg-[#d95645]',
     panel: 'bg-[#FFFFFF]',
@@ -47,11 +47,11 @@ const CHAT_CONFIG: Record<'civiceye' | 'amrita', ChatConfig> = {
   },
   amrita: {
     assistantName: 'Amrita Eye Assistant',
-    subtitle: 'Campus map · Estate Office · student help',
+    subtitle: 'Campus map, Estate Office, student help',
     intro:
       'Hi! I’m the Amrita Eye Assistant. I can help you find rooms and faculty, use the campus map, report campus issues, and contact the right campus team.',
     placeholder: 'Ask about the campus map, rooms, or reporting…',
-    footer: `112 emergency · Estate Office ${CAMPUS_ADDRESS.phone}`,
+    footer: `112 emergency, Estate Office ${CAMPUS_ADDRESS.phone}`,
     accent: 'bg-[#A51636]',
     accentHover: 'active:bg-[#84122b]',
     panel: 'bg-[#FFF5F7]',
@@ -90,7 +90,7 @@ const AMRITA_KNOWLEDGE = [
   },
   {
     q: 'estate office',
-    a: `The Estate Office handles campus maintenance such as roads, lights, water, waste, and building issues. Campus contact: ${CAMPUS_ADDRESS.email} · ${CAMPUS_ADDRESS.phone}.`,
+    a: `The Estate Office handles campus maintenance such as roads, lights, water, waste, and building issues. Campus contact: ${CAMPUS_ADDRESS.email}, ${CAMPUS_ADDRESS.phone}.`,
   },
   {
     q: 'how to report',
@@ -136,8 +136,8 @@ function getResponse(input: string, isAmrita: boolean): string {
         .filter((authority) => authority.scope === 'campus')
         .slice(0, 3)
         .map((authority) => `${authority.name}: ${authority.email || authority.phone}`)
-        .join(' · ');
-      return `Campus contacts: ${campusAuthorities || `${CAMPUS_ADDRESS.email} · ${CAMPUS_ADDRESS.phone}`}.`;
+        .join(', ');
+      return `Campus contacts: ${campusAuthorities || `${CAMPUS_ADDRESS.email}, ${CAMPUS_ADDRESS.phone}`}.`;
     }
     return 'I can help with the campus map, official floor plans, faculty and room search, Estate Office, campus reporting, or mess and hygiene concerns.';
   }

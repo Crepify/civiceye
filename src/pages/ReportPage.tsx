@@ -318,7 +318,7 @@ function ReportWizard() {
       // Login is only required at this point. The draft is already saved on
       // this device and is restored after sign-in.
       await idbSet('drafts', DRAFT_KEY, { draft, step, savedAt: new Date().toISOString(), scope: chosenScope });
-      toast.info(t('cta.signInToSubmit'), 'Your draft is saved — you will come straight back here.');
+      toast.info(t('cta.signInToSubmit'), 'Your draft is saved, you will come straight back here.');
       navigate('/login?next=/report');
       return;
     }
@@ -381,7 +381,7 @@ function ReportWizard() {
       setCreatedReport(report);
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      toast.success('Report submitted! 🎉', 'Thank you for helping your community.');
+      toast.success('Report submitted! ', 'Thank you for helping your community.');
       void refresh();
     } catch (err) {
       const offline = !navigator.onLine || (err instanceof TypeError && /fetch/i.test(err.message));
@@ -424,7 +424,7 @@ function ReportWizard() {
     <div className="pb-20 pt-10 sm:pt-14">
       <div className="section-pad">
         <div className="mb-10">
-          <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="flex items-center gap-2 text-sm font-bold text-primary-600 dark:text-primary-400">
             <Target className="h-4 w-4" />
             {isAmrita ? 'Report a campus issue' : 'Report an issue'}
           </p>
@@ -482,7 +482,7 @@ function ReportWizard() {
                   </p>
                 </div>
 
-                {/* STEP 1 — Category */}
+                {/* STEP 1: Category */}
                 {step === 0 ? (
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {availableCategories.map((c) => {
@@ -528,7 +528,7 @@ function ReportWizard() {
                   </div>
                 ) : null}
 
-                {/* STEP 2 — Photo */}
+                {/* STEP 2: Photo */}
                 {step === 1 ? (
                   <div className="space-y-4">
                     <ImageUploader
@@ -566,7 +566,7 @@ function ReportWizard() {
                   </div>
                 ) : null}
 
-                {/* STEP 3 — AI Analysis (or manual severity in low-data mode) */}
+                {/* STEP 3: AI Analysis (or manual severity in low-data mode) */}
                 {step === 2 && draft.skippedPhoto ? (
                   <ManualSeverity
                     value={draft.manualSeverity ?? 'medium'}
@@ -614,7 +614,7 @@ function ReportWizard() {
                         This image doesn't clearly show a pothole, broken road, garbage, fallen
                         tree, broken light or other civic issue. Please{' '}
                         <strong>retake the photo</strong> of the actual problem so staff can act on
-                        it — the Continue button stays disabled until a relevant issue is found.
+                        it, the Continue button stays disabled until a relevant issue is found.
                       </p>
                       <button
                         onClick={() => {
@@ -631,7 +631,7 @@ function ReportWizard() {
                   </div>
                 ) : null}
 
-                {/* STEP 4 — Location */}
+                {/* STEP 4: Location */}
                 {step === 3 ? (
                   <LocationStep
                     coordinates={draft.coordinates}
@@ -655,12 +655,12 @@ function ReportWizard() {
                   />
                 ) : null}
 
-                {/* STEP 5 — Details */}
+                {/* STEP 5: Details */}
                 {step === 4 ? (
                   <DetailsStep draft={draft} onChange={update} allowAnonymous={flags.isOn('anonymous_reports')} allowVoice={flags.isOn('voice_report')} />
                 ) : null}
 
-                {/* STEP 6 — Review */}
+                {/* STEP 6: Review */}
                 {step === 5 ? <ReviewStep draft={draft} finalScope={finalScope} repeatDefects={repeatDefects} /> : null}
 
                 {/* Nav buttons */}
@@ -816,7 +816,7 @@ function DuplicateDialog({
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-bold text-slate-800 dark:text-slate-100">{r.title}</span>
                   <span className="block truncate text-xs text-slate-500">
-                    {r.locationName} · {r.upvotes} upvotes · {r.status}
+                    {r.locationName}, {r.upvotes} upvotes, {r.status}
                   </span>
                 </span>
                 <ExternalLink className="h-4 w-4 text-slate-400" />
@@ -976,7 +976,7 @@ function AnalysisResultCard({
                   Detected category
                 </label>
                 <span className="shrink-0 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
-                  ⚠️ AI may be wrong — you can change it
+                  AI can be wrong. You can change it.
                 </span>
               </div>
               <div className="relative">
@@ -1064,7 +1064,7 @@ function AnalysisResultCard({
             hour: 'numeric',
             minute: '2-digit',
           })}{' '}
-          · GPS
+         GPS
           {analysis.coordinates ? formatCoords(analysis.coordinates) : ' not available yet'}
         </p>
 
@@ -1080,26 +1080,26 @@ function AnalysisResultCard({
           <p className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs leading-relaxed text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300">
             <Camera className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
-              <strong>⚠️ Photo looks{' '}
+              <strong> Photo looks{' '}
                 {analysis.imageQuality === 'low-light' ? 'too dark' : analysis.imageQuality}.</strong>{' '}
               {analysis.qualityNote ??
                 'The AI may not have detected the issue accurately. Consider retaking the photo in good lighting and holding the camera steady.'}
             </span>
           </p>
         ) : null}
-        <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+ <p className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
           {analysis.engine === 'roboflow' ? (
             <>
               <ScanLine className="h-3.5 w-3.5 text-primary-500" />
               <span className="normal-case text-primary-700 dark:text-primary-300">
-                ✅ Detected by CivicLENS AI (real object detection)
+                 Detected by CivicLENS AI (real object detection)
               </span>
             </>
           ) : analysis.engine === 'ondevice' ? (
             <>
               <Cpu className="h-3.5 w-3.5 text-emerald-500" />
               <span className="normal-case text-emerald-700 dark:text-emerald-300">
-                🖥️ Analysed on your device (private & offline)
+                 Analysed on your device (private & offline)
               </span>
             </>
           ) : analysis.engine === 'huggingface' ? (
@@ -1110,11 +1110,11 @@ function AnalysisResultCard({
           ) : (
             <>
               <Info className="h-3.5 w-3.5" />
-              Built-in estimate — enable on-device AI or CivicLENS cloud AI for real vision
+              Built-in estimate, enable on-device AI or CivicLENS cloud AI for real vision
             </>
           )}
         </p>
-        {/* Config warning — CivicLENS AI is the primary engine; if it's skipped
+        {/* Config warning: CivicLENS AI is the primary engine; if it's skipped
             due to missing env vars, say so instead of hiding it. */}
         {analysis.engine !== 'roboflow' ? (
           (() => {
@@ -1206,7 +1206,7 @@ function LocationStep({
         <div className="mb-4 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
           <p className="min-w-0 text-sm font-semibold text-slate-600 dark:text-slate-300">
             {coordinates
-              ? 'Location set — you can still fine-tune the pin.'
+              ? 'Location set, you can still fine-tune the pin.'
               : 'Search a landmark, tap the map, or use your GPS.'}
           </p>
           <div className="flex shrink-0 flex-wrap gap-2">
@@ -1249,7 +1249,7 @@ function LocationStep({
         {isAmrita ? (
           <div className="space-y-3">
             <div className="rounded-xl border border-[#A51636]/20 bg-[#A51636]/5 p-3 text-xs leading-relaxed text-[#A51636] dark:bg-[#A51636]/10">
-              <b>Campus Map</b> — Tap any building, block, floor, or room to set your report location.
+              <b>Campus Map</b>: Tap any building, block, floor, or room to set your report location.
             </div>
             <AmritaCampusMap
               reports={[]}
@@ -1258,7 +1258,7 @@ function LocationStep({
               pinDropping
               onPinDrop={(coords, meta) => {
                 onCoordinates(coords);
-                const label = meta.building || meta.block ? `${meta.block ? `Block ${meta.block} ` : ''}${meta.building || ''} · ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}` : `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`;
+                const label = meta.building || meta.block ? `${meta.block ? `Block ${meta.block} ` : ''}${meta.building || ''}, ${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}` : `${coords.lat.toFixed(6)}, ${coords.lng.toFixed(6)}`;
                 onLocationName(label);
               }}
               droppedPin={coordinates}
@@ -1302,14 +1302,14 @@ function LocationStep({
               value={locationName}
               onChange={(e) => onLocationName(e.target.value)}
               placeholder={
-                coordinates ? 'Auto-detected — edit if needed' : 'e.g. Near 12th Main, Indiranagar'
+                coordinates ? 'Auto-detected, edit if needed' : 'e.g. Near 12th Main, Indiranagar'
               }
               className="input-base"
             />
           </div>
         </div>
 
-        {/* Campus detection / recommendation — Amrita Eye only. CivicEye is
+        {/* Campus detection / recommendation: Amrita Eye only. CivicEye is
             city-only, so it shows a plain city-report note instead. */}
         {coordinates && !isAmrita ? (
           <div className="mt-4 flex items-start gap-3 rounded-2xl border border-slate-200 bg-white/60 p-4 dark:border-white/10 dark:bg-white/[0.02]">
@@ -1345,7 +1345,7 @@ function LocationStep({
               <p className="text-sm font-bold text-slate-800 dark:text-slate-200">
                 {insideCampus ? (
                   <>
-                    📍 This location is inside <span className="text-primary-600 dark:text-primary-400">{CAMPUS_CONFIG.name}</span>
+                     This location is inside <span className="text-primary-600 dark:text-primary-400">{CAMPUS_CONFIG.name}</span>
                   </>
                 ) : (
                   <>This location is outside the campus</>
@@ -1382,8 +1382,8 @@ function LocationStep({
                   </button>
                 </div>
               ) : null}
-              <p className="mt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
-                {finalScope === 'campus' ? 'Campus report' : 'City report'} · shared with{' '}
+ <p className="mt-2 text-[11px] font-semibold text-slate-400">
+                {finalScope === 'campus' ? 'Campus report' : 'City report'}, shared with{' '}
                 {finalScope === 'campus' ? 'campus students & staff' : 'the city community'}
               </p>
             </div>
@@ -1505,7 +1505,7 @@ function DetailsStep({
             {user
               ? draft.isAnonymous
                 ? 'Your name is hidden publicly. Staff can still send you status updates.'
-                : `${profile?.email ?? ''} · your name is shown so staff can follow up with you.`
+                : `${profile?.email ?? ''}, your name is shown so staff can follow up with you.`
               : 'Sign-in keeps spam out and lets us send you status updates. Your draft is kept on this device.'}
           </p>
         </div>
@@ -1561,7 +1561,7 @@ function ReviewStep({ draft, finalScope, repeatDefects }: { draft: ReportDraft; 
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <Crosshair className="h-4 w-4 text-primary-500" />
-            {draft.coordinates ? formatCoords(draft.coordinates) : '—'}
+            {draft.coordinates ? formatCoords(draft.coordinates) : 'Not set yet'}
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <BadgeCheck className="h-4 w-4 text-primary-500" />
@@ -1569,7 +1569,7 @@ function ReviewStep({ draft, finalScope, repeatDefects }: { draft: ReportDraft; 
           </div>
           <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
             <Camera className="h-4 w-4 text-primary-500" />
-            {draft.skippedPhoto ? 'No photo (low-data mode)' : 'Photo attached · location metadata removed'}
+            {draft.skippedPhoto ? 'No photo (low-data mode)' : 'Photo attached, location metadata removed'}
           </div>
           {draft.isAnonymous ? (
             <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
@@ -1584,7 +1584,7 @@ function ReviewStep({ draft, finalScope, repeatDefects }: { draft: ReportDraft; 
         </div>
         {repeatDefects.length ? (
           <p className="rounded-xl border border-amber-300/70 bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300">
-            {t('report.repeatDefect')} ({repeatDefects.map((r) => r.code || r.id).slice(0, 3).join(', ')}) — this will be flagged to the
+            {t('report.repeatDefect')} ({repeatDefects.map((r) => r.code || r.id).slice(0, 3).join(', ')}), this will be flagged to the
             authority as a possible contractor defect-liability case.
           </p>
         ) : null}
@@ -1682,10 +1682,10 @@ function SuccessScreen({
           <PartyPopper className="h-12 w-12" />
         </motion.div>
       </div>
-      <p className="text-sm font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
+ <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
         {queued ? 'Saved offline' : 'Submitted'}
       </p>
-      <h2 className="heading-lg mt-2">{queued ? 'Saved — it will send automatically.' : 'Thank you! Your report is live. 🎉'}</h2>
+      <h2 className="heading-lg mt-2">{queued ? 'Saved, it will send automatically.' : 'Thank you! Your report is live.'}</h2>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-500 dark:text-slate-400">
         {queued ? (
           t('report.offlineQueued')
@@ -1693,7 +1693,7 @@ function SuccessScreen({
           <>
             Report <strong className="text-slate-700 dark:text-slate-200">{report?.code || reportId}</strong> is now
             pending community verification. Share it with neighbours so it can be confirmed and pushed
-            to the ward dashboard. A service deadline (SLA) starts now — if it is missed, anyone can escalate it.
+            to the ward dashboard. A service deadline (SLA) starts now, if it is missed, anyone can escalate it.
           </>
         )}
       </p>
@@ -1809,7 +1809,7 @@ function PhoneCapture({ sessionId }: { sessionId: string }) {
               ✓ Photo sent to your desktop session
             </div>
             <p className="text-xs text-slate-400">
-              You can close this tab now — the report wizard on your desktop is already analysing
+              You can close this tab now, the report wizard on your desktop is already analysing
               the photo.
             </p>
             <button onClick={() => setSent(false)} className="btn-secondary w-full">
@@ -1820,7 +1820,7 @@ function PhoneCapture({ sessionId }: { sessionId: string }) {
           <div className="mt-8">
             <ImageUploader value={photo} onChange={handlePhoto} />
             <p className="mt-4 text-[11px] leading-relaxed text-slate-400">
-              Tip: if a camera doesn't open, choose an image from your gallery — it works the same
+              Tip: if a camera doesn't open, choose an image from your gallery, it works the same
               way.
             </p>
           </div>

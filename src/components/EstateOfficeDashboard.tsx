@@ -25,19 +25,19 @@ export function EstateOfficeDashboard() {
         
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-white/5">
-            <div className="text-xs font-bold uppercase tracking-widest text-slate-500">Pending</div>
+ <div className="text-xs font-bold text-slate-500">Pending</div>
             <div className="mt-1 text-2xl font-black">{pending.length}</div>
           </div>
           <div className="rounded-xl bg-amber-50 p-4 dark:bg-amber-500/10">
-            <div className="text-xs font-bold uppercase tracking-widest text-amber-700">At Risk</div>
+ <div className="text-xs font-bold text-amber-700">At Risk</div>
             <div className="mt-1 text-2xl font-black text-amber-700">{atRisk.length}</div>
           </div>
           <div className="rounded-xl bg-rose-50 p-4 dark:bg-rose-500/10">
-            <div className="text-xs font-bold uppercase tracking-widest text-rose-700">Breached</div>
+ <div className="text-xs font-bold text-rose-700">Breached</div>
             <div className="mt-1 text-2xl font-black text-rose-700">{breached.length}</div>
           </div>
           <div className="rounded-xl bg-emerald-50 p-4 dark:bg-emerald-500/10">
-            <div className="text-xs font-bold uppercase tracking-widest text-emerald-700">Fixed ✓</div>
+ <div className="text-xs font-bold text-emerald-700">Fixed ✓</div>
             <div className="mt-1 text-2xl font-black text-emerald-700">{fixed.length}</div>
           </div>
         </div>

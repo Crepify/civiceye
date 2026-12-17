@@ -69,12 +69,12 @@ export default function StatsPage() {
             <Kpi label="Fixed in last 30 days" value={stats.resolved_last_30_days} />
             <Kpi
               label="Median time to fix"
-              value={stats.median_resolution_hours == null ? '—' : stats.median_resolution_hours < 48 ? `${Math.round(stats.median_resolution_hours)} h` : `${Math.round(stats.median_resolution_hours / 24)} days`}
+              value={stats.median_resolution_hours == null ? 'No data yet' : stats.median_resolution_hours < 48 ? `${Math.round(stats.median_resolution_hours)} h` : `${Math.round(stats.median_resolution_hours / 24)} days`}
               icon={<TimerReset className="h-4 w-4" />}
             />
             <Kpi
               label="Citizen rating of fixes"
-              value={stats.rating_avg == null ? '—' : `${stats.rating_avg} / 5 (${stats.rating_count})`}
+              value={stats.rating_avg == null ? 'No data yet' : `${stats.rating_avg} / 5 (${stats.rating_count})`}
               icon={<Star className="h-4 w-4" />}
             />
           </div>
@@ -139,7 +139,7 @@ export default function StatsPage() {
           <section id="open-data" className="card p-6" aria-labelledby="od">
             <h2 id="od" className="font-extrabold text-slate-900 dark:text-white">Open data</h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Every public report as CSV — category, severity, status, area, rounded coordinates (~11 m), dates, deadlines and ratings. No names,
+              Every public report as CSV, category, severity, status, area, rounded coordinates (~11 m), dates, deadlines and ratings. No names,
               emails or account ids. Free to reuse with attribution to CivicEye (CC BY 4.0).
             </p>
             <button type="button" onClick={() => void download()} disabled={downloading} className="btn-primary mt-4">
@@ -159,7 +159,7 @@ export default function StatsPage() {
 function Kpi({ label, value, tone, icon }: { label: string; value: string | number; tone?: 'rose'; icon?: React.ReactNode }) {
   return (
     <div className="card p-4">
-      <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+ <p className="flex items-center gap-1.5 text-[11px] font-bold text-slate-400">
         {icon}
         {label}
       </p>

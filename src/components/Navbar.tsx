@@ -87,7 +87,7 @@ export function Navbar() {
         >
           <Logo to="/" className="flex-1" />
 
-          {/* Desktop links — flanked by two equal-width sides (logo & actions)
+          {/* Desktop links, flanked by two equal-width sides (logo & actions)
               so they always sit dead-center, no matter what appears on the right. */}
           <ul className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => (

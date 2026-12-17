@@ -4,7 +4,7 @@ export function PageHeader({ eyebrow, title, children, icon }: { eyebrow?: strin
   return (
     <header className="mb-8">
       {eyebrow ? (
-        <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-primary-600 dark:text-primary-400">
+ <p className="flex items-center gap-2 text-sm font-bold text-primary-600 dark:text-primary-400">
           {icon}
           {eyebrow}
         </p>

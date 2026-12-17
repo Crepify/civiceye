@@ -166,7 +166,7 @@ export function MapPage() {
             </button>
           </div>
         </div>
-        <p className="px-4 pb-2 text-[10px] font-bold  tracking-widest text-[#3B5030]/60 sm:px-6">
+ <p className="px-4 pb-2 text-[10px] font-bold text-[#3B5030]/60 sm:px-6">
           Type a place &amp; hit "On map" to fly there and dim everything outside the area.
         </p>
       </div>
@@ -175,7 +175,7 @@ export function MapPage() {
         <div className="relative min-h-[320px] bg-[#FBF6DC] p-4 sm:p-5">
           <MapView ref={mapRef} reports={visibleReports} selectedId={selectedId} onSelect={setSelectedId} center={view.center} zoom={view.zoom} onViewChange={(c, z) => setView({ center: c, zoom: z })} heatmap={heatmap} className="h-full min-h-[320px] border border-[#3B5030] shadow-sm" />
           <div className="pointer-events-none absolute bottom-24 left-8 z-20 hidden border-2 border-[#3B5030] bg-[#FBF6DC] px-4 py-3 shadow-sm sm:block">
-            <p className="mb-2 text-[10px] font-bold  tracking-widest text-[#3B5030]/60">Severity</p>
+ <p className="mb-2 text-[10px] font-bold text-[#3B5030]/60">Severity</p>
             <div className="space-y-1.5">
               {Object.entries(SEVERITY_META).map(([key, meta]) => (
                 <div key={key} className="flex items-center gap-2 text-xs font-semibold text-[#3B5030]">
