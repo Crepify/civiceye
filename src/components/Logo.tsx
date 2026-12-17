@@ -67,9 +67,11 @@ interface LogoProps {
   to?: string;
   iconOnly?: boolean;
   className?: string;
+  /** Set false where the space is tight (the navbar) to keep the wordmark on one line. */
+  showTagline?: boolean;
 }
 
-export function Logo({ to, iconOnly = false, className }: LogoProps) {
+export function Logo({ to, iconOnly = false, className, showTagline = true }: LogoProps) {
   const { meta, brand } = useBrand();
   const [easterOpen, setEasterOpen] = useState(false);
   const clicksRef = useRef<number[]>([]);
@@ -119,7 +121,8 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
         {meta.wordmarkPrefix}
         <span className="text-gradient">Eye</span>
       </span>
- <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium text-slate-500 dark:text-slate-400 sm:block">
+ {showTagline ? (
+      <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium text-slate-500 dark:text-slate-400 sm:block">
         {brand === 'civiceye' && meta.tagline.includes('better, ') ? (
           <>
             {meta.tagline.slice(0, meta.tagline.indexOf('better,') + 'better,'.length)}
@@ -130,6 +133,7 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
           meta.tagline
         )}
       </span>
+     ) : null}
     </span>
   );
 

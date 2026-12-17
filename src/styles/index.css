@@ -489,7 +489,8 @@ html:not(.amrita) .btn-primary { background: #D92F3E; border-color: #D92F3E; col
 html:not(.amrita) .btn-primary:hover { background: #B52232; border-color: #B52232; }
 html:not(.amrita) .btn-secondary { border-color: #7D9C65; color: #3B5030; }
 html:not(.amrita) .btn-secondary:hover { background: #FBF6DC; }
-html:not(.amrita) header nav ul a[aria-current="page"] { box-shadow: inset 0 -3px 0 #FF7A1A; }
+/* Active tab marker: the single animated bar (Navbar nav-indicator), yellow to green. Old static underline removed. */
+html:not(.amrita) header nav .nav-indicator { background-image: linear-gradient(to right, #FACC15, #10B981); }
 html:not(.amrita) :focus-visible { outline-color: #FF7A1A; }
 html:not(.amrita) .chip { background: #FFE46B; color: #3B5030; }
 
