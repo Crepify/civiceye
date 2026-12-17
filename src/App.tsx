@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Routes, Route, useLocation, useParams } from 'react-router-dom';
-import { primeComicAudio } from '@/utils/comicSound';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -71,12 +70,6 @@ export default function App() {
 
   // Per-route title / description / canonical / robots (see src/seo/).
   usePageSeo(location.pathname);
-
-  // Browsers gate audio behind a user gesture; arm it once per visit.
-  useEffect(() => {
-    if (isAmrita || location.pathname.startsWith('/amrita')) return;
-    primeComicAudio();
-  }, [isAmrita, location.pathname]);
 
   // Land on the right spot for anchor links like /about#creators.
   useEffect(() => {

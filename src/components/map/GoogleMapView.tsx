@@ -6,6 +6,7 @@ import { loadGoogleMaps, getMapStyles } from '@/services/mapService';
 import type { Coordinates, Report, Severity } from '@/types';
 import { SEVERITY_META } from '@/data/categories';
 import { useTheme } from '@/hooks/useTheme';
+import { useBrand } from '@/hooks/useBrand';
 import { MapPopup } from './MapPopup';
 import { clamp } from '@/utils/cn';
 
@@ -144,6 +145,7 @@ export function GoogleMapView({
   const viewSyncingRef = useRef(false);
   const clampLockRef = useRef(false);
   const { theme } = useTheme();
+  const { isAmrita } = useBrand();
 
   // Expose search/clear to the parent via callback ref. Parent owns the
   // input DOM so React state changes in the map never cause the input to
@@ -221,7 +223,7 @@ export function GoogleMapView({
       bounds,
       clickable: false,
       fillOpacity: 0,
-      strokeColor: '#ef6b59',
+      strokeColor: isAmrita ? '#ef6b59' : '#E8773A',
       strokeWeight: 3,
       strokeOpacity: 0.95,
       zIndex: 51,

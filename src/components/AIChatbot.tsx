@@ -39,10 +39,10 @@ const CHAT_CONFIG: Record<'civiceye' | 'amrita', ChatConfig> = {
       'Hi! I’m the CivicEye Assistant. I can help with city reports, BBMP routing, AI photo analysis, maps, community verification, and report status.',
     placeholder: 'Ask about reporting, BBMP, maps, or AI…',
     footer: '112 emergency · BBMP 1533 · CivicEye support',
-    accent: 'bg-[#ef6b59]',
+    accent: 'bg-[#3B5030]',
     accentHover: 'active:bg-[#d95645]',
-    panel: 'bg-[#fffdf4]',
-    bubble: 'bg-[#fffdf4] text-[#172b44]',
+    panel: 'bg-[#FFFFFF]',
+    bubble: 'bg-[#FFFFFF] text-[#3B5030]',
     quickQuestions: ['How do I report?', 'BBMP contact?', 'How does AI work?', 'Track my report'],
   },
   amrita: {
@@ -252,13 +252,13 @@ export function AIChatbot() {
 
   const theme = useMemo(
     () => ({
-      border: isAmrita ? 'border-[#A51636]/30' : 'border-[#172b44]/30',
+      border: isAmrita ? 'border-[#A51636]/30' : 'border-[#3B5030]/30',
       shadow: isAmrita
-        ? 'shadow-[0_20px_60px_rgba(165,22,54,0.25)]'
-        : 'shadow-[6px_6px_0_#172b44]',
-      surface: isAmrita ? 'bg-[#FFF5F7]' : 'bg-[#fff8e7]',
-      assistantIcon: isAmrita ? 'bg-[#A51636]/15 text-[#A51636]' : 'bg-[#91dcc4] text-[#172b44]',
-      input: isAmrita ? 'focus:border-[#A51636]/40' : 'focus:border-[#ef6b59]',
+        ? 'shadow-[0_20px_60px_rgba(165, 22, 54,0.25)]'
+        : 'shadow-sm',
+      surface: isAmrita ? 'bg-[#FFF5F7]' : 'bg-[#FFFFFF]',
+      assistantIcon: isAmrita ? 'bg-[#A51636]/15 text-[#A51636]' : 'bg-[#6E8C57] text-[#3B5030]',
+      input: isAmrita ? 'focus:border-[#A51636]/40' : 'focus:border-[#3B5030]',
     }),
     [isAmrita],
   );
@@ -294,13 +294,13 @@ export function AIChatbot() {
             exit={{ y: '100%' }}
             transition={{ type: 'spring', stiffness: 340, damping: 32 }}
             className={cn(
-              'absolute inset-x-0 bottom-0 flex flex-col border-t-4 bg-white shadow-[0_-20px_50px_rgba(0,0,0,0.35)] sm:hidden',
-              isAmrita ? 'border-[#A51636]' : 'border-[#ef6b59]',
+              'absolute inset-x-0 bottom-0 flex flex-col border-t bg-white shadow-[0_-20px_50px_rgba(0, 0, 0,0.35)] sm:hidden',
+              isAmrita ? 'border-[#A51636]' : 'border-[#3B5030]',
             )}
             style={{ height: 'calc(100dvh - 16px)', paddingBottom: 'env(safe-area-inset-bottom, 0)' }}
           >
             <ChatHeader config={config} onClose={() => setOpen(false)} />
-            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} />
+            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} formatted={!isAmrita} />
             <Composer config={config} input={input} setInput={setInput} send={send} sending={sending} theme={theme} />
           </motion.div>
 
@@ -316,7 +316,7 @@ export function AIChatbot() {
             )}
           >
             <ChatHeader config={config} onClose={() => setOpen(false)} />
-            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} />
+            <MessageList messages={messages} bottomRef={bottomRef} theme={theme} formatted={!isAmrita} />
             <Composer config={config} input={input} setInput={setInput} send={send} sending={sending} theme={theme} />
           </motion.div>
         </motion.div>
@@ -331,10 +331,12 @@ export function AIChatbot() {
         whileTap={{ scale: 0.92 }}
         whileHover={{ scale: 1.06 }}
         className={cn(
-          'fixed bottom-24 left-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full text-white sm:bottom-24 sm:left-auto sm:right-7',
+          isAmrita
+            ? 'fixed bottom-24 left-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full text-white sm:bottom-24 sm:left-auto sm:right-7'
+            : 'fixed bottom-5 right-4 z-[80] flex h-14 w-14 items-center justify-center rounded-full text-white sm:bottom-24 sm:right-7',
           config.accent,
           config.accentHover,
-          isAmrita ? 'shadow-[0_8px_24px_rgba(165,22,54,0.4)]' : 'shadow-[4px_4px_0_#172b44]',
+          isAmrita ? 'shadow-[0_8px_24px_rgba(165, 22, 54,0.4)]' : 'shadow-sm',
         )}
         aria-label={open ? `Close ${config.assistantName}` : `Open ${config.assistantName}`}
         aria-expanded={open}
@@ -349,7 +351,7 @@ export function AIChatbot() {
 function ChatHeader({ config, onClose }: { config: ChatConfig; onClose: () => void }) {
   const isAmrita = config === CHAT_CONFIG.amrita;
   return (
-    <div className={cn('flex items-center gap-3 border-b px-4 py-3 text-white', isAmrita ? 'border-[#A51636]/20 bg-[#A51636]' : 'border-[#172b44] bg-[#ef6b59]')}>
+    <div className={cn('flex items-center gap-3 border-b px-4 py-3 text-white', isAmrita ? 'border-[#A51636]/20 bg-[#A51636]' : 'border-[#3B5030] bg-[#3B5030]')}>
       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30">
         <Bot className="h-5 w-5" />
       </div>
@@ -366,7 +368,52 @@ function ChatHeader({ config, onClose }: { config: ChatConfig; onClose: () => vo
   );
 }
 
-function MessageList({ messages, bottomRef, theme }: { messages: Message[]; bottomRef: React.RefObject<HTMLDivElement>; theme: { surface: string; assistantIcon: string } }) {
+/** Light markdown for CivicEye replies: headings, **bold**, `code`, lists, paragraphs. No HTML is injected. */
+function renderInline(text: string): React.ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).filter(Boolean).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) return <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>;
+    if (part.startsWith('`') && part.endsWith('`')) return <code key={i} className="rounded bg-slate-200/70 px-1 py-0.5 text-[12px] dark:bg-white/10">{part.slice(1, -1)}</code>;
+    return <span key={i}>{part}</span>;
+  });
+}
+
+function ChatMarkdown({ text }: { text: string }) {
+  // The model sometimes runs headings and list items into one line; restore the breaks first.
+  const normalized = text
+    .replace(/\s*(#{1,4}\s)/g, '\n$1')
+    .replace(/\s+(\d+\.\s)/g, '\n$1')
+    .replace(/\s+([-*•]\s)/g, '\n$1');
+  const blocks: React.ReactNode[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  const flush = () => {
+    if (!list) return;
+    const items = list.items.map((item, i) => <li key={i}>{renderInline(item)}</li>);
+    blocks.push(list.ordered
+      ? <ol key={blocks.length} className="my-1.5 ml-5 list-decimal space-y-1">{items}</ol>
+      : <ul key={blocks.length} className="my-1.5 ml-5 list-disc space-y-1">{items}</ul>);
+    list = null;
+  };
+  for (const raw of normalized.split('\n')) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    const heading = line.match(/^#{1,4}\s+(.*)$/);
+    const ordered = line.match(/^\d+\.\s+(.*)$/);
+    const bullet = line.match(/^[-*•]\s+(.*)$/);
+    if (heading) { flush(); blocks.push(<p key={blocks.length} className="mt-2 font-bold">{renderInline(heading[1])}</p>); continue; }
+    if (ordered || bullet) {
+      const isOrdered = Boolean(ordered);
+      if (!list || list.ordered !== isOrdered) { flush(); list = { ordered: isOrdered, items: [] }; }
+      list.items.push((ordered ?? bullet)![1]);
+      continue;
+    }
+    flush();
+    blocks.push(<p key={blocks.length} className="my-1">{renderInline(line)}</p>);
+  }
+  flush();
+  return <>{blocks}</>;
+}
+
+function MessageList({ messages, bottomRef, theme, formatted }: { messages: Message[]; bottomRef: React.RefObject<HTMLDivElement>; theme: { surface: string; assistantIcon: string }; formatted: boolean }) {
   return (
     <div className={cn('flex-1 overflow-y-auto overscroll-contain p-3', theme.surface)}>
       <div className="space-y-3">
@@ -378,7 +425,7 @@ function MessageList({ messages, bottomRef, theme }: { messages: Message[]; bott
               </div>
             ) : null}
             <div className={cn('max-w-[80%] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-sm', message.role === 'user' ? 'rounded-br-md bg-slate-900 text-white' : 'rounded-bl-md bg-white text-slate-800 dark:bg-white/10 dark:text-slate-100')}>
-              {message.text}
+              {message.role === 'assistant' && formatted ? <ChatMarkdown text={message.text} /> : message.text}
             </div>
           </div>
         ))}
@@ -394,7 +441,7 @@ function Composer({ config, input, setInput, send, sending, theme }: { config: C
     <div className="border-t border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-slate-900">
       <div className="-mx-1 mb-2 flex gap-1.5 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {config.quickQuestions.map((question) => (
-          <button key={question} onClick={() => setInput(question)} className={cn('shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition', isAmrita ? 'border-[#A51636]/20 bg-[#FFF5F7] text-[#A51636] active:bg-[#A51636]/10' : 'border-[#172b44]/20 bg-[#fffdf4] text-[#172b44] active:bg-[#91dcc4]')}>
+          <button key={question} onClick={() => setInput(question)} className={cn('shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition', isAmrita ? 'border-[#A51636]/20 bg-[#FFF5F7] text-[#A51636] active:bg-[#A51636]/10' : 'border-[#3B5030]/20 bg-[#FFFFFF] text-[#3B5030] active:bg-[#6E8C57]')}>
             {question}
           </button>
         ))}

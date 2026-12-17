@@ -7,6 +7,7 @@ import { PlaceSearch } from './PlaceSearch';
 import { reverseGeocode } from '@/services/geocodeService';
 import { formatCoords } from '@/utils/format';
 import { CITY_CENTER } from '@/utils/geo';
+import { useBrand } from '@/hooks/useBrand';
 
 /**
  * "Pick on map" pop-up: a small map where the reporter searches a landmark
@@ -28,6 +29,7 @@ export function LocationPickerModal({
   reason?: string | null;
   onConfirm: (coords: Coordinates, label: string | null) => void;
 }) {
+  const { isAmrita } = useBrand();
   const [pin, setPin] = useState<Coordinates | null>(initial);
   const [label, setLabel] = useState<string | null>(null);
   const [view, setView] = useState<{ center: Coordinates; zoom: number }>({ center: initial ?? CITY_CENTER, zoom: initial ? 16 : 13 });
@@ -57,7 +59,7 @@ export function LocationPickerModal({
     <Modal open={open} onClose={onClose} title="Pick the spot on the map" size="max-w-3xl">
       <div className="space-y-3 p-4 sm:p-5">
         {reason ? (
-          <p className="border-2 border-[#172b44] bg-[#ffd630] px-3 py-2 text-xs font-bold leading-relaxed text-[#172b44]">
+          <p className={isAmrita ? "border-2 border-[#172b44] bg-[#ffd630] px-3 py-2 text-xs font-bold leading-relaxed text-[#172b44]" : "border-2 border-[#3B5030] bg-[#6E8C57] px-3 py-2 text-xs font-bold leading-relaxed text-[#3B5030]"}>
             {reason}
           </p>
         ) : null}
@@ -86,10 +88,10 @@ export function LocationPickerModal({
         />
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex min-w-0 items-start gap-2 text-xs text-slate-600 dark:text-[#b7d4cb]">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#ef6b59]" />
+            <MapPin className={isAmrita ? "mt-0.5 h-4 w-4 shrink-0 text-[#ef6b59]" : "mt-0.5 h-4 w-4 shrink-0 text-[#E8773A]"} />
             {pin ? (
               <span className="min-w-0">
-                <b className="block truncate text-sm text-[#172b44] dark:text-[#fff8e7]">{label ?? 'Pin placed'}</b>
+                <b className={isAmrita ? "block truncate text-sm text-[#172b44] dark:text-[#fff8e7]" : "block truncate text-sm text-[#3B5030] dark:text-[#FBF6DC]"}>{label ?? 'Pin placed'}</b>
                 {formatCoords(pin)}
               </span>
             ) : (

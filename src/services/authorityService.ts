@@ -1,6 +1,7 @@
 import type { Authority, CategoryId, Report } from '@/types';
 import { authorityForCategory, mailToLink, smsLink, whatsAppLinks } from '@/data/authorities';
 import { authHeaders, supabase } from '@/lib/supabase';
+import { compressImageForAI } from '@/utils/image';
 import emailjs from '@emailjs/browser';
 
 /**
@@ -128,7 +129,6 @@ async function shrinkForTransport(url: string | null | undefined, maxBytes = 900
   if (url.length <= maxBytes) return url;
 
   try {
-    const { compressImageForAI } = await import('@/utils/image');
     const compressed = await compressImageForAI(url);
     // If compression still didn't shrink enough, bail out — send as link only.
     if (compressed.length > maxBytes * 1.4) return undefined;

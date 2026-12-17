@@ -23,7 +23,7 @@ export const BRAND_META: Record<BrandId, BrandMeta> = {
     emoji: '🏙️',
     description:
       'CivicEye — Making cities better, one report at a time. Report potholes, broken street lights, garbage dumps and more, then track them on a live community map.',
-    themeColor: '#4f46e5',
+    themeColor: '#3B5030',
   },
   amrita: {
     id: 'amrita',

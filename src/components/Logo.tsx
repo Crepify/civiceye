@@ -120,7 +120,15 @@ export function Logo({ to, iconOnly = false, className }: LogoProps) {
         <span className="text-gradient">Eye</span>
       </span>
       <span className="logo-tagline mt-0.5 hidden text-[10px] font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:block">
-        {meta.tagline}
+        {brand === 'civiceye' && meta.tagline.includes('better, ') ? (
+          <>
+            {meta.tagline.slice(0, meta.tagline.indexOf('better,') + 'better,'.length)}
+            <br />
+            {meta.tagline.slice(meta.tagline.indexOf('better,') + 'better,'.length).trim()}
+          </>
+        ) : (
+          meta.tagline
+        )}
       </span>
     </span>
   );

@@ -113,23 +113,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                       ? 'bg-[#A51636]'
                       : 'bg-sky-600';
 
-            // Square, chunky comic-book style: zero border radius, thick
-            // black border, hard offset shadow, colour-coded left bar.
-            // Amrita variant keeps the same geometry in brand colours.
+            // Amrita keeps its chunky maroon toast; CivicEye uses a clean card.
             return (
               <motion.div
                 key={toast.id}
                 layout
-                initial={{ opacity: 0, y: -18, rotate: isAmrita ? 0 : -2 }}
-                animate={{ opacity: 1, y: 0, rotate: isAmrita ? 0 : (toast.type === 'error' ? 1 : -1) }}
+                initial={{ opacity: 0, y: -18 }}
+                animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: 44 }}
                 transition={{ type: 'spring', stiffness: 480, damping: 30 }}
                 className={
                   isAmrita
                     ? `pointer-events-auto relative flex w-full max-w-sm overflow-hidden border-[3px] border-[#A51636] bg-[#fff5f7] shadow-[5px_5px_0_#1a030a]`
-                    : `pointer-events-auto relative flex w-full max-w-sm overflow-hidden border-[3px] border-[#172b44] bg-[#fffdf4] shadow-[6px_6px_0_#172b44]`
+                    : `pointer-events-auto relative flex w-full max-w-sm overflow-hidden rounded-xl border border-[#FBF6DC] bg-white shadow-lg dark:border-[#3B5030] dark:bg-[#2A3A24]`
                 }
-                style={{ borderRadius: 0 }}
+                style={isAmrita ? { borderRadius: 0 } : undefined}
               >
                 <div className={`w-[6px] shrink-0 ${accent}`} />
                 <div className="flex items-start gap-3 p-3.5 pr-10">
@@ -147,21 +145,21 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="flex items-center gap-1.5 text-[13px] font-black uppercase leading-tight tracking-wide text-[#172b44]">
+                    <p className={`flex items-center gap-1.5 text-[13px] leading-tight ${isAmrita ? 'font-black uppercase tracking-wide text-[#172b44]' : 'font-semibold text-[#3B5030] dark:text-[#FBF6DC]'}`}>
                       {toast.title}
                       {toast.type === 'success' ? <span>✓</span> : null}
-                      {toast.type === 'info' ? <Sparkles className="h-3 w-3 text-[#172b44]/60" /> : null}
+                      {toast.type === 'info' ? <Sparkles className={isAmrita ? 'h-3 w-3 text-[#172b44]/60' : 'h-3 w-3 text-[#3B5030]'} /> : null}
                     </p>
                     {toast.message ? (
-                      <p className="mt-1 text-[12.5px] font-semibold leading-[1.4] text-[#172b44]/75">{toast.message}</p>
+                      <p className={isAmrita ? 'mt-1 text-[12.5px] font-semibold leading-[1.4] text-[#172b44]/75' : 'mt-1 text-[12.5px] leading-[1.4] text-[#3B5030] dark:text-[#6E8C57]'}>{toast.message}</p>
                     ) : null}
                   </div>
                 </div>
 
                 <button
                   onClick={() => dismiss(toast.id)}
-                  className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center border-[2px] border-[#172b44] bg-[#ffd630] text-[#172b44] transition hover:bg-[#ef6b59] hover:text-white"
-                  style={{ borderRadius: 0 }}
+                  className={`absolute right-2 top-2 flex h-7 w-7 items-center justify-center transition ${isAmrita ? 'border-[2px] border-[#172b44] bg-[#ffd630] text-[#172b44] hover:bg-[#ef6b59] hover:text-white' : 'rounded-lg text-[#3B5030] hover:bg-[#FFFFFF] hover:text-[#3B5030] dark:hover:bg-[#3B5030] dark:hover:text-[#FBF6DC]'}`}
+                  style={isAmrita ? { borderRadius: 0 } : undefined}
                   aria-label="Dismiss notification"
                 >
                   <X className="h-3.5 w-3.5" strokeWidth={3} />

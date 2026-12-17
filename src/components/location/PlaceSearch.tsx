@@ -5,6 +5,7 @@ import { resolvePlace, searchPlaces, type PlaceSuggestion } from '@/services/geo
 import { useToast } from '@/hooks/useToast';
 import { cn } from '@/utils/cn';
 import { Loader } from '../Loader';
+import { useBrand } from '@/hooks/useBrand';
 
 /**
  * Address / landmark search with a suggestion list. Picking a suggestion
@@ -20,6 +21,7 @@ export function PlaceSearch({
   autoFocus?: boolean;
   className?: string;
 }) {
+  const { isAmrita } = useBrand();
   const toast = useToast();
   const [query, setQuery] = useState('');
   const [items, setItems] = useState<PlaceSuggestion[]>([]);
@@ -131,7 +133,7 @@ export function PlaceSearch({
         <ul
           id={listId}
           role="listbox"
-          className="absolute inset-x-0 top-full z-40 mt-2 max-h-72 overflow-y-auto border-[3px] border-[#172b44] bg-[#fffdf4] shadow-[4px_4px_0_#172b44] dark:border-[#91dcc4] dark:bg-[#0d2030]"
+          className={isAmrita ? "absolute inset-x-0 top-full z-40 mt-2 max-h-72 overflow-y-auto border-[3px] border-[#172b44] bg-[#fffdf4] shadow-[4px_4px_0_#172b44] dark:border-[#91dcc4] dark:bg-[#0d2030]" : "absolute inset-x-0 top-full z-40 mt-2 max-h-72 overflow-y-auto border border-[#3B5030] bg-[#FFFFFF] shadow-sm dark:border-[#6E8C57] dark:bg-[#0d2030]"}
         >
           {items.length ? (
             items.map((s, i) => (
@@ -142,14 +144,14 @@ export function PlaceSearch({
                   onClick={() => void pick(s)}
                   className={cn(
                     'flex w-full items-start gap-2.5 px-3 py-2.5 text-left',
-                    i === active ? 'bg-[#ffd630] text-[#172b44]' : 'text-[#172b44] dark:text-[#fff8e7]',
+                    i === active ? (isAmrita ? 'bg-[#ffd630] text-[#172b44]' : 'bg-[#6E8C57] text-[#3B5030]') : (isAmrita ? 'text-[#172b44] dark:text-[#fff8e7]' : 'text-[#3B5030] dark:text-[#FBF6DC]'),
                   )}
                 >
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{s.primary}</span>
                     {s.secondary ? (
-                      <span className={cn('block truncate text-xs', i === active ? 'text-[#172b44]/75' : 'text-slate-500 dark:text-[#b7d4cb]')}>
+                      <span className={cn('block truncate text-xs', i === active ? (isAmrita ? 'text-[#172b44]/75' : 'text-[#3B5030]/75') : 'text-slate-500 dark:text-[#b7d4cb]')}>
                         {s.secondary}
                       </span>
                     ) : null}
